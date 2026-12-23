@@ -102,16 +102,23 @@ const NBV = (function () {
 
     // Screenshot of what is on the page: the result label, then the chosen values, as they look on screen.
     async function exportScreenshot() {
-        // The real elements (not copies) are moved into a capture box, so ids and styles stay intact.
-        // They are moved back afterwards.
+        // The real elements (not copies) are moved into a portrait capture box, so ids and styles stay intact.
+        // They are moved back afterwards, and the grid's temporary layout is undone.
         const ids = ['label', 'secondary-label', 'results-container'];
         const moved = [];
+        const text = cssVar('--text-primary', '#fafafa');
         const box = document.createElement('div');
-        box.style.cssText = 'position:absolute;left:0;top:0;width:900px;padding:40px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;background:' + cssVar('--bg-color', '#18181b') + ';';
+        box.style.cssText = 'position:absolute;left:0;top:0;width:720px;padding:48px 40px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;background:' + cssVar('--bg-color', '#18181b') + ';';
+        const title = document.createElement('div');
+        title.textContent = 'NeoBetterValues';
+        title.style.cssText = 'font-size:34px;font-weight:800;letter-spacing:-0.5px;color:' + text + ';';
+        box.appendChild(title);
+        let grid = null, gridStyle = '';
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (!el || getComputedStyle(el).display === 'none') return;
             moved.push({ el, parent: el.parentNode, next: el.nextSibling });
+            if (id === 'results-container') { grid = el; gridStyle = el.getAttribute('style') || ''; el.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; el.style.width = '100%'; }
             box.appendChild(el);
         });
         document.body.appendChild(box);
@@ -121,6 +128,7 @@ const NBV = (function () {
             a.href = url; a.download = 'neobettervalues-result.png';
             document.body.appendChild(a); a.click(); a.remove();
         } finally {
+            if (grid) grid.setAttribute('style', gridStyle);
             moved.reverse().forEach(m => m.parent.insertBefore(m.el, m.next));
             box.remove();
         }

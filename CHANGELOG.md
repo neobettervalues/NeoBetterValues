@@ -176,3 +176,12 @@ Added since then:
 - New compass.html, linked from the results page. Shows a dot for your position on two axes (economics across, authority and social control up and down), your three biggest clashes, the closest ideology, a closest public figure (57 figures, 1848 to the present), and up to two book suggestions.
 - Private: nothing is stored or sent, and the compass is not part of the exported image.
 - Scores for values are judgements, in compass-data.js. Book suggestions were written from memory and should be checked before publication.
+
+## Seasonal and cleanup (v1.4)
+- Removed the Santa hat from the menu logo. The candy-cane strip stays.
+- Falling snow is back on every page (xmas.js), and is turned off for users who prefer reduced motion.
+- Removed the 'Name your ideology' box and its colour swatches from the results page.
+- Removed the 'Search values in this question' box from the quiz. Keyboard shortcuts still work.
+
+## Export layout (v1.4)
+- The exported image is portrait (720 px wide). It starts with the NeoBetterValues title, then the result label, the next-closest line, and the values in three columns.

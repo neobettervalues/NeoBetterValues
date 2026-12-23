@@ -217,40 +217,6 @@
                 }
             } else {
                 labelDiv.innerText = I18n.t("noExactMatch");
-                // let the person name a result that matches no ideology (kept per result set, used in exports)
-                const nameKey = 'customIdeologyName:' + NBV.encodeResults(results).slice(0, 80);
-                const oldBox = document.getElementById('ideology-name');
-                if (oldBox) oldBox.remove();
-                const nameBox = document.createElement('input');
-                nameBox.id = 'ideology-name';
-                nameBox.className = 'search-box';
-                nameBox.maxLength = 60;
-                nameBox.placeholder = I18n.t('nameYourIdeology');
-                nameBox.value = localStorage.getItem(nameKey) || '';
-                nameBox.setAttribute('aria-label', I18n.t('nameYourIdeology'));
-                nameBox.addEventListener('input', () => {
-                    const name = nameBox.value.trim();
-                    if (name) localStorage.setItem(nameKey, name); else localStorage.removeItem(nameKey);
-                    labelDiv.innerText = name || I18n.t("noExactMatch");
-                });
-                labelDiv.insertAdjacentElement('afterend', nameBox);
-                // colour for the named result: a curated set, so the label and the export stay readable
-                const SWATCHES = ['#7a3b1e','#1f4e79','#2e6b4f','#5b3a7a','#8a2a3a','#6b5a2a','#2a5f7a','#3d6b3d','#4a4a8a','#a0522d'];
-                const colorKey = nameKey + ':color';
-                const applyColor = c => { labelDiv.style.backgroundColor = c; };
-                document.querySelectorAll('.name-swatches').forEach(n => n.remove());
-                const swatches = document.createElement('div');
-                swatches.className = 'name-swatches';
-                SWATCHES.forEach(c => {
-                    const s = document.createElement('button');
-                    s.type = 'button'; s.className = 'swatch'; s.style.backgroundColor = c;
-                    s.setAttribute('aria-label', c);
-                    s.addEventListener('click', () => { localStorage.setItem(colorKey, c); applyColor(c); });
-                    swatches.appendChild(s);
-                });
-                nameBox.insertAdjacentElement('afterend', swatches);
-                if (localStorage.getItem(colorKey)) applyColor(localStorage.getItem(colorKey));
-                if (nameBox.value.trim()) labelDiv.innerText = nameBox.value.trim();
             }
 
             const secondaryLabelDiv = document.getElementById('secondary-label');
@@ -308,5 +274,6 @@
             location.href = 'Instruction.html';
         }
     </script>
+    <script src="xmas.js"></script>
 </body>
 </html>
