@@ -1,0 +1,20 @@
+/* Christmas touches only (loaded after style.css). The site keeps its normal colours. */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    z-index: 50;
+    background: repeating-linear-gradient(-45deg, #d62828 0 10px, #ffffff 10px 20px);
+    pointer-events: none;
+}
+.menu-page h1 { position: relative; display: inline-block; }
+.menu-page h1::before {
+    content: "";
+    position: absolute;
+    width: 52px; height: 40px;
+    left: -40px; top: -30px;
+    transform: rotate(-14deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 46'%3E%3Cpath d='M8 38 Q18 6 50 8 Q38 16 42 32 Z' fill='%23d62828'/%3E%3Crect x='4' y='34' width='50' height='9' rx='4.5' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='8' r='5.5' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat center / contain;
+    pointer-events: none;
+}

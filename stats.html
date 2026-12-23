@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v1.4 - Stats</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container compare-page">
+        <h1>Stats</h1>
+        <p id="stats-summary" class="compare-summary"></p>
+        <div id="stats-table" class="compare-table"></div>
+        <h2 class="category-title">Ideology groups</h2>
+        <div id="stats-groups" class="compare-table"></div>
+        <div class="button-container">
+            <button onclick="location.href='values.html'">Values</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        function countIn(obj, key) { return Object.values(obj).filter(v => v != null && (Array.isArray(v) ? v : [v]).length && key in v).length; }
+        function holdersOf(cat) {
+            return Object.keys(ideologies).filter(n => ideologies[n][cat] != null && (Array.isArray(ideologies[n][cat]) ? ideologies[n][cat] : [ideologies[n][cat]]).length).length;
+        }
+        function row(cells, head) {
+            const r = document.createElement('div');
+            r.className = 'compare-row' + (head ? ' compare-head' : '');
+            cells.forEach(c => { const d = document.createElement('div'); d.innerText = c; r.appendChild(d); });
+            return r;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const totalValues = categories.reduce((n, c) => n + (categoryValues[c] || []).length, 0);
+            document.getElementById('stats-summary').innerText =
+                categories.length + ' dimensions, ' + totalValues + ' values, ' + Object.keys(ideologies).length + ' ideologies.';
+            const table = document.getElementById('stats-table');
+            table.appendChild(row(['Dimension', 'Values', 'Ideologies that use it'], true));
+            categories.forEach(c => table.appendChild(row([I18n.getCategoryTitle(c), String((categoryValues[c] || []).length), String(holdersOf(c))])));
+            const groups = document.getElementById('stats-groups');
+            groups.appendChild(row(['Group', 'Ideologies'], true));
+            Object.keys(ideologyGroups).forEach(g => groups.appendChild(row([I18n.getIdeologyGroupTitle(g), String(ideologyGroups[g].length)])));
+        });
+    </script>
+</body>
+</html>

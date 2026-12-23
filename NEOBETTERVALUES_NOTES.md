@@ -86,9 +86,9 @@ All icons made for this project (philosophical, ethical, praxis, and the 20 rema
 - The Italian Fascism, National-Socialism, and Sansepolcrismo descriptions (all five languages) now name the terms used in their own doctrines and anthems.
 - Supranational Union's icon was redrawn as the European flag's circle of stars. Alternative Modernism keeps its original ouroboros icon (a redraw as Italian Rationalist architecture was tried and reverted at the author's request); its source link points to the Ouroboros article.
 
-## v1.3 (menu and tools)
+## v1.4 (menu and tools)
 
-The version badge next to the title reads v1.3 (it is also stamped on exported images). Added since the first menu rework:
+The version badge next to the title reads v1.4 (it is also stamped on exported images). Added since the first menu rework:
 
 - A Discord button on the main menu (opens https://discord.gg/BMCMkN4qNA in a new tab).
 - Clicking any value (on the Values, Results, or Custom pages) opens its description page, which now lists every ideology that holds that value.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v1.4 - Compare ideologies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container compare-page">
+        <h1 data-i18n="compareTitle">Compare two ideologies</h1>
+        <div class="compare-pickers">
+            <select id="pick-a" class="search-box compare-select" aria-label="First ideology"></select>
+            <select id="pick-b" class="search-box compare-select" aria-label="Second ideology"></select>
+        </div>
+        <p id="compare-summary" class="compare-summary"></p>
+        <div id="compare-table" class="compare-table"></div>
+        <div class="button-container">
+            <button onclick="location.href='ideologies.html'" data-i18n="backToIdeologies">Back to ideologies</button>
+            <button onclick="location.href='index.html'" data-i18n="backToMenu">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        function vals(name, cat) {
+            const v = (ideologies[name] || {})[cat];
+            return v == null ? [] : (Array.isArray(v) ? v : [v]);
+        }
+        function fillSelect(sel, selected) {
+            sel.innerHTML = '';
+            Object.keys(ideologies).slice().sort((x, y) => I18n.getIdeologyName(x).localeCompare(I18n.getIdeologyName(y))).forEach(n => {
+                const o = document.createElement('option');
+                o.value = n; o.innerText = I18n.getIdeologyName(n);
+                if (n === selected) o.selected = true;
+                sel.appendChild(o);
+            });
+        }
+        function valueList(list, cat) {
+            if (!list.length) return '\u2014';
+            return list.map(v => I18n.getValueName(cat, v)).join(', ');
+        }
+        function render() {
+            const a = document.getElementById('pick-a').value;
+            const b = document.getElementById('pick-b').value;
+            const table = document.getElementById('compare-table');
+            table.innerHTML = '';
+            let shared = 0, dims = 0;
+            const rows = categories.map(cat => {
+                const va = vals(a, cat), vb = vals(b, cat);
+                const common = va.filter(v => vb.includes(v));
+                if (va.length || vb.length) dims++;
+                if (common.length) shared++;
+                return { cat, va, vb, common };
+            });
+            document.getElementById('compare-summary').innerText =
+                I18n.getIdeologyName(a) + ' and ' + I18n.getIdeologyName(b) + ': ' +
+                shared + ' of ' + categories.length + ' dimensions share at least one value.';
+            const head = document.createElement('div'); head.className = 'compare-row compare-head';
+            [ '', I18n.getIdeologyName(a), I18n.getIdeologyName(b) ].forEach(t => { const s = document.createElement('div'); s.innerText = t; head.appendChild(s); });
+            table.appendChild(head);
+            rows.forEach(r => {
+                const row = document.createElement('div');
+                row.className = 'compare-row' + (r.common.length ? ' compare-shared' : '');
+                const label = document.createElement('div'); label.className = 'compare-cat'; label.innerText = I18n.getCategoryTitle(r.cat);
+                const ca = document.createElement('div'); ca.innerText = valueList(r.va, r.cat);
+                const cb = document.createElement('div'); cb.innerText = valueList(r.vb, r.cat);
+                row.appendChild(label); row.appendChild(ca); row.appendChild(cb);
+                table.appendChild(row);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(location.search);
+            const names = Object.keys(ideologies);
+            const a0 = params.get('a') && ideologies[params.get('a')] ? params.get('a') : names[0];
+            const b0 = params.get('b') && ideologies[params.get('b')] ? params.get('b') : names[1];
+            fillSelect(document.getElementById('pick-a'), a0);
+            fillSelect(document.getElementById('pick-b'), b0);
+            document.getElementById('pick-a').addEventListener('change', render);
+            document.getElementById('pick-b').addEventListener('change', render);
+            render();
+        });
+        window.addEventListener('languageChanged', () => {
+            const a = document.getElementById('pick-a').value, b = document.getElementById('pick-b').value;
+            fillSelect(document.getElementById('pick-a'), a); fillSelect(document.getElementById('pick-b'), b); render();
+        });
+    </script>
+</body>
+</html>

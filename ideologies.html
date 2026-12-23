@@ -9,6 +9,7 @@
     <script src="theme.js"></script>
     <script src="translations.js"></script>
     <script src="i18n.js"></script>
+    <link rel="stylesheet" href="xmas.css">
 </head>
 <body>
     <div class="main-container">
@@ -16,6 +17,7 @@
         <p class="intro-text" data-i18n="allIdeologiesIntro">Below is a collection of all ideologies included in NeoBetterValues, divided by their political category.</p>
         
         <input id="search-box" class="search-box" type="search" autocomplete="off" aria-label="Search">
+        <div class="button-container"><button onclick="location.href='compare.html'" data-i18n="compareLink">Compare ideologies</button> <button type="button" onclick="surpriseMe()" data-i18n="surpriseMe">Surprise me</button></div>
         <div id="ideologies-container"></div>
         
         <div id="buttons" style="margin-top: 40px; padding-bottom: 60px;">
@@ -98,6 +100,14 @@
             renderIdeologies();
         });
         window.addEventListener('languageChanged', renderIdeologies);
+    </script>
+    <script>
+        // Open a random ideology's description page.
+        function surpriseMe() {
+            const names = Object.keys(ideologies);
+            const pick = names[Math.floor(Math.random() * names.length)];
+            location.href = 'description.html?type=ideology&id=' + encodeURIComponent(pick);
+        }
     </script>
 </body>
 </html>

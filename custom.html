@@ -9,6 +9,7 @@
     <script src="theme.js"></script>
     <script src="translations.js"></script>
     <script src="i18n.js"></script>
+    <link rel="stylesheet" href="xmas.css">
 </head>
 <body>
     <div class="main-container">
@@ -16,9 +17,10 @@
             <div class="top-section">
                 <div class="title-container">
                     <h1>NeoBetterValues</h1>
-                    <span class="version-text">v4.2</span>
+                    <span class="version-text">v1.4</span>
                 </div>
                 <p class="custom-subtitle" data-i18n="customResults">Custom results</p>
+                <p class="multi-hint" data-i18n="multiHint">Pick as many values as you like in each category. Click a chosen value again to remove it.</p>
                 <div id="results-container"></div>
             </div>
 
@@ -37,6 +39,7 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="vendor/html-to-image.js"></script>
     <script src="export.js"></script>
     <script>
         let customResults = JSON.parse(localStorage.getItem('customQuizResults') || '{}');
@@ -62,11 +65,20 @@
             }
         }
 
+        // Each category holds a list of chosen values (multi-select, like the complex test).
+        // Older saves stored a single id, so picksFor() accepts either form.
+        function picksFor(category) {
+            const v = customResults[category];
+            return Array.isArray(v) ? v : (v ? [v] : []);
+        }
+
         function selectCustomValue(category, valId) {
-            if (valId) {
-                customResults[category] = valId;
-            } else {
+            if (!valId) {
                 delete customResults[category];
+            } else {
+                const list = picksFor(category);
+                const next = list.includes(valId) ? list.filter(x => x !== valId) : [...list, valId];
+                if (next.length) customResults[category] = next; else delete customResults[category];
             }
             saveCustomResults();
             closeAllValueDropdowns();
@@ -102,7 +114,7 @@
                     const allowed = Array.isArray(requirements[category])
                         ? requirements[category]
                         : [requirements[category]];
-                    return allowed.includes(customResults[category]);
+                    return picksFor(category).some(v => allowed.includes(v));
                 });
 
                 if (isFullMatch) {
@@ -137,8 +149,9 @@
                     const allowed = Array.isArray(requirements[category])
                         ? requirements[category]
                         : [requirements[category]];
-                    const userVal = customResults[category];
-                    if (!userVal) return;
+                    const userVals = picksFor(category);
+                    if (!userVals.length) return;
+                    const userVal = userVals.find(v => allowed.includes(v)) || userVals[0];
 
                     if (allowed.includes(userVal)) {
                         score += 1.0;
@@ -220,7 +233,8 @@
             container.innerHTML = '';
 
             categories.forEach(category => {
-                const selectedVal = customResults[category];
+                const picks = picksFor(category);
+                const selectedVal = picks[0];
                 const item = document.createElement('div');
                 item.className = 'result-item custom-result-item';
 
@@ -244,10 +258,17 @@
                     triggerBtn.appendChild(emptyCircle);
                 }
 
+                if (picks.length > 1) {
+                    const badge = document.createElement('span');
+                    badge.className = 'multi-count';
+                    badge.innerText = '+' + (picks.length - 1);
+                    triggerBtn.appendChild(badge);
+                }
+
                 const labelText = document.createElement('p');
                 labelText.className = 'result-text';
-                labelText.innerText = selectedVal
-                    ? I18n.getValueName(category, selectedVal)
+                labelText.innerText = picks.length
+                    ? picks.map(v => I18n.getValueName(category, v)).join(', ')
                     : I18n.getCategoryTitle(category);
 
                 const dropdown = document.createElement('div');
@@ -255,7 +276,7 @@
                 dropdown.setAttribute('role', 'menu');
                 dropdown.onclick = (e) => e.stopPropagation();
 
-                if (selectedVal) {
+                if (picks.length) {
                     const clearBtn = document.createElement('button');
                     clearBtn.type = 'button';
                     clearBtn.className = 'value-option-btn value-clear-btn';
@@ -268,7 +289,11 @@
                 valueIds.forEach(valId => {
                     const optBtn = document.createElement('button');
                     optBtn.type = 'button';
-                    optBtn.className = `value-option-btn ${valId === selectedVal ? 'selected' : ''}`;
+                    optBtn.className = `value-option-btn ${picks.includes(valId) ? 'selected' : ''}`;
+                    optBtn.setAttribute('aria-pressed', picks.includes(valId) ? 'true' : 'false');
+                    const tick = document.createElement('span');
+                    tick.className = 'option-tick';
+                    tick.innerText = picks.includes(valId) ? '\u2713' : '+';
                     optBtn.onclick = () => selectCustomValue(category, valId);
 
                     const optImg = createValueIcon(category, valId, 'value-option-icon', I18n.getValueName(category, valId));
@@ -279,6 +304,7 @@
 
                     optBtn.appendChild(optImg);
                     optBtn.appendChild(optLabel);
+                    optBtn.appendChild(tick);
                     dropdown.appendChild(optBtn);
                 });
 

@@ -1,0 +1,2 @@
+html-to-image (version 1.11.13) is distributed under the MIT License.
+Copyright (c) bubkoo. https://github.com/bubkoo/html-to-image

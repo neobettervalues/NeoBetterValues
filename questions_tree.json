@@ -39,6 +39,38 @@
           "de": "Ein spezifischeres oder alternatives Modell",
           "es": "Un modelo más específico o alternativo",
           "next": "e_more"
+        },
+        {
+          "next": "kleptocracy",
+          "en": "Officials use public office to take money from the state and its people",
+          "uk": "Officials use public office to take money from the state and its people",
+          "ru": "Officials use public office to take money from the state and its people",
+          "de": "Officials use public office to take money from the state and its people",
+          "es": "Officials use public office to take money from the state and its people"
+        },
+        {
+          "next": "plutocracy",
+          "en": "The wealthy hold political power because their money buys influence",
+          "uk": "The wealthy hold political power because their money buys influence",
+          "ru": "The wealthy hold political power because their money buys influence",
+          "de": "The wealthy hold political power because their money buys influence",
+          "es": "The wealthy hold political power because their money buys influence"
+        },
+        {
+          "next": "technofeudalism",
+          "en": "A few platform owners control digital infrastructure and collect rent from everyone who uses it",
+          "uk": "A few platform owners control digital infrastructure and collect rent from everyone who uses it",
+          "ru": "A few platform owners control digital infrastructure and collect rent from everyone who uses it",
+          "de": "A few platform owners control digital infrastructure and collect rent from everyone who uses it",
+          "es": "A few platform owners control digital infrastructure and collect rent from everyone who uses it"
+        },
+        {
+          "next": "hyperconsumerism",
+          "en": "Continuous, ever-growing consumption is the main source of identity and purpose",
+          "uk": "Continuous, ever-growing consumption is the main source of identity and purpose",
+          "ru": "Continuous, ever-growing consumption is the main source of identity and purpose",
+          "de": "Continuous, ever-growing consumption is the main source of identity and purpose",
+          "es": "Continuous, ever-growing consumption is the main source of identity and purpose"
         }
       ]
     },
@@ -269,6 +301,14 @@
           "de": "Staatlich gestützte Monopole und Rechtsprivilegien an marktbeherrschende Megakonzerne vergeben",
           "es": "Otorgar monopolios respaldados por el Estado y privilegios legales a megacorporaciones dominantes",
           "next": "corporatocracy"
+        },
+        {
+          "en": "A state-led national development strategy that steers private firms toward growth and industrial targets",
+          "uk": "Державна стратегія національного розвитку, що спрямовує приватні фірми до цілей зростання та індустріалізації",
+          "ru": "Государственная стратегия национального развития, направляющая частные фирмы к целям роста и индустриализации",
+          "de": "Eine staatlich geführte nationale Entwicklungsstrategie, die private Unternehmen auf Wachstums- und Industrieziele ausrichtet",
+          "es": "Una estrategia nacional de desarrollo dirigida por el Estado que orienta a las empresas privadas hacia metas de crecimiento e industrialización",
+          "next": "developmentalism"
         }
       ]
     },
@@ -618,7 +658,7 @@
           "ru": "Передать корпоративную собственность работникам при сохранении технической иерархии и единства государства",
           "de": "Unternehmenseigentum auf die Arbeiter übertragen und dabei technische Hierarchie und Staatseinheit bewahren",
           "es": "Transferir la propiedad corporativa a los trabajadores preservando la jerarquía técnica y la unidad del Estado",
-          "next": "hierarchical_communism"
+          "next": "proprietary_corporatism"
         },
         {
           "en": "Having state officials manage the national economy like a household to grow the public treasury",
@@ -730,7 +770,7 @@
       "id": "corporatocracy"
     },
     {
-      "id": "hierarchical_communism"
+      "id": "proprietary_corporatism"
     },
     {
       "id": "cybernetic_socialism"
@@ -887,6 +927,14 @@
           "de": "Geringverdiener durch pauschale Kopfsteuern, Einkommensobergrenzen oder Abgaben auf Grundgüter effektiver stärker belasten",
           "es": "Imponer una carga fiscal efectiva mayor a quienes ganan menos mediante impuestos fijos por cabeza, topes de ingresos o gravámenes sobre bienes básicos",
           "next": "regressive_taxation"
+        },
+        {
+          "en": "Split the tax burden among workers, employers, and the state, as in corporatist social insurance",
+          "uk": "Розподілити податковий тягар між працівниками, роботодавцями та державою, як у корпоратистському соціальному страхуванні",
+          "ru": "Разделить налоговое бремя между работниками, работодателями и государством, как в корпоративистском социальном страховании",
+          "de": "Die Steuerlast auf Arbeitnehmer, Arbeitgeber und Staat verteilen, wie in korporatistischen Sozialversicherungen",
+          "es": "Repartir la carga fiscal entre trabajadores, empleadores y el Estado, como en los seguros sociales corporatistas",
+          "next": "tripartite_taxation"
         }
       ]
     },
@@ -1488,6 +1536,22 @@
           "de": "Wissen, Gerichte, gewählte Monarchen oder aktive Bürger",
           "es": "Conocimiento, tribunales, monarcas electos o ciudadanos activos",
           "next": "a_more"
+        },
+        {
+          "next": "kakistocracy",
+          "en": "Power belongs to the least qualified or least principled",
+          "uk": "Power belongs to the least qualified or least principled",
+          "ru": "Power belongs to the least qualified or least principled",
+          "de": "Power belongs to the least qualified or least principled",
+          "es": "Power belongs to the least qualified or least principled"
+        },
+        {
+          "next": "gerontocracy",
+          "en": "Political power belongs mainly to the oldest members of society",
+          "uk": "Political power belongs mainly to the oldest members of society",
+          "ru": "Political power belongs mainly to the oldest members of society",
+          "de": "Political power belongs mainly to the oldest members of society",
+          "es": "Political power belongs mainly to the oldest members of society"
         }
       ]
     },
@@ -1599,7 +1663,7 @@
           "ru": "Избранные представители управляют страной в рамках конституционной республики",
           "de": "Gewählte Amtsträger regieren innerhalb einer konstitutionellen Republik",
           "es": "Funcionarios electos gobiernan dentro de una república constitucional",
-          "next": "representative_democracy"
+          "next": "a_rep_form"
         },
         {
           "en": "An elected parliament shares power with a monarch bound by a constitution",
@@ -1963,6 +2027,40 @@
           "next": "participatory_democracy"
         }
       ]
+    },
+    {
+      "id": "a_rep_form",
+      "en": "Which form of representative democracy?",
+      "uk": "Яка форма представницької демократії?",
+      "ru": "Какая форма представительной демократии?",
+      "de": "Welche Form der repräsentativen Demokratie?",
+      "es": "¿Qué forma de democracia representativa?",
+      "options": [
+        {
+          "en": "The government is formed from and answers to an elected parliament",
+          "uk": "Уряд формується з обраного парламенту і підзвітний йому",
+          "ru": "Правительство формируется из избранного парламента и подотчётно ему",
+          "de": "Die Regierung wird aus dem gewählten Parlament gebildet und ist ihm verantwortlich",
+          "es": "El gobierno se forma a partir del parlamento elegido y le rinde cuentas",
+          "next": "parliamentary_democracy"
+        },
+        {
+          "en": "A directly elected president heads the government, separate from the legislature",
+          "uk": "Прямо обраний президент очолює уряд, окремо від законодавчого органу",
+          "ru": "Напрямую избранный президент возглавляет правительство, отдельно от законодательного органа",
+          "de": "Ein direkt gewählter Präsident führt die Regierung, getrennt vom Parlament",
+          "es": "Un presidente elegido directamente encabeza el gobierno, separado del legislativo",
+          "next": "presidential_democracy"
+        },
+        {
+          "en": "Both an elected president and a prime minister share executive power",
+          "uk": "Обраний президент і прем'єр-міністр розділяють виконавчу владу",
+          "ru": "Избранный президент и премьер-министр разделяют исполнительную власть",
+          "de": "Ein gewählter Präsident und ein Premierminister teilen sich die Exekutive",
+          "es": "Un presidente elegido y un primer ministro comparten el poder ejecutivo",
+          "next": "semi_presidential_democracy"
+        }
+      ]
     }
   ],
   "nation": [
@@ -2005,6 +2103,14 @@
           "de": "Verfassung, Heimatort oder Assimilation",
           "es": "Una constitución, la localidad o la asimilación",
           "next": "n_more"
+        },
+        {
+          "next": "dynastic_loyalty",
+          "en": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
+          "uk": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
+          "ru": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
+          "de": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
+          "es": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution"
         }
       ]
     },
@@ -3429,6 +3535,22 @@
           "de": "Wie frei bin ich, und was bestimmt mein Schicksal?",
           "es": "¿Qué tan libre soy y qué gobierna mi destino?",
           "next": "p_fate"
+        },
+        {
+          "next": "obscurantism",
+          "en": "Knowledge is kept from the public or confused on purpose",
+          "uk": "Knowledge is kept from the public or confused on purpose",
+          "ru": "Knowledge is kept from the public or confused on purpose",
+          "de": "Knowledge is kept from the public or confused on purpose",
+          "es": "Knowledge is kept from the public or confused on purpose"
+        },
+        {
+          "next": "dilettantism",
+          "en": "Superficial, amateur engagement is preferred to deep expertise",
+          "uk": "Superficial, amateur engagement is preferred to deep expertise",
+          "ru": "Superficial, amateur engagement is preferred to deep expertise",
+          "de": "Superficial, amateur engagement is preferred to deep expertise",
+          "es": "Superficial, amateur engagement is preferred to deep expertise"
         }
       ]
     },
@@ -3891,6 +4013,14 @@
           "de": "Eine zeitlose Weisheit liegt allen großen spirituellen Traditionen zugrunde",
           "es": "Una sabiduría atemporal subyace a todas las grandes tradiciones espirituales",
           "next": "perennialism"
+        },
+        {
+          "en": "Divine truth illuminates the mind, and grace shapes the moral will",
+          "uk": "Божественна істина освітлює розум, а благодать формує моральну волю",
+          "ru": "Божественная истина озаряет разум, а благодать формирует нравственную волю",
+          "de": "Göttliche Wahrheit erleuchtet den Geist, und die Gnade formt den sittlichen Willen",
+          "es": "La verdad divina ilumina la mente, y la gracia moldea la voluntad moral",
+          "next": "augustinianism"
         }
       ]
     },
@@ -4213,6 +4343,14 @@
           "de": "Rechte, Recht und das, was Menschen zusteht",
           "es": "Derechos, ley y lo que se debe a las personas",
           "next": "e_rights"
+        },
+        {
+          "next": "social_darwinism",
+          "en": "Society is a struggle for survival in which the strong should prevail",
+          "uk": "Society is a struggle for survival in which the strong should prevail",
+          "ru": "Society is a struggle for survival in which the strong should prevail",
+          "de": "Society is a struggle for survival in which the strong should prevail",
+          "es": "Society is a struggle for survival in which the strong should prevail"
         }
       ]
     },

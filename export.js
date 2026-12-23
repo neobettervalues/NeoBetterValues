@@ -1,6 +1,6 @@
-/* NeoBetterValues v1.3: shared helpers for exporting results as an image and sharing results by link. */
+/* NeoBetterValues v1.4: shared helpers for exporting results as an image and sharing results by link. */
 const NBV = (function () {
-    const VERSION = 'v1.3';
+    const VERSION = 'v1.4';
 
     function cssVar(name, fallback) {
         const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -100,14 +100,45 @@ const NBV = (function () {
         return { text, color: hasBg ? bg : cs.borderColor || cs.color, filled: hasBg };
     }
 
+    // Screenshot of what is on the page: the result label, then the chosen values, as they look on screen.
+    async function exportScreenshot() {
+        // The real elements (not copies) are moved into a capture box, so ids and styles stay intact.
+        // They are moved back afterwards.
+        const ids = ['label', 'secondary-label', 'results-container'];
+        const moved = [];
+        const box = document.createElement('div');
+        box.style.cssText = 'position:absolute;left:0;top:0;width:900px;padding:40px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;background:' + cssVar('--bg-color', '#18181b') + ';';
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el || getComputedStyle(el).display === 'none') return;
+            moved.push({ el, parent: el.parentNode, next: el.nextSibling });
+            box.appendChild(el);
+        });
+        document.body.appendChild(box);
+        try {
+            const url = await htmlToImage.toPng(box, { pixelRatio: 2, cacheBust: true, backgroundColor: cssVar('--bg-color', '#18181b') });
+            const a = document.createElement('a');
+            a.href = url; a.download = 'neobettervalues-result.png';
+            document.body.appendChild(a); a.click(); a.remove();
+        } finally {
+            moved.reverse().forEach(m => m.parent.insertBefore(m.el, m.next));
+            box.remove();
+        }
+    }
+
     async function exportImage(results) {
-        const FONT = '"Quicksand", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif';
+        if (window.htmlToImage && document.getElementById('results-container')) {
+            try { await exportScreenshot(); return; } catch (err) { /* fall back to the drawn image below */ }
+        }
+        return exportCanvas(results);
+    }
+
+    async function exportCanvas(results) {
+        const FONT = '"Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif';
         const bgColor = cssVar('--bg-color', '#18181b');
         const cardBg = cssVar('--card-bg', '#27272a');
-        const cardBorder = cssVar('--card-border', '#3f3f46');
         const textPrimary = cssVar('--text-primary', '#fafafa');
         const textDim = cssVar('--text-dim', '#a1a1aa');
-        const accent = cssVar('--accent-primary', '#e4e4e7');
 
         const entries = [];
         categories.forEach(c => {
@@ -117,108 +148,66 @@ const NBV = (function () {
         const primary = readLabel('label');
         const secondary = readLabel('secondary-label');
 
-        const W = 1200, PAD = 60, GAP = 20, COLS = 4;
+        const W = 1200, PAD = 48, GAP = 24, COLS = 4;
         const cardW = Math.floor((W - PAD * 2 - GAP * (COLS - 1)) / COLS);
-        const cardH = 214;
-        const rows = Math.max(1, Math.ceil(entries.length / COLS));
-        let y = PAD;
-        const headerH = 76;
+        const cellH = 214;
+        const rows = Math.ceil(entries.length / COLS);
         const primaryH = primary ? 124 : 0;
-        const secondaryH = secondary ? 78 : 0;
-        const H = PAD + headerH + 28 + primaryH + (primary ? 18 : 0) + secondaryH + (secondary ? 34 : 18)
-                  + rows * cardH + (rows - 1) * GAP + 70 + PAD / 2;
+        const secondaryH = secondary ? 64 : 0;
+        const topH = (primary ? primaryH + 22 : 0) + (secondary ? secondaryH + 30 : 0);
+        const pulseH = 0;
+        const H = PAD + topH + rows * cellH + Math.max(0, rows - 1) * GAP + pulseH + PAD;
 
         const canvas = document.createElement('canvas');
-        canvas.width = W;
-        canvas.height = H;
+        canvas.width = W; canvas.height = Math.max(H, 200);
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, W, H);
-
-        // header
+        ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, canvas.height);
         ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = textPrimary;
-        ctx.font = `800 46px ${FONT}`;
-        ctx.textAlign = 'left';
-        ctx.fillText('NeoBetterValues', PAD, y + 44);
-        const titleW = ctx.measureText('NeoBetterValues').width;
-        ctx.font = `800 20px ${FONT}`;
-        const vW = ctx.measureText(VERSION).width + 28;
-        roundRect(ctx, PAD + titleW + 16, y + 14, vW, 36, 18);
-        ctx.fillStyle = cardBg; ctx.fill();
-        ctx.strokeStyle = cardBorder; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = textDim; ctx.textAlign = 'center';
-        ctx.fillText(VERSION, PAD + titleW + 16 + vW / 2, y + 39);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = textDim;
-        ctx.font = `600 20px ${FONT}`;
-        ctx.fillText(new Date().toLocaleDateString(), W - PAD, y + 40);
-        y += headerH + 28;
+        let y = PAD;
 
-        // primary result
+        // results on top, as on the results page
         if (primary) {
-            roundRect(ctx, PAD, y, W - PAD * 2, primaryH, 28);
+            roundRect(ctx, PAD, y, W - PAD * 2, primaryH, primaryH / 2);
             ctx.fillStyle = primary.filled ? primary.color : cardBg; ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
-            let size = 58;
-            ctx.font = `800 ${size}px ${FONT}`;
-            while (ctx.measureText(primary.text).width > W - PAD * 2 - 60 && size > 28) { size -= 2; ctx.font = `800 ${size}px ${FONT}`; }
-            ctx.fillText(primary.text, W / 2, y + primaryH / 2 + size * 0.34);
-            y += primaryH + 18;
+            ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+            let size = 56; ctx.font = `800 ${size}px ${FONT}`;
+            while (ctx.measureText(primary.text).width > W - PAD * 2 - 90 && size > 26) { size -= 2; ctx.font = `800 ${size}px ${FONT}`; }
+            ctx.fillText(primary.text, W / 2, y + primaryH / 2 + size * 0.36);
+            y += primaryH + 22;
         }
         if (secondary) {
-            roundRect(ctx, PAD + 40, y, W - PAD * 2 - 80, secondaryH - 14, 22);
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = secondary.color; ctx.stroke();
-            ctx.fillStyle = textPrimary;
-            ctx.textAlign = 'center';
-            let size = 26;
-            ctx.font = `700 ${size}px ${FONT}`;
-            while (ctx.measureText(secondary.text).width > W - PAD * 2 - 140 && size > 14) { size -= 1; ctx.font = `700 ${size}px ${FONT}`; }
-            ctx.fillText(secondary.text, W / 2, y + (secondaryH - 14) / 2 + size * 0.34);
-            y += secondaryH + 20;
-        } else {
-            y += 18;
+            roundRect(ctx, PAD + 60, y, W - PAD * 2 - 120, secondaryH, secondaryH / 2);
+            ctx.lineWidth = 3; ctx.strokeStyle = secondary.color; ctx.stroke();
+            ctx.fillStyle = textPrimary; ctx.textAlign = 'center';
+            let size = 26; ctx.font = `700 ${size}px ${FONT}`;
+            while (ctx.measureText(secondary.text).width > W - PAD * 2 - 160 && size > 14) { size -= 1; ctx.font = `700 ${size}px ${FONT}`; }
+            ctx.fillText(secondary.text, W / 2, y + secondaryH / 2 + size * 0.36);
+            y += secondaryH + 30;
         }
 
-        // value cards
+        // chosen values: icon, name and category, drawn like the site's own result items
         const images = await Promise.all(entries.map(e => loadImage(getValueIconPath(e.category, e.id))));
         entries.forEach((e, i) => {
-            const col = i % COLS, row = Math.floor(i / COLS);
-            const x = PAD + col * (cardW + GAP);
-            const cy = y + row * (cardH + GAP);
-            roundRect(ctx, x, cy, cardW, cardH, 22);
-            ctx.fillStyle = cardBg; ctx.fill();
-            ctx.lineWidth = 2; ctx.strokeStyle = cardBorder; ctx.stroke();
-
-            const size = 92;
-            const ix = x + (cardW - size) / 2, iy = cy + 18;
+            const row = Math.floor(i / COLS), rowStart = row * COLS;
+            const rowCount = Math.min(COLS, entries.length - rowStart);
+            const rowW = rowCount * cardW + (rowCount - 1) * GAP;
+            const offset = (W - PAD * 2 - rowW) / 2;          // centres an unfinished last row
+            const x = PAD + offset + (i - rowStart) * (cardW + GAP);
+            const cy = y + row * (cellH + GAP);
+            const size = 120;
+            const ix = x + (cardW - size) / 2;
             const img = images[i];
-            if (img) {
-                try { ctx.drawImage(img, ix, iy, size, size); } catch (err) { /* ignore a single bad icon */ }
-            } else {
-                ctx.beginPath(); ctx.arc(ix + size / 2, iy + size / 2, size / 2, 0, Math.PI * 2);
-                ctx.fillStyle = cardBorder; ctx.fill();
-                ctx.fillStyle = textDim; ctx.font = `800 24px ${FONT}`; ctx.textAlign = 'center';
-                ctx.fillText('N/A', ix + size / 2, iy + size / 2 + 8);
-            }
-
+            if (img) { try { ctx.drawImage(img, ix, cy, size, size); } catch (err) {} }
             ctx.textAlign = 'center';
             ctx.fillStyle = textPrimary;
             ctx.font = `800 22px ${FONT}`;
-            const lines = wrapText(ctx, I18n.getValueName(e.category, e.id), cardW - 28, 2);
-            lines.forEach((ln, li) => ctx.fillText(ln, x + cardW / 2, cy + 142 + li * 26));
+            const lines = wrapText(ctx, I18n.getValueName(e.category, e.id), cardW - 8, 2);
+            lines.forEach((ln, li) => ctx.fillText(ln, x + cardW / 2, cy + size + 34 + li * 26));
             ctx.fillStyle = textDim;
-            ctx.font = `600 15px ${FONT}`;
-            ctx.fillText(String(I18n.getCategoryTitle(e.category)).toUpperCase(), x + cardW / 2, cy + cardH - 14);
+            ctx.font = `700 14px ${FONT}`;
+            const catY = cy + size + 34 + (lines.length - 1) * 26 + 34;
+            ctx.fillText(String(I18n.getCategoryTitle(e.category)).toUpperCase(), x + cardW / 2, catY);
         });
-
-        // footer
-        ctx.textAlign = 'center';
-        ctx.fillStyle = textDim;
-        ctx.font = `600 18px ${FONT}`;
-        ctx.fillText(`NeoBetterValues ${VERSION}  \u00b7  ` + t('menuAttribution', 'Based on NeoValues \u00b7 CC BY-NC-SA 4.0'), W / 2, H - PAD / 2 - 4);
 
         try {
             const blob = await new Promise((resolve, reject) => {
@@ -227,9 +216,7 @@ const NBV = (function () {
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = 'neobettervalues-result.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 4000);
         } catch (err) {
             alert(t('exportFailed', 'Could not create the image. Open the site over http(s) and try again.'));

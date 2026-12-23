@@ -24,3 +24,5 @@ The Futurism icon (dagger and oak branches) is the supplied SVG, unchanged. The 
 Many generated icons now use detailed illustrations from Game-icons.net (https://game-icons.net), licensed CC BY 3.0 and credited to the individual contributors named there, including Lorc and Delapouite. The glyphs were recolored and placed inside badges made for this project.
 
 The Traditional Progressivism icon is credited to @k.6746 on Discord.
+
+The philosophical (added), praxis (added), and named-value icons (Technological Meliorism, Appropriate Technology, Constitutional Patriotism, Localism, Participatory Democracy, Folk Traditionalism, Libertinism) use single glyphs from Game-icons.net (https://game-icons.net, CC BY 3.0, credited to the individual artists listed there), placed in badges made for this project.

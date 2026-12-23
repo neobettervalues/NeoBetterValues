@@ -9,6 +9,8 @@
     <script src="theme.js"></script>
     <script src="translations.js"></script>
     <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
 </head>
 <body>
     <div class="main-container">
@@ -16,7 +18,10 @@
             <h2 id="question"></h2>
         </div>
         
+        <input id="value-search" class="search-box" type="search" autocomplete="off" aria-label="Search values in this question" placeholder="Search values in this question">
+        <div id="value-results"></div>
         <div id="buttons"></div>
+        <p id="keyboard-hint" class="keyboard-hint">Press 1 to 9 to choose, arrow keys to move, Backspace to go back.</p>
         
         <div class="button-container">
             <button id="back-button" onclick="previousQuestion()" data-i18n="backToInstructions">Back to Instructions</button>
