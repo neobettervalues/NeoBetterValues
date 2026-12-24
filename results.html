@@ -38,7 +38,6 @@
                     <button type="button" onclick="copyResultAsText(this)" data-i18n="copyAsText">Copy as text</button>
                     <button type="button" onclick="retakeTest()" data-i18n="retakeTest">Retake the test</button>
                     <button type="button" onclick="window.print()" data-i18n="printResults">Print results</button>
-                    <button type="button" onclick="location.href='compass.html'">Private compass</button>
                     <button onclick="location.href='index.html'" data-i18n="backToMenu">Back to menu</button>
                 </div>
             </div>
@@ -217,6 +216,23 @@
                 }
             } else {
                 labelDiv.innerText = I18n.t("noExactMatch");
+                // name the ideology: the typed name becomes the result label (and the title in the export)
+                const nameKey = 'customIdeologyName:' + NBV.encodeResults(results).slice(0, 80);
+                document.querySelectorAll('#ideology-name').forEach(n => n.remove());
+                const nameBox = document.createElement('input');
+                nameBox.id = 'ideology-name';
+                nameBox.className = 'search-box name-box';
+                nameBox.maxLength = 60;
+                nameBox.placeholder = I18n.t('nameYourIdeology');
+                nameBox.setAttribute('aria-label', I18n.t('nameYourIdeology'));
+                nameBox.value = localStorage.getItem(nameKey) || '';
+                nameBox.addEventListener('input', () => {
+                    const name = nameBox.value.trim();
+                    if (name) localStorage.setItem(nameKey, name); else localStorage.removeItem(nameKey);
+                    labelDiv.innerText = name || I18n.t('noExactMatch');
+                });
+                labelDiv.insertAdjacentElement('afterend', nameBox);
+                if (nameBox.value.trim()) labelDiv.innerText = nameBox.value.trim();
             }
 
             const secondaryLabelDiv = document.getElementById('secondary-label');

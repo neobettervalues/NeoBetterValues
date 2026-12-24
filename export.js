@@ -101,7 +101,7 @@ const NBV = (function () {
     }
 
     // Screenshot of what is on the page: the result label, then the chosen values, as they look on screen.
-    async function exportScreenshot() {
+    async function exportScreenshot(results) {
         // The real elements (not copies) are moved into a portrait capture box, so ids and styles stay intact.
         // They are moved back afterwards, and the grid's temporary layout is undone.
         const ids = ['label', 'secondary-label', 'results-container'];
@@ -114,9 +114,34 @@ const NBV = (function () {
         title.style.cssText = 'font-size:34px;font-weight:800;letter-spacing:-0.5px;color:' + text + ';';
         box.appendChild(title);
         let grid = null, gridStyle = '';
+        // custom mode shows its chip sections on the page; the export shows only the chosen values, as a grid
+        const container = document.getElementById('results-container');
+        let replacement = null;
+        if (container && container.classList.contains('custom-sections')) {
+            const dim = cssVar('--text-dim', '#a1a1aa');
+            replacement = document.createElement('div');
+            replacement.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;width:100%;';
+            categories.forEach(c => {
+                const v = results && results[c];
+                (Array.isArray(v) ? v : (v ? [v] : [])).forEach(id => {
+                    const item = document.createElement('div');
+                    item.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:8px;';
+                    item.appendChild(createValueIcon(c, id, 'result-icon', I18n.getValueName(c, id)));
+                    const name = document.createElement('p');
+                    name.style.cssText = 'margin:0;font-weight:800;font-size:0.9rem;text-align:center;color:' + text + ';';
+                    name.innerText = I18n.getValueName(c, id);
+                    const cat = document.createElement('p');
+                    cat.style.cssText = 'margin:0;font-size:0.72rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:' + dim + ';';
+                    cat.innerText = I18n.getCategoryTitle(c);
+                    item.appendChild(name); item.appendChild(cat);
+                    replacement.appendChild(item);
+                });
+            });
+        }
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (!el || getComputedStyle(el).display === 'none') return;
+            if (id === 'results-container' && replacement) { box.appendChild(replacement); return; }
             moved.push({ el, parent: el.parentNode, next: el.nextSibling });
             if (id === 'results-container') { grid = el; gridStyle = el.getAttribute('style') || ''; el.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; el.style.width = '100%'; }
             box.appendChild(el);
@@ -136,7 +161,7 @@ const NBV = (function () {
 
     async function exportImage(results) {
         if (window.htmlToImage && document.getElementById('results-container')) {
-            try { await exportScreenshot(); return; } catch (err) { /* fall back to the drawn image below */ }
+            try { await exportScreenshot(results); return; } catch (err) { /* fall back to the drawn image below */ }
         }
         return exportCanvas(results);
     }

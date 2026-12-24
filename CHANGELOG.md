@@ -185,3 +185,14 @@ Added since then:
 
 ## Export layout (v1.4)
 - The exported image is portrait (720 px wide). It starts with the NeoBetterValues title, then the result label, the next-closest line, and the values in three columns.
+
+## Private compass removed (v1.4)
+- Removed compass.html, compass.js, compass-data.js and the 'Private compass' button on the results page.
+
+## Naming and clash cards (v1.4)
+- Restored the 'Name your ideology' box under 'No exact match'. The typed name becomes the result label and the export title, and it is kept for that result.
+- The biggest clashes are shown as cards, each with a percentage bar.
+
+## Custom mode (v1.4)
+- Custom results (custom mode) works again and is easier to use: each category is a collapsible section with its values as tap-to-select chips, and any number can be chosen per category. This replaces the circle-and-dropdown layout.
+- Custom exports show the chosen values as a grid under the NeoBetterValues title.

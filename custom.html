@@ -226,103 +226,51 @@
             }
         }
 
+        // Custom mode: every category is a collapsible section with its values as chips.
+        // Tap a chip to add or remove that value; any number can be chosen per category.
+        const openCustomSections = new Set();
+
         function renderCustomPage() {
             const container = document.getElementById('results-container');
             if (!container) return;
-
             container.innerHTML = '';
+            container.className = 'custom-sections';
 
             categories.forEach(category => {
                 const picks = picksFor(category);
-                const selectedVal = picks[0];
-                const item = document.createElement('div');
-                item.className = 'result-item custom-result-item';
-
-                const triggerBtn = document.createElement('button');
-                triggerBtn.type = 'button';
-                triggerBtn.className = 'custom-circle-trigger';
-                triggerBtn.setAttribute('aria-haspopup', 'true');
-                triggerBtn.setAttribute('aria-expanded', 'false');
-                triggerBtn.title = I18n.getCategoryTitle(category);
-                triggerBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    toggleValueDropdown(item, triggerBtn);
-                };
-
-                if (selectedVal) {
-                    const img = createValueIcon(category, selectedVal, 'result-icon', I18n.getValueName(category, selectedVal));
-                    triggerBtn.appendChild(img);
-                } else {
-                    const emptyCircle = document.createElement('div');
-                    emptyCircle.className = 'empty-value-circle';
-                    triggerBtn.appendChild(emptyCircle);
-                }
-
-                if (picks.length > 1) {
-                    const badge = document.createElement('span');
-                    badge.className = 'multi-count';
-                    badge.innerText = '+' + (picks.length - 1);
-                    triggerBtn.appendChild(badge);
-                }
-
-                const labelText = document.createElement('p');
-                labelText.className = 'result-text';
-                labelText.innerText = picks.length
-                    ? picks.map(v => I18n.getValueName(category, v)).join(', ')
-                    : I18n.getCategoryTitle(category);
-
-                const dropdown = document.createElement('div');
-                dropdown.className = 'value-dropdown';
-                dropdown.setAttribute('role', 'menu');
-                dropdown.onclick = (e) => e.stopPropagation();
-
-                if (picks.length) {
-                    const clearBtn = document.createElement('button');
-                    clearBtn.type = 'button';
-                    clearBtn.className = 'value-option-btn value-clear-btn';
-                    clearBtn.innerText = `× ${I18n.t("clearSelection")}`;
-                    clearBtn.onclick = () => selectCustomValue(category, null);
-                    dropdown.appendChild(clearBtn);
-                }
-
-                const valueIds = categoryValues[category] || [];
-                valueIds.forEach(valId => {
-                    const optBtn = document.createElement('button');
-                    optBtn.type = 'button';
-                    optBtn.className = `value-option-btn ${picks.includes(valId) ? 'selected' : ''}`;
-                    optBtn.setAttribute('aria-pressed', picks.includes(valId) ? 'true' : 'false');
-                    const tick = document.createElement('span');
-                    tick.className = 'option-tick';
-                    tick.innerText = picks.includes(valId) ? '\u2713' : '+';
-                    optBtn.onclick = () => selectCustomValue(category, valId);
-
-                    const optImg = createValueIcon(category, valId, 'value-option-icon', I18n.getValueName(category, valId));
-
-                    const optLabel = document.createElement('span');
-                    optLabel.className = 'value-option-label';
-                    optLabel.innerText = I18n.getValueName(category, valId);
-
-                    optBtn.appendChild(optImg);
-                    optBtn.appendChild(optLabel);
-                    optBtn.appendChild(tick);
-                    dropdown.appendChild(optBtn);
+                const details = document.createElement('details');
+                details.className = 'custom-section';
+                details.open = openCustomSections.has(category);
+                details.addEventListener('toggle', () => {
+                    if (details.open) openCustomSections.add(category); else openCustomSections.delete(category);
                 });
 
-                item.appendChild(triggerBtn);
-                item.appendChild(labelText);
-                item.appendChild(dropdown);
-                container.appendChild(item);
+                const summary = document.createElement('summary');
+                summary.className = 'custom-section-title';
+                summary.innerText = I18n.getCategoryTitle(category) + (picks.length ? '  (' + picks.length + ')' : '');
+                details.appendChild(summary);
+
+                const chips = document.createElement('div');
+                chips.className = 'chip-grid';
+                (categoryValues[category] || []).forEach(valId => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    const selected = picks.includes(valId);
+                    chip.className = 'value-chip' + (selected ? ' selected' : '');
+                    chip.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                    const icon = createValueIcon(category, valId, 'chip-icon', I18n.getValueName(category, valId));
+                    const name = document.createElement('span');
+                    name.innerText = I18n.getValueName(category, valId);
+                    chip.appendChild(icon);
+                    chip.appendChild(name);
+                    chip.onclick = () => { selectCustomValue(category, valId); };
+                    chips.appendChild(chip);
+                });
+                details.appendChild(chips);
+                container.appendChild(details);
             });
-
-            updateCustomMatch();
         }
-
-        document.addEventListener('DOMContentLoaded', renderCustomPage);
-        window.addEventListener('languageChanged', renderCustomPage);
-        document.addEventListener('click', closeAllValueDropdowns);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeAllValueDropdowns();
-        });
+        document.addEventListener('DOMContentLoaded', () => { renderCustomPage(); updateCustomMatch(); });
     </script>
     <script src="xmas.js"></script>
 </body>

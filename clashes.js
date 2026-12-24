@@ -66,9 +66,15 @@ function renderClashes(results) {
     const h = document.createElement('h3'); h.innerText = I18n.t('biggestClashes') || 'Biggest clashes'; list.appendChild(h);
     r.clashes.forEach(c => {
         const row = document.createElement('div'); row.className = 'clash-row';
-        const nm = document.createElement('span'); nm.innerText = I18n.getIdeologyName(c.name);
-        const pc = document.createElement('strong'); pc.innerText = c.percent + '%';
-        row.appendChild(nm); row.appendChild(pc); list.appendChild(row);
+        const top = document.createElement('div'); top.className = 'clash-top';
+        const nm = document.createElement('span'); nm.className = 'clash-name'; nm.innerText = I18n.getIdeologyName(c.name);
+        const pc = document.createElement('strong'); pc.className = 'clash-percent'; pc.innerText = c.percent + '%';
+        top.appendChild(nm); top.appendChild(pc);
+        const track = document.createElement('div'); track.className = 'clash-track';
+        const fill = document.createElement('div'); fill.className = 'clash-fill';
+        fill.style.width = Math.max(4, c.percent) + '%';
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track); list.appendChild(row);
     });
     box.appendChild(list);
 }

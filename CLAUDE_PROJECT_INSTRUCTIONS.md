@@ -53,6 +53,3 @@ NeoBetterValues is a static website (HTML, JS, JSON) that tests political values
 ## Themes (v1.4)
 - Palettes live in `theme.js` (the `THEMES` list). Each palette sets the colour variables; `scheme` decides the sun/moon icon. Add a palette there, not in CSS.
 - The named-result colour swatches are in `results.html` (a curated list, so labels stay readable with white text).
-
-## Private compass (v1.4)
-- Axis scores and public figures/books live in `compass-data.js`. Figure and book tags must be ideology names or value ids (check with the snippet in the changelog session, or by loading data.js and compass-data.js together).
