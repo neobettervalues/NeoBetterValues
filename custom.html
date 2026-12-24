@@ -256,7 +256,7 @@
                     const chip = document.createElement('button');
                     chip.type = 'button';
                     const selected = picks.includes(valId);
-                    chip.className = 'value-chip' + (selected ? ' selected' : '');
+                    chip.className = 'value-chip' + (selected ? ' chip-on' : '');
                     chip.setAttribute('aria-pressed', selected ? 'true' : 'false');
                     const icon = createValueIcon(category, valId, 'chip-icon', I18n.getValueName(category, valId));
                     const name = document.createElement('span');

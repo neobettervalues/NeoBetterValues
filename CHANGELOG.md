@@ -196,3 +196,11 @@ Added since then:
 ## Custom mode (v1.4)
 - Custom results (custom mode) works again and is easier to use: each category is a collapsible section with its values as tap-to-select chips, and any number can be chosen per category. This replaces the circle-and-dropdown layout.
 - Custom exports show the chosen values as a grid under the NeoBetterValues title.
+
+## Custom mode layout fix (v1.4)
+- Custom sections stack in one column on phones and desktop (the results container's grid rules were overriding the layout).
+- Selected chips are clearly highlighted; a global button hover rule had been turning them white.
+
+## Layout fixes (v1.4)
+- Links and long labels no longer break in the middle of a word on phones.
+- The falling snow now sits behind the text, so it no longer covers words.
