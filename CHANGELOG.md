@@ -244,3 +244,19 @@ Added since then:
 - Zoom with + and - buttons, the mouse wheel, or the + - 0 keys. Drag or use the arrow keys to move around.
 - Every dot is a labelled, keyboard-focusable link. A 'Read the list instead' section gives all placed ideologies as text.
 - Labels stay inside the chart; highlighted ideologies are larger and labelled.
+
+## Atlas cleanup (v1.4)
+- Tidier layout: search and zoom on one row, the chart, then the value highlight and the full list in collapsible panels.
+- Labels appear only for highlighted ideologies, and any label that would overlap another is left out (the full list still names it).
+- The result summary is announced to screen readers (live region). Dot outlines are stronger so they show against the background.
+
+## Atlas spacing (v1.4)
+- Removed the empty space above the Atlas chart and moved the beyond-the-lines row close to the frame, so the chart reads as one piece.
+
+## Atlas overview (v1.4)
+- Selecting an ideology on the Atlas (a dot or an entry in the list) shows a short overview under the chart: name, group, description and values, with a link to the full page. It no longer opens a new page.
+- Dots and overview are keyboard-operable (Tab to a dot, Enter or Space to select).
+
+## Atlas placements (v1.4)
+- Slavery System is no longer counted in the economic score, so it no longer pulls capitalist ideologies to the right.
+- Main movements can now have a set placement (ATLAS_OVERRIDE in atlas-data.js) that replaces the average of their values. Added for Marxism, Leninism, Stalinism, Social Democracy, Italian Fascism, National-Socialism, Anarcho-Communism, Anarcho-Capitalism, Thatcherism, Reaganism, Gaullism, Chavismo, Peronism and others. These are judgements and should be checked.

@@ -10,7 +10,7 @@ const ATLAS_X = {
     social_distributism: -0.4, agrarian_socialism: -0.7, distributism: -0.3, feudalism: 0.0, cameralism: -0.2,
     free_market_distributism: 0.8, parecon: -0.8, corporatocracy: 0.5, proprietary_corporatism: -0.2,
     cybernetic_socialism: -0.9, ghent_system: -0.5, islamic_economics: -0.1, gift_economy: -0.7, energy_accounting: -0.6,
-    stakeholder_capitalism: 0.3, slavery_system: 0.9, developmentalism: -0.3, kleptocracy: 0.2, plutocracy: 0.7,
+    stakeholder_capitalism: 0.3, developmentalism: -0.3, kleptocracy: 0.2, plutocracy: 0.7,
     technofeudalism: 0.6, hyperconsumerism: 0.8,
     Voluntaryism: 0.9, lvt: -0.2, mixed_lvt: -0.1, tariff_funding: -0.2, fair_tax: 0.1, flat_taxation: 0.6,
     Progressive_Taxation: -0.5, Confiscatory_Taxation: -0.9, collective_distribution: -1.0, regressive_taxation: 0.5,
@@ -28,5 +28,17 @@ const ATLAS_Y = {
     rehabilitationism: -0.3, harm_reduction: -0.6, zero_tolerance: 0.8, managerialism: 0.5, natural_hierarchy: 0.9,
     corporate_order: 0.4
 };
+/* Placements that override the average of values. Use these for ideologies whose values pull in different directions.
+   x: -1 = collective or state-led, +1 = market-led.  y: -1 = open or liberal, +1 = authoritarian. */
+const ATLAS_OVERRIDE = {
+    'Marxism': [-0.9, -0.2], 'Leninism': [-1.0, 0.9], 'Stalinism': [-1.0, 1.0], 'Mao Zedong Thought': [-1.0, 1.0],
+    'Trotskyism': [-0.9, 0.1], 'Council Communism': [-0.8, -0.8], 'Social Democracy': [-0.2, -0.6],
+    'Democratic Socialism': [-0.6, -0.8], 'Fabian Socialism': [-0.4, -0.5],
+    'Italian Fascism': [0.0, 0.95], 'National-Socialism': [0.1, 1.0], 'Falangism': [0.1, 0.9],
+    'Anarcho-Communism': [-0.9, -1.0], 'Anarcho-Capitalism': [1.0, -0.9],
+    'Thatcherism': [0.8, 0.4], 'Reaganism': [0.8, 0.4], 'Gaullism': [0.2, 0.5],
+    'Chavismo': [-0.7, 0.8], 'Peronism': [-0.3, 0.6], 'Putinism': [-0.2, 0.9]
+};
+
 /* Beyond the lines: these are placed outside the frame, not on it. */
 const ATLAS_BEYOND = /fascis|falang|franco|salazar|legion|pinochet|nazi|national-socialism|ingsoc/i;

@@ -16,29 +16,33 @@
 <body>
     <div class="main-container atlas-page">
         <h1>Atlas</h1>
-        <p class="multi-hint">Every ideology placed by its economics (across) and its authority and social control (up and down). Tap a dot to read about it.</p>
-        <div class="atlas-tools">
-            <input id="atlas-search" class="search-box" type="search" placeholder="Find an ideology" aria-label="Find an ideology">
-            <button id="atlas-clear" type="button">Clear highlights</button>
+        <p class="multi-hint">Each ideology is placed by its economics (across) and its authority and social control (up and down). Select a dot to read about it.</p>
+        <div class="atlas-toolbar">
+            <label class="atlas-search-label">
+                <span class="visually-hidden">Find an ideology</span>
+                <input id="atlas-search" class="search-box" type="search" placeholder="Find an ideology" autocomplete="off">
+            </label>
+            <div class="atlas-zoom" role="group" aria-label="Zoom">
+                <button id="atlas-zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button id="atlas-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+                <button id="atlas-zoom-reset" type="button">Reset view</button>
+            </div>
         </div>
-        <p id="atlas-count" class="compare-summary"></p>
-        <div class="atlas-zoom" role="group" aria-label="Chart zoom">
-            <button id="atlas-zoom-in" type="button" aria-label="Zoom in">+</button>
-            <button id="atlas-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
-            <button id="atlas-zoom-reset" type="button" aria-label="Reset zoom">Reset</button>
-            <span class="atlas-zoom-hint">Scroll to zoom, drag to move, or use the arrow keys.</span>
-        </div>
-        <div id="atlas-chart" class="atlas-chart" tabindex="0" role="application" aria-label="Chart of ideologies. Use the arrow keys to move and plus and minus to zoom."></div>
-        <details class="atlas-list-wrap">
-            <summary class="custom-section-title">Read the list instead</summary>
+        <p id="atlas-count" class="compare-summary" aria-live="polite"></p>
+        <div id="atlas-chart" class="atlas-chart" tabindex="0" role="application" aria-label="Chart of ideologies. Arrow keys move, plus and minus zoom, zero resets."></div>
+        <section id="atlas-overview" class="atlas-overview" aria-live="polite" aria-label="Selected ideology" hidden></section>
+        <p class="atlas-keys">Keyboard: arrow keys move, + and − zoom, 0 resets. Scroll or drag also works.</p>
+        <details class="atlas-panel">
+            <summary class="custom-section-title">Highlight ideologies by value</summary>
+            <div class="atlas-panel-body">
+                <button id="atlas-clear" type="button" style="display:none">Clear highlights</button>
+                <div id="atlas-sections" class="custom-sections"></div>
+            </div>
+        </details>
+        <details class="atlas-panel">
+            <summary class="custom-section-title">Read the full list</summary>
             <ul id="atlas-list" class="atlas-list"></ul>
         </details>
-        <div class="atlas-tools atlas-tools-after">
-            <details class="atlas-filter">
-                <summary class="custom-section-title">Highlight by values</summary>
-                <div id="atlas-sections" class="custom-sections"></div>
-            </details>
-        </div>
         <div class="button-container">
             <button onclick="location.href='index.html'">Back to menu</button>
         </div>
@@ -56,6 +60,7 @@
             const xs = [], ys = [];
             ['economics', 'resource_management'].forEach(c => asList(req[c]).forEach(v => { if (v in ATLAS_X) xs.push(ATLAS_X[v]); }));
             ['authority', 'social_control'].forEach(c => asList(req[c]).forEach(v => { if (v in ATLAS_Y) ys.push(ATLAS_Y[v]); }));
+            if (ATLAS_OVERRIDE[name]) return { x: ATLAS_OVERRIDE[name][0], y: ATLAS_OVERRIDE[name][1], beyond: ATLAS_BEYOND.test(name) || req.group === 'Dystopian' };
             const x = avg(xs), y = avg(ys);
             return { x, y, beyond: ATLAS_BEYOND.test(name) || req.group === 'Dystopian' };
         }
@@ -115,8 +120,9 @@
             return e;
         }
 
+        let selected = null;
         const VIEW = { W: 640, H: 640 };
-        let view = { x: 0, y: 0, w: 640, h: 640 };
+        let view = { x: 0, y: 50, w: 640, h: 640 };
         let svgEl = null;
 
         function applyView() { if (svgEl) svgEl.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); }
@@ -128,7 +134,7 @@
             view.w = nw; view.h = nh;
             applyView();
         }
-        function resetView() { view = { x: 0, y: 0, w: VIEW.W, h: VIEW.H }; applyView(); }
+        function resetView() { view = { x: 0, y: 50, w: VIEW.W, h: VIEW.H }; applyView(); }
         function panBy(dx, dy) { view.x += dx; view.y += dy; applyView(); }
 
         function renderList(dots) {
@@ -139,8 +145,53 @@
                 const a = document.createElement('a');
                 a.href = 'description.html?type=ideology&id=' + encodeURIComponent(d.name);
                 a.innerText = I18n.getIdeologyName(d.name) + (d.beyondDot ? ' (beyond the lines)' : '');
+                a.addEventListener('click', e => { e.preventDefault(); selectIdeology(d.name); });
                 li.appendChild(a); list.appendChild(li);
             });
+        }
+
+        // overview under the chart: name, group, description and values, with a link to the full page
+        function selectIdeology(name) {
+            selected = name;
+            const box = document.getElementById('atlas-overview');
+            box.hidden = false;
+            box.innerHTML = '';
+            const head = document.createElement('div');
+            head.className = 'atlas-overview-head';
+            const swatch = document.createElement('span');
+            swatch.className = 'atlas-overview-swatch';
+            swatch.style.background = labelColors[name] || '#7a7a7a';
+            const title = document.createElement('h2');
+            title.innerText = I18n.getIdeologyName(name);
+            head.appendChild(swatch); head.appendChild(title);
+            box.appendChild(head);
+            const group = document.createElement('p');
+            group.className = 'atlas-overview-group';
+            group.innerText = I18n.getIdeologyGroupTitle(ideologies[name].group);
+            box.appendChild(group);
+            const desc = document.createElement('p');
+            desc.className = 'atlas-overview-desc';
+            desc.innerText = I18n.getDescription(name);
+            box.appendChild(desc);
+            const vals = document.createElement('dl');
+            vals.className = 'atlas-overview-values';
+            categories.forEach(c => {
+                const v = ideologies[name][c];
+                if (v == null) return;
+                const dt = document.createElement('dt');
+                dt.innerText = I18n.getCategoryTitle(c);
+                const dd = document.createElement('dd');
+                dd.innerText = asList(v).map(x => I18n.getValueName(c, x)).join(', ');
+                vals.appendChild(dt); vals.appendChild(dd);
+            });
+            box.appendChild(vals);
+            const more = document.createElement('a');
+            more.className = 'atlas-overview-link';
+            more.href = 'description.html?type=ideology&id=' + encodeURIComponent(name);
+            more.innerText = 'Open the full page';
+            box.appendChild(more);
+            renderChart();
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function renderChart() {
@@ -149,7 +200,7 @@
             const query = document.getElementById('atlas-search').value.trim().toLowerCase();
             const filtering = chosen.size > 0;
             const W = VIEW.W, H = VIEW.H, P = 70;
-            const FX = P, FY = P + 40, FW = W - 2 * P, FH = H - P - 80;
+            const FX = P, FY = P + 26, FW = W - 2 * P, FH = H - P - 52;
             const px = x => FX + (x + 1) / 2 * FW;
             const py = y => FY + (1 - (y + 1) / 2) * FH;
             svgEl = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'atlas-svg', focusable: 'false', 'aria-hidden': 'false' });
@@ -161,7 +212,7 @@
             const bsorted = beyond.slice().sort((a, b) => a.localeCompare(b));
             bsorted.forEach((name, i) => {
                 const cx = P + 14 + (W - 2 * P - 28) * (bsorted.length > 1 ? i / (bsorted.length - 1) : 0.5);
-                dots.push({ name, cx, cy: FY - 36, beyondDot: true });
+                dots.push({ name, cx, cy: FY - 20, beyondDot: true });
             });
             const matchedCount = dots.filter(d => (filtering ? hitsFor(d.name) : 0) > 0).length;
             let labelled = 0;
@@ -171,20 +222,22 @@
                 const emph = hits || isQuery;
                 const faded = filtering && !hits && !isQuery;
                 const label = I18n.getIdeologyName(d.name) + (hits ? ' (' + hits + ')' : '');
-                const g = el('a', {
-                    href: 'description.html?type=ideology&id=' + encodeURIComponent(d.name),
-                    class: 'atlas-dot-link', tabindex: '0', role: 'link',
-                    'aria-label': label + (d.beyondDot ? ', beyond the lines' : '')
+                const g = el('g', {
+                    class: 'atlas-dot-link' + (selected === d.name ? ' atlas-dot-selected' : ''), tabindex: '0', role: 'button',
+                    'aria-pressed': selected === d.name ? 'true' : 'false',
+                    'aria-label': label + (d.beyondDot ? ', beyond the lines' : '') + '. Select to read an overview.'
                 });
+                g.addEventListener('click', () => selectIdeology(d.name));
+                g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIdeology(d.name); } });
                 const dot = el('circle', {
-                    cx: d.cx.toFixed(1), cy: d.cy.toFixed(1), r: d.beyondDot ? 7 : (emph ? 10 : 5),
+                    cx: d.cx.toFixed(1), cy: d.cy.toFixed(1), r: d.beyondDot ? 6 : (emph ? 10 : 5),
                     class: 'atlas-dot' + (d.beyondDot ? ' atlas-dot-beyond' : '') + (emph ? ' atlas-dot-hit' : '') + (faded ? ' atlas-dot-faded' : ''),
                     fill: labelColors[d.name] || '#7a7a7a'
                 });
                 g.appendChild(dot);
                 g.appendChild(el('title', {}, label));
                 svgEl.appendChild(g);
-                if (emph && labelled < 14) {
+                if (emph && labelled < 12) {
                     labelled++;
                     const nearRight = d.cx > W - 200;
                     svgEl.appendChild(el('text', {
@@ -196,6 +249,7 @@
                 }
             });
             box.appendChild(svgEl);
+            declutterLabels(svgEl);
             applyView();
             renderList(dots);
             const unplaced = Object.keys(ideologies).length - inside.length - beyond.length;
@@ -203,6 +257,16 @@
                 ? matchedCount + ' ideologies hold at least one chosen value.'
                 : inside.length + ' ideologies on the chart, ' + beyond.length + ' beyond the lines, ' + unplaced + ' not placed (their values have no score).';
             document.getElementById('atlas-clear').style.display = filtering ? '' : 'none';
+        }
+
+        // drop any label whose box overlaps a label already placed, so the text stays readable
+        function declutterLabels(svg) {
+            const placed = [];
+            svg.querySelectorAll('text.atlas-label').forEach(t => {
+                const box = t.getBBox();
+                const hit = placed.some(p => !(box.x + box.width < p.x || p.x + p.width < box.x || box.y + box.height < p.y || p.y + p.height < box.y));
+                if (hit) t.remove(); else placed.push(box);
+            });
         }
 
         // zoom and pan: buttons, wheel, drag, and keys
