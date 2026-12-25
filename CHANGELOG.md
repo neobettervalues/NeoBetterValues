@@ -238,3 +238,9 @@ Added since then:
 - Dystopian ideologies and fascist or Ingsoc-style ideologies sit beyond the frame, in a row above it.
 - Search finds an ideology; value chips highlight the ideologies that hold the chosen values. Tap a dot to open its description.
 - Ideologies whose values have no score are not placed; the chart says how many.
+
+## Atlas zoom and accessibility (v1.4)
+- The chart is larger (square, filling the page width up to 720px) and sits within the page's content width.
+- Zoom with + and - buttons, the mouse wheel, or the + - 0 keys. Drag or use the arrow keys to move around.
+- Every dot is a labelled, keyboard-focusable link. A 'Read the list instead' section gives all placed ideologies as text.
+- Labels stay inside the chart; highlighted ideologies are larger and labelled.

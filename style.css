@@ -1363,11 +1363,22 @@ button.menu-primary-alt:hover {
 .history-actions button { flex: 1; }
 
 /* atlas: chart in the site's style */
-.atlas-page { max-width: 760px; }
+.atlas-page { max-width: 880px; }
 .atlas-tools { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 14px auto 6px; }
 .atlas-tools button { align-self: flex-start; }
 .atlas-filter { border: 1px solid var(--card-border); border-radius: 16px; background-color: var(--card-bg); padding: 4px 14px; }
-.atlas-chart { max-width: 640px; margin: 10px auto 18px; }
+.atlas-chart { width: 100%; max-width: 720px; aspect-ratio: 1 / 1; margin: 10px auto 8px; touch-action: none; border-radius: 22px; cursor: grab; }
+.atlas-chart:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 4px; }
+.atlas-zoom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 6px auto; }
+.atlas-zoom button { min-width: 44px; min-height: 44px; }
+.atlas-zoom-hint { color: var(--text-dim); font-size: 0.85rem; font-weight: 600; }
+.atlas-dot-link:focus { outline: none; }
+.atlas-dot-link:focus .atlas-dot { stroke: var(--accent-primary); stroke-width: 4; }
+.atlas-list-wrap { max-width: 720px; margin: 12px auto; border: 1px solid var(--card-border); border-radius: 16px; background-color: var(--card-bg); padding: 4px 14px; }
+.atlas-list { columns: 2; column-gap: 20px; padding-left: 18px; margin: 10px 0; font-size: 0.9rem; }
+.atlas-list li { break-inside: avoid; margin-bottom: 4px; }
+@media (max-width: 480px) { .atlas-list { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .atlas-dot, .atlas-dot-link { transition: none; } }
 .atlas-svg { width: 100%; height: auto; overflow: visible; }
 .atlas-frame { fill: var(--card-bg); stroke: var(--card-border); stroke-width: 1.5; }
 .atlas-axis { stroke: var(--card-border); stroke-width: 1.5; stroke-dasharray: 4 6; }

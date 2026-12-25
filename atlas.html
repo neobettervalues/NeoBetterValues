@@ -22,7 +22,17 @@
             <button id="atlas-clear" type="button">Clear highlights</button>
         </div>
         <p id="atlas-count" class="compare-summary"></p>
-        <div id="atlas-chart" class="atlas-chart"></div>
+        <div class="atlas-zoom" role="group" aria-label="Chart zoom">
+            <button id="atlas-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="atlas-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+            <button id="atlas-zoom-reset" type="button" aria-label="Reset zoom">Reset</button>
+            <span class="atlas-zoom-hint">Scroll to zoom, drag to move, or use the arrow keys.</span>
+        </div>
+        <div id="atlas-chart" class="atlas-chart" tabindex="0" role="application" aria-label="Chart of ideologies. Use the arrow keys to move and plus and minus to zoom."></div>
+        <details class="atlas-list-wrap">
+            <summary class="custom-section-title">Read the list instead</summary>
+            <ul id="atlas-list" class="atlas-list"></ul>
+        </details>
         <div class="atlas-tools atlas-tools-after">
             <details class="atlas-filter">
                 <summary class="custom-section-title">Highlight by values</summary>
@@ -105,49 +115,89 @@
             return e;
         }
 
+        const VIEW = { W: 640, H: 640 };
+        let view = { x: 0, y: 0, w: 640, h: 640 };
+        let svgEl = null;
+
+        function applyView() { if (svgEl) svgEl.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); }
+        function zoomBy(factor, cx, cy) {
+            const nw = Math.min(VIEW.W * 1.2, Math.max(VIEW.W / 8, view.w * factor));
+            const nh = nw * (VIEW.H / VIEW.W);
+            const fx = cx == null ? 0.5 : cx, fy = cy == null ? 0.5 : cy;
+            view.x += (view.w - nw) * fx; view.y += (view.h - nh) * fy;
+            view.w = nw; view.h = nh;
+            applyView();
+        }
+        function resetView() { view = { x: 0, y: 0, w: VIEW.W, h: VIEW.H }; applyView(); }
+        function panBy(dx, dy) { view.x += dx; view.y += dy; applyView(); }
+
+        function renderList(dots) {
+            const list = document.getElementById('atlas-list');
+            list.innerHTML = '';
+            dots.slice().sort((a, b) => I18n.getIdeologyName(a.name).localeCompare(I18n.getIdeologyName(b.name))).forEach(d => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = 'description.html?type=ideology&id=' + encodeURIComponent(d.name);
+                a.innerText = I18n.getIdeologyName(d.name) + (d.beyondDot ? ' (beyond the lines)' : '');
+                li.appendChild(a); list.appendChild(li);
+            });
+        }
+
         function renderChart() {
             const box = document.getElementById('atlas-chart');
             box.innerHTML = '';
             const query = document.getElementById('atlas-search').value.trim().toLowerCase();
             const filtering = chosen.size > 0;
-            const W = 640, H = 640, P = 70;            // frame, plus margin for the beyond-the-lines band
+            const W = VIEW.W, H = VIEW.H, P = 70;
             const FX = P, FY = P + 40, FW = W - 2 * P, FH = H - P - 80;
             const px = x => FX + (x + 1) / 2 * FW;
             const py = y => FY + (1 - (y + 1) / 2) * FH;
-            const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'atlas-svg', role: 'img', 'aria-label': 'Atlas of ideologies' });
-            svg.appendChild(el('rect', { x: FX, y: FY, width: FW, height: FH, rx: 22, class: 'atlas-frame' }));
-            svg.appendChild(el('line', { x1: FX, y1: FY + FH / 2, x2: FX + FW, y2: FY + FH / 2, class: 'atlas-axis' }));
-            svg.appendChild(el('line', { x1: FX + FW / 2, y1: FY, x2: FX + FW / 2, y2: FY + FH, class: 'atlas-axis' }));
+            svgEl = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'atlas-svg', focusable: 'false', 'aria-hidden': 'false' });
+            svgEl.appendChild(el('rect', { x: FX, y: FY, width: FW, height: FH, rx: 22, class: 'atlas-frame' }));
+            svgEl.appendChild(el('line', { x1: FX, y1: FY + FH / 2, x2: FX + FW, y2: FY + FH / 2, class: 'atlas-axis' }));
+            svgEl.appendChild(el('line', { x1: FX + FW / 2, y1: FY, x2: FX + FW / 2, y2: FY + FH, class: 'atlas-axis' }));
             const { inside, beyond } = placed();
             const dots = inside.map(d => ({ ...d, cx: px(d.x), cy: py(d.y), beyondDot: false }));
-            // beyond the lines: a row above the frame, spread evenly
             const bsorted = beyond.slice().sort((a, b) => a.localeCompare(b));
             bsorted.forEach((name, i) => {
-                const cx = P + 10 + (W - 2 * P - 20) * (bsorted.length > 1 ? i / (bsorted.length - 1) : 0.5);
-                dots.push({ name, cx, cy: FY - 34, beyondDot: true });
+                const cx = P + 14 + (W - 2 * P - 28) * (bsorted.length > 1 ? i / (bsorted.length - 1) : 0.5);
+                dots.push({ name, cx, cy: FY - 36, beyondDot: true });
             });
             const matchedCount = dots.filter(d => (filtering ? hitsFor(d.name) : 0) > 0).length;
             let labelled = 0;
             dots.forEach(d => {
                 const hits = filtering ? hitsFor(d.name) : 0;
                 const isQuery = query && d.name.toLowerCase().includes(query);
-                const g = el('a', { href: 'description.html?type=ideology&id=' + encodeURIComponent(d.name), class: 'atlas-dot-link' });
-                const r = d.beyondDot ? 7 : ((hits || isQuery) ? 10 : 5);
+                const emph = hits || isQuery;
                 const faded = filtering && !hits && !isQuery;
+                const label = I18n.getIdeologyName(d.name) + (hits ? ' (' + hits + ')' : '');
+                const g = el('a', {
+                    href: 'description.html?type=ideology&id=' + encodeURIComponent(d.name),
+                    class: 'atlas-dot-link', tabindex: '0', role: 'link',
+                    'aria-label': label + (d.beyondDot ? ', beyond the lines' : '')
+                });
                 const dot = el('circle', {
-                    cx: d.cx.toFixed(1), cy: d.cy.toFixed(1), r,
-                    class: 'atlas-dot' + (d.beyondDot ? ' atlas-dot-beyond' : '') + (hits || isQuery ? ' atlas-dot-hit' : '') + (faded ? ' atlas-dot-faded' : ''),
+                    cx: d.cx.toFixed(1), cy: d.cy.toFixed(1), r: d.beyondDot ? 7 : (emph ? 10 : 5),
+                    class: 'atlas-dot' + (d.beyondDot ? ' atlas-dot-beyond' : '') + (emph ? ' atlas-dot-hit' : '') + (faded ? ' atlas-dot-faded' : ''),
                     fill: labelColors[d.name] || '#7a7a7a'
                 });
                 g.appendChild(dot);
-                g.appendChild(el('title', {}, I18n.getIdeologyName(d.name) + (hits ? ' (' + hits + ' chosen)' : '')));
-                svg.appendChild(g);
-                if ((hits || isQuery) && labelled < 14) {
+                g.appendChild(el('title', {}, label));
+                svgEl.appendChild(g);
+                if (emph && labelled < 14) {
                     labelled++;
-                    svg.appendChild(el('text', { x: (d.cx + 10).toFixed(1), y: (d.cy + 4).toFixed(1), class: 'atlas-label' }, I18n.getIdeologyName(d.name)));
+                    const nearRight = d.cx > W - 200;
+                    svgEl.appendChild(el('text', {
+                        x: (nearRight ? d.cx - 12 : d.cx + 12).toFixed(1),
+                        y: (d.cy + 5).toFixed(1),
+                        'text-anchor': nearRight ? 'end' : 'start',
+                        class: 'atlas-label'
+                    }, label));
                 }
             });
-            box.appendChild(svg);
+            box.appendChild(svgEl);
+            applyView();
+            renderList(dots);
             const unplaced = Object.keys(ideologies).length - inside.length - beyond.length;
             document.getElementById('atlas-count').innerText = filtering
                 ? matchedCount + ' ideologies hold at least one chosen value.'
@@ -155,11 +205,46 @@
             document.getElementById('atlas-clear').style.display = filtering ? '' : 'none';
         }
 
+        // zoom and pan: buttons, wheel, drag, and keys
+        function wireZoom() {
+            const box = document.getElementById('atlas-chart');
+            document.getElementById('atlas-zoom-in').onclick = () => zoomBy(0.8);
+            document.getElementById('atlas-zoom-out').onclick = () => zoomBy(1.25);
+            document.getElementById('atlas-zoom-reset').onclick = resetView;
+            box.addEventListener('wheel', e => {
+                e.preventDefault();
+                const r = box.getBoundingClientRect();
+                zoomBy(e.deltaY > 0 ? 1.1 : 0.9, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+            }, { passive: false });
+            let drag = null;
+            box.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('pointermove', e => {
+                if (!drag) return;
+                const r = box.getBoundingClientRect();
+                panBy(-(e.clientX - drag.x) * view.w / r.width, -(e.clientY - drag.y) * view.h / r.height);
+                drag = { x: e.clientX, y: e.clientY };
+            });
+            window.addEventListener('pointerup', () => { drag = null; });
+            box.addEventListener('keydown', e => {
+                const step = view.w * 0.08;
+                if (e.key === 'ArrowLeft') panBy(-step, 0);
+                else if (e.key === 'ArrowRight') panBy(step, 0);
+                else if (e.key === 'ArrowUp') panBy(0, -step);
+                else if (e.key === 'ArrowDown') panBy(0, step);
+                else if (e.key === '+' || e.key === '=') zoomBy(0.8);
+                else if (e.key === '-' || e.key === '_') zoomBy(1.25);
+                else if (e.key === '0') resetView();
+                else return;
+                e.preventDefault();
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('atlas-search').addEventListener('input', renderChart);
             document.getElementById('atlas-clear').addEventListener('click', () => { chosen.clear(); renderChart(); renderFilter(); });
             renderFilter();
             renderChart();
+            wireZoom();
         });
         window.addEventListener('languageChanged', () => { renderFilter(); renderChart(); });
     </script>
