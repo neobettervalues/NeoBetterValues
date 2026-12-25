@@ -101,6 +101,9 @@ const NBV = (function () {
     }
 
     // Screenshot of what is on the page: the result label, then the chosen values, as they look on screen.
+    // number of columns for the values in the screenshot export (change here to re-lay the grid)
+    const SCREENSHOT_COLUMNS = 4;
+
     async function exportScreenshot(results) {
         // The real elements (not copies) are moved into a portrait capture box, so ids and styles stay intact.
         // They are moved back afterwards, and the grid's temporary layout is undone.
@@ -120,7 +123,7 @@ const NBV = (function () {
         if (container && container.classList.contains('custom-sections')) {
             const dim = cssVar('--text-dim', '#a1a1aa');
             replacement = document.createElement('div');
-            replacement.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;width:100%;';
+            replacement.style.cssText = 'display:grid;grid-template-columns:repeat(' + SCREENSHOT_COLUMNS + ', minmax(0, 1fr));gap:20px 16px;width:100%;';
             categories.forEach(c => {
                 const v = results && results[c];
                 (Array.isArray(v) ? v : (v ? [v] : [])).forEach(id => {
@@ -143,7 +146,7 @@ const NBV = (function () {
             if (!el || getComputedStyle(el).display === 'none') return;
             if (id === 'results-container' && replacement) { box.appendChild(replacement); return; }
             moved.push({ el, parent: el.parentNode, next: el.nextSibling });
-            if (id === 'results-container') { grid = el; gridStyle = el.getAttribute('style') || ''; el.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; el.style.width = '100%'; }
+            if (id === 'results-container') { grid = el; gridStyle = el.getAttribute('style') || ''; el.style.gridTemplateColumns = 'repeat(' + SCREENSHOT_COLUMNS + ', minmax(0, 1fr))'; el.style.width = '100%'; }
             box.appendChild(el);
         });
         document.body.appendChild(box);
@@ -159,10 +162,8 @@ const NBV = (function () {
         }
     }
 
+    // every export uses the same drawn image (the custom mode style). The screenshot code is kept but not used.
     async function exportImage(results) {
-        if (window.htmlToImage && document.getElementById('results-container')) {
-            try { await exportScreenshot(results); return; } catch (err) { /* fall back to the drawn image below */ }
-        }
         return exportCanvas(results);
     }
 

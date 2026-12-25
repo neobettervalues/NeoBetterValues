@@ -106,6 +106,7 @@ function selectOption(nextId) {
             startQuizCategory(categoryOrder[currentCategoryIndex]);
         } else {
             localStorage.setItem('quizResults', JSON.stringify(results));
+            saveResultHistory(results);
             window.location.href = 'results.html';
         }
     } else {
@@ -197,4 +198,23 @@ document.addEventListener('keydown', function (e) {
         buttons[next].focus();
     }
 });
+
+// poop language: quiz questions and answers are poopified too
+const questionTextBeforePoop = getLocalizedQuestionText;
+getLocalizedQuestionText = function (node) {
+    const s = questionTextBeforePoop(node);
+    return (typeof I18n !== 'undefined' && I18n.currentLanguage === 'poop') ? poopify(s) : s;
+};
+const optionTextBeforePoop = getLocalizedOptionText;
+getLocalizedOptionText = function (opt) {
+    const s = optionTextBeforePoop(opt);
+    return (typeof I18n !== 'undefined' && I18n.currentLanguage === 'poop') ? poopify(s) : s;
+};
+
+// result history: each finished quiz is kept on this device (most recent first, up to 50)
+function saveResultHistory(res) {
+    const list = JSON.parse(localStorage.getItem('resultHistory') || '[]');
+    list.unshift({ date: new Date().toISOString(), results: res });
+    localStorage.setItem('resultHistory', JSON.stringify(list.slice(0, 50)));
+}
 

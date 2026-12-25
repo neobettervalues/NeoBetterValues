@@ -204,3 +204,18 @@ Added since then:
 ## Layout fixes (v1.4)
 - Links and long labels no longer break in the middle of a word on phones.
 - The falling snow now sits behind the text, so it no longer covers words.
+
+## Export (v1.4)
+- Custom mode exports use the original drawn image again.
+- Normal mode exports are the screenshot, with the values in four columns. The column count is set by SCREENSHOT_COLUMNS in export.js.
+
+## Christmas message (v1.4)
+- A 'Merry Christmas' line on the main menu, under the tagline, translated into all five languages.
+
+## Social orders, elective dictatorship, result history, poop language and export (v1.4)
+- New authority value: Elective Dictatorship.
+- New social-control values: Managerialism (defined as social order maintained through centralized executive management rather than democratic participation), Natural Hierarchy, and Corporate Order. Attached to Dark Enlightenment, Yarvinism and American Technocracy where they fit.
+- Elective Dictatorship attached to Chavismo and Putinism.
+- Result history: each finished quiz is saved on this device. The Result history page lists the date, closest ideology and biggest clash, and can reopen or delete a result. It is linked from the results page.
+- Poop language: a hidden Easter egg. Click the Merry Christmas line on the menu five times to unlock 'Poop' in the language menu.
+- Every export now uses the same drawn image as custom mode.

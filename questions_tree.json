@@ -1552,6 +1552,14 @@
           "ru": "Political power belongs mainly to the oldest members of society",
           "de": "Political power belongs mainly to the oldest members of society",
           "es": "Political power belongs mainly to the oldest members of society"
+        },
+        {
+          "next": "elective_dictatorship",
+          "en": "Elective Dictatorship",
+          "uk": "Elective Dictatorship",
+          "ru": "Elective Dictatorship",
+          "de": "Elective Dictatorship",
+          "es": "Elective Dictatorship"
         }
       ]
     },
@@ -3077,6 +3085,30 @@
           "de": "Resozialisierung, Schadensminderung oder strikte Durchsetzung",
           "es": "Rehabilitación, reducción de daños o aplicación estricta",
           "next": "sc_more"
+        },
+        {
+          "next": "managerialism",
+          "en": "Managerialism",
+          "uk": "Managerialism",
+          "ru": "Managerialism",
+          "de": "Managerialism",
+          "es": "Managerialism"
+        },
+        {
+          "next": "natural_hierarchy",
+          "en": "Natural Hierarchy",
+          "uk": "Natural Hierarchy",
+          "ru": "Natural Hierarchy",
+          "de": "Natural Hierarchy",
+          "es": "Natural Hierarchy"
+        },
+        {
+          "next": "corporate_order",
+          "en": "Corporate Order",
+          "uk": "Corporate Order",
+          "ru": "Corporate Order",
+          "de": "Corporate Order",
+          "es": "Corporate Order"
         }
       ]
     },

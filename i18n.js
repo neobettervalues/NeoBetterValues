@@ -212,8 +212,44 @@ const I18n = {
     }
 };
 
-I18n.init();
 window.addEventListener('DOMContentLoaded', () => {
     I18n.injectSwitcher();
     I18n.translateDOM();
 });
+
+/* ---- Easter egg: the poop language. Unlocked from the menu; it turns every word into a poop word. ---- */
+const POOP_WORDS = ['poop', 'fart', 'turd', 'brap', 'shit', 'doody', 'plop', 'stinky', 'toot', 'skidmark', 'bog', 'pong'];
+function poopify(text) {
+    return String(text).replace(/[A-Za-z\u00C0-\u024F\u0400-\u04FF]+/g, w => {
+        let h = 0;
+        for (const ch of w.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+        let p = POOP_WORDS[h % POOP_WORDS.length];
+        if (w.length > 1 && w === w.toUpperCase()) p = p.toUpperCase();
+        else if (w[0] !== w[0].toLowerCase()) p = p[0].toUpperCase() + p.slice(1);
+        return p;
+    });
+}
+I18n.languageNames.poop = 'Poop';
+I18n.languageIcons.poop = 'icons/language/poop.svg';
+['t', 'getCategoryTitle', 'getValueName', 'getIdeologyName', 'getIdeologyGroupTitle', 'getDescription'].forEach(m => {
+    const original = I18n[m];
+    I18n[m] = function (...args) {
+        const s = original.apply(this, args);
+        return (this.currentLanguage === 'poop' && typeof s === 'string') ? poopify(s) : s;
+    };
+});
+if (localStorage.getItem('nv_poop') === '1' && !I18n.supportedLanguages.includes('poop')) I18n.supportedLanguages.push('poop');
+
+// poop language: the fixed labels on each page are turned into poop words after the normal translation runs
+function poopifyPageText() {
+    if (I18n.currentLanguage !== 'poop') return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.childNodes.forEach(n => {
+            if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = poopify(n.nodeValue);
+        });
+    });
+}
+window.addEventListener('DOMContentLoaded', poopifyPageText);
+window.addEventListener('languageChanged', poopifyPageText);
+
+I18n.init();

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v1.4 - Result history</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <script src="clashes.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container compare-page">
+        <h1>Result history</h1>
+        <p id="history-note" class="compare-summary">Results you finish are kept on this device only.</p>
+        <div id="history-list" class="history-list"></div>
+        <div class="button-container">
+            <button id="history-clear" type="button">Clear all</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        function historyEntries() { return JSON.parse(localStorage.getItem('resultHistory') || '[]'); }
+        function saveEntries(list) { localStorage.setItem('resultHistory', JSON.stringify(list)); }
+
+        function describeEntry(entry) {
+            const answers = answersOf(entry.results);
+            const r = clashResult(entry.results);
+            const closest = r.placed.slice().sort((a, b) => r.p[a] - r.p[b] || a.localeCompare(b))[0];
+            return {
+                date: new Date(entry.date).toLocaleString(),
+                answered: Object.keys(answers).length,
+                closest: closest ? I18n.getIdeologyName(closest) : 'No exact comparison yet',
+                clash: r.clashes[0] ? r.clashes[0].name + ' (' + r.clashes[0].percent + '%)' : 'Not enough answers'
+            };
+        }
+
+        function render() {
+            const list = document.getElementById('history-list');
+            const entries = historyEntries();
+            list.innerHTML = '';
+            document.getElementById('history-clear').style.display = entries.length ? '' : 'none';
+            if (!entries.length) {
+                const p = document.createElement('p'); p.className = 'compare-summary';
+                p.innerText = 'No results yet. Finish the quiz and it will appear here.';
+                list.appendChild(p); return;
+            }
+            entries.forEach((entry, i) => {
+                const d = describeEntry(entry);
+                const card = document.createElement('div');
+                card.className = 'history-card';
+                card.innerHTML = '<div class="history-date"></div><div class="history-meta"></div><div class="history-actions"></div>';
+                card.querySelector('.history-date').innerText = d.date;
+                card.querySelector('.history-meta').innerText =
+                    d.answered + ' dimensions answered · closest: ' + d.closest + ' · biggest clash: ' + d.clash;
+                const actions = card.querySelector('.history-actions');
+                const open = document.createElement('button'); open.type = 'button'; open.innerText = 'Open';
+                open.onclick = () => { localStorage.setItem('quizResults', JSON.stringify(entry.results)); location.href = 'results.html'; };
+                const del = document.createElement('button'); del.type = 'button'; del.innerText = 'Delete';
+                del.onclick = () => { const l = historyEntries(); l.splice(i, 1); saveEntries(l); render(); };
+                actions.appendChild(open); actions.appendChild(del);
+                list.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('history-clear').addEventListener('click', () => {
+                if (confirm('Delete all saved results on this device?')) { saveEntries([]); render(); }
+            });
+            render();
+        });
+    </script>
+</body>
+</html>

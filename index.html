@@ -31,6 +31,7 @@
             <div class="menu-eyebrow" data-i18n="menuEyebrow">Political values &amp; ideology test</div>
             <h1>NeoBetterValues <span class="version-badge">v1.4</span></h1>
             <p class="menu-tagline" data-i18n="menuTagline">Answer a few questions and see where your values land across twelve dimensions.</p>
+            <p class="menu-merry" data-i18n="merryChristmas">Merry Christmas</p>
             <div class="menu-stats" aria-label="Test size">
                 <span class="menu-stat"><b id="stat-dimensions">12</b><span data-i18n="statDimensions">dimensions</span></span>
                 <span class="menu-stat"><b id="stat-values">0</b><span data-i18n="statValues">values</span></span>
@@ -88,5 +89,22 @@
         })();
     </script>
     <script src="xmas.js"></script>
+    <script>
+        // Easter egg: click the Merry Christmas line five times to unlock the poop language.
+        (function () {
+            const line = document.querySelector('.menu-merry');
+            if (!line) return;
+            let clicks = 0;
+            line.style.cursor = 'pointer';
+            line.addEventListener('click', () => {
+                clicks++;
+                if (clicks < 5) return;
+                clicks = 0;
+                localStorage.setItem('nv_poop', '1');
+                line.innerText = 'Poop language unlocked. Look for it in the language menu.';
+                setTimeout(() => location.reload(), 1600);
+            });
+        })();
+    </script>
 </body>
 </html>

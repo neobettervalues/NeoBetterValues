@@ -6152,7 +6152,8 @@ const addedValues = {
         "elective_monarchy",
         "participatory_democracy",
         "kakistocracy",
-        "gerontocracy"
+        "gerontocracy",
+        "elective_dictatorship"
     ],
     "nation": [
         "constitutional_patriotism",
@@ -6174,7 +6175,10 @@ const addedValues = {
     "social_control": [
         "rehabilitationism",
         "harm_reduction",
-        "zero_tolerance"
+        "zero_tolerance",
+        "managerialism",
+        "natural_hierarchy",
+        "corporate_order"
     ],
     "territorial_organization": [
         "city_state",
@@ -6245,7 +6249,8 @@ const addedValueGroups = {
         ],
         "divine": [
             "kakistocracy",
-            "gerontocracy"
+            "gerontocracy",
+            "elective_dictatorship"
         ]
     },
     "nation": {
@@ -6286,7 +6291,10 @@ const addedValueGroups = {
             "rehabilitationism"
         ],
         "libertarian_sc": [
-            "harm_reduction"
+            "harm_reduction",
+            "managerialism",
+            "natural_hierarchy",
+            "corporate_order"
         ],
         "regime_sc": [
             "zero_tolerance"
@@ -6363,7 +6371,11 @@ const addedValueSources = {
     "obscurantism": "https://en.wikipedia.org/wiki/Obscurantism",
     "dilettantism": "https://en.wikipedia.org/wiki/Dilettantism",
     "dynastic_loyalty": "https://en.wikipedia.org/wiki/Dynastic_Loyalty",
-    "augustinianism": "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+    "augustinianism": "https://en.wikipedia.org/wiki/Augustine_of_Hippo",
+    "elective_dictatorship": "https://en.wikipedia.org/wiki/Dictatorship",
+    "managerialism": "https://en.wikipedia.org/wiki/Managerialism",
+    "natural_hierarchy": "https://en.wikipedia.org/wiki/Social_hierarchy",
+    "corporate_order": "https://en.wikipedia.org/wiki/Corporate_state"
 };
 
 const addedValueAssociations = {
@@ -6378,6 +6390,9 @@ const addedValueAssociations = {
         ],
         "authority": [
             "epistocracy"
+        ],
+        "social_control": [
+            "managerialism"
         ]
     },
     "Anarcho-Capitalism": {
@@ -6554,6 +6569,10 @@ const addedValueAssociations = {
     "Dark Enlightenment": {
         "territorial_organization": [
             "city_state"
+        ],
+        "social_control": [
+            "natural_hierarchy",
+            "corporate_order"
         ]
     },
     "Davos System": {
@@ -6944,6 +6963,9 @@ const addedValueAssociations = {
         ],
         "social_control": [
             "zero_tolerance"
+        ],
+        "authority": [
+            "elective_dictatorship"
         ]
     },
     "Radicalism": {
@@ -7157,6 +7179,9 @@ const addedValueAssociations = {
         ],
         "territorial_organization": [
             "city_state"
+        ],
+        "social_control": [
+            "natural_hierarchy"
         ]
     },
     "Zapatismo": {
@@ -7192,6 +7217,11 @@ const addedValueAssociations = {
     "Christian Anarchism": {
         "philosophical_values": [
             "augustinianism"
+        ]
+    },
+    "Chavismo": {
+        "authority": [
+            "elective_dictatorship"
         ]
     }
 };
