@@ -1555,11 +1555,11 @@
         },
         {
           "next": "elective_dictatorship",
-          "en": "Elective Dictatorship",
-          "uk": "Elective Dictatorship",
-          "ru": "Elective Dictatorship",
-          "de": "Elective Dictatorship",
-          "es": "Elective Dictatorship"
+          "en": "A leader is chosen in an election but then holds extraordinary powers for a set term",
+          "uk": "A leader is chosen in an election but then holds extraordinary powers for a set term",
+          "ru": "A leader is chosen in an election but then holds extraordinary powers for a set term",
+          "de": "A leader is chosen in an election but then holds extraordinary powers for a set term",
+          "es": "A leader is chosen in an election but then holds extraordinary powers for a set term"
         }
       ]
     },
@@ -2119,6 +2119,78 @@
           "ru": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
           "de": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
           "es": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution"
+        },
+        {
+          "next": "liberal_nationalism",
+          "en": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "uk": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "ru": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "de": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "es": "National identity built on shared institutions and rights, open to anyone who accepts them"
+        },
+        {
+          "next": "regional_nationalism",
+          "en": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "uk": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "ru": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "de": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "es": "Loyalty to a region within a larger state, seeking self-government and cultural recognition"
+        },
+        {
+          "next": "linguistic_nationalism",
+          "en": "National identity built on a shared language that should be protected in public life and education",
+          "uk": "National identity built on a shared language that should be protected in public life and education",
+          "ru": "National identity built on a shared language that should be protected in public life and education",
+          "de": "National identity built on a shared language that should be protected in public life and education",
+          "es": "National identity built on a shared language that should be protected in public life and education"
+        },
+        {
+          "next": "ultra_nationalism",
+          "en": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
+          "uk": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
+          "ru": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
+          "de": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
+          "es": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies"
+        },
+        {
+          "next": "patriotic_nationalism",
+          "en": "Strong love of one's country and its traditions, without hostility to other nations",
+          "uk": "Strong love of one's country and its traditions, without hostility to other nations",
+          "ru": "Strong love of one's country and its traditions, without hostility to other nations",
+          "de": "Strong love of one's country and its traditions, without hostility to other nations",
+          "es": "Strong love of one's country and its traditions, without hostility to other nations"
+        },
+        {
+          "next": "economic_nationalism",
+          "en": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
+          "uk": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
+          "ru": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
+          "de": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
+          "es": "Protect domestic industry and jobs with tariffs, subsidies and preferences"
+        },
+        {
+          "next": "state_nationalism",
+          "en": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "uk": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "ru": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "de": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "es": "Loyalty centred on the state: its borders, sovereignty and institutions"
+        },
+        {
+          "next": "heritage_nationalism",
+          "en": "National identity built on protecting historic sites, traditions and heritage",
+          "uk": "National identity built on protecting historic sites, traditions and heritage",
+          "ru": "National identity built on protecting historic sites, traditions and heritage",
+          "de": "National identity built on protecting historic sites, traditions and heritage",
+          "es": "National identity built on protecting historic sites, traditions and heritage"
+        },
+        {
+          "next": "green_nationalism",
+          "en": "National pride built on protecting the country's land, water and wildlife",
+          "uk": "National pride built on protecting the country's land, water and wildlife",
+          "ru": "National pride built on protecting the country's land, water and wildlife",
+          "de": "National pride built on protecting the country's land, water and wildlife",
+          "es": "National pride built on protecting the country's land, water and wildlife"
         }
       ]
     },
@@ -3088,27 +3160,27 @@
         },
         {
           "next": "managerialism",
-          "en": "Managerialism",
-          "uk": "Managerialism",
-          "ru": "Managerialism",
-          "de": "Managerialism",
-          "es": "Managerialism"
+          "en": "Order is kept by centralised executive management rather than democratic participation",
+          "uk": "Order is kept by centralised executive management rather than democratic participation",
+          "ru": "Order is kept by centralised executive management rather than democratic participation",
+          "de": "Order is kept by centralised executive management rather than democratic participation",
+          "es": "Order is kept by centralised executive management rather than democratic participation"
         },
         {
           "next": "natural_hierarchy",
-          "en": "Natural Hierarchy",
-          "uk": "Natural Hierarchy",
-          "ru": "Natural Hierarchy",
-          "de": "Natural Hierarchy",
-          "es": "Natural Hierarchy"
+          "en": "Rank and authority should follow natural ability and standing, not popular consent",
+          "uk": "Rank and authority should follow natural ability and standing, not popular consent",
+          "ru": "Rank and authority should follow natural ability and standing, not popular consent",
+          "de": "Rank and authority should follow natural ability and standing, not popular consent",
+          "es": "Rank and authority should follow natural ability and standing, not popular consent"
         },
         {
           "next": "corporate_order",
-          "en": "Corporate Order",
-          "uk": "Corporate Order",
-          "ru": "Corporate Order",
-          "de": "Corporate Order",
-          "es": "Corporate Order"
+          "en": "Society is organised as firms or corporate bodies that govern their members",
+          "uk": "Society is organised as firms or corporate bodies that govern their members",
+          "ru": "Society is organised as firms or corporate bodies that govern their members",
+          "de": "Society is organised as firms or corporate bodies that govern their members",
+          "es": "Society is organised as firms or corporate bodies that govern their members"
         }
       ]
     },

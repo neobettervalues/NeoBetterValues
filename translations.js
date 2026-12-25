@@ -101,6 +101,15 @@ const TRANSLATIONS = {
             praxis_ideologies: "Praxis Ideologies"
         },
         values: {
+            state_nationalism: "State Nationalism",
+            heritage_nationalism: "Heritage Nationalism",
+            green_nationalism: "Green Nationalism",
+            ultra_nationalism: "Ultra Nationalism",
+            patriotic_nationalism: "Patriotic Nationalism",
+            economic_nationalism: "Economic Nationalism",
+            liberal_nationalism: "Liberal Nationalism",
+            regional_nationalism: "Regional Nationalism",
+            linguistic_nationalism: "Linguistic Nationalism",
             elective_dictatorship: "Elective Dictatorship",
             managerialism: "Managerialism",
             natural_hierarchy: "Natural Hierarchy",
@@ -391,6 +400,15 @@ const TRANSLATIONS = {
             "ochlocracy": "Ochlocracy"
         },
         descriptions: {
+            state_nationalism: "Identity centred on the state itself: its borders, sovereignty and institutions as the main objects of loyalty.",
+            heritage_nationalism: "National identity built on protecting historic sites, traditions and cultural heritage for future generations.",
+            green_nationalism: "National identity that makes protecting the country's land, water and wildlife a central national duty.",
+            ultra_nationalism: "An extreme nationalism that places the nation above all other concerns, treats rivals and minorities as enemies, and often uses confrontational or violent methods.",
+            patriotic_nationalism: "Strong love of one's country and its traditions, combined with support for its interests, without hostility toward other nations.",
+            economic_nationalism: "Economic policy that prioritises domestic industry and employment, using tariffs, subsidies and preferences to protect national production.",
+            liberal_nationalism: "National identity grounded in shared civic institutions, individual rights and the rule of law, open to anyone who accepts them.",
+            regional_nationalism: "Loyalty to a region within a larger state, seeking greater self-government, language and cultural recognition while accepting the wider state.",
+            linguistic_nationalism: "National identity organised around a shared language, aiming to protect and promote that language in public life and education.",
             elective_dictatorship: "A regime in which a leader is chosen in an election but then holds extraordinary powers for a set term, as in the Roman dictatorship and some modern constitutional emergency powers.",
             managerialism: "Social order maintained through centralized executive management, rather than democratic participation.",
             natural_hierarchy: "Social order based on the view that people and institutions differ by ability and standing, so that rank and authority should follow naturally and not from popular consent.",

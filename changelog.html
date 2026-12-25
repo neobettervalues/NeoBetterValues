@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeoValues</title>
+    <title>NeoBetterValues - Change log</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v15.css">
     <link rel="icon" type="image/svg" href="icon.svg">
     <script src="theme.js"></script>
     <script src="translations.js"></script>
@@ -12,229 +13,344 @@
     <link rel="stylesheet" href="xmas.css">
 </head>
 <body>
-    <div class="main-container">
-        <h1 data-i18n="changelogTitle">Changelog</h1>
-
-        <div class="description-box">
-            <h3>4.2 - 16.11.2026</h3>
-            <ul>
-                <li>Added localisation for Spanish</li>
-                <li>Changed ideology data structure</li>
-                <li>Added the following ideologies: Yarvinism, Landianism</li>
-                <li>Removed the following ideologies: Dark Enlightenment</li>
-                <li>Added the following values: Cybernetic Socialism, Anti-Organizationalism, Regressive Taxation, Patchwork, State Enterprise Revenue, Oligarchy, Ghent System, Semi-Constitutional Monarchy, Ochlocracy</li>
-                <li>Replaced icons for: Confiscatory Taxation, Polycentrism, Cameralism, Mixed Land Tax, Collective Distribution, Paleoconservatism, Stratocracy, Conservatism, Aristocracy, Legal Moralism, Minarchism</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>4.1 - 15.11.2026</h3>
-            <ul>
-                <li>Added localisation for German</li>
-                <li>Added custom results page</li>
-                <li>Added the following ideologies: Agorism, Revolutionary Nationalism</li>
-                <li>Fixed match combinations for National Syndicalism, Integralism and Syndicalist Republicanism</li>
-                <li>Added link to discord server</li>
-                <li>Updated language interface</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>4.0 - 14.11.2026</h3>
-            <ul>
-                <li>Added localisation for Ukrainian and Russian</li>
-                <li>Overhauled the ideology data structure and matching logic, replacing static combination strings with a flexible schema.</li>
-                <li>Removed the following ideologies: Bordigism, Reform Gaullism, Maoism Third Worldism, Buchanan Paleoconservatism, Hard Right Paleoconservatism, Old Right Paleoconservatism, Centrist Kemalism, Conservative Kemalism, Liberal Kemalism, Socialist Kemalism, Marxism-Kemalism, Ethnonationalist Kemalism, Pekerism, Ecevitism, Neo-Nazism, Liberal Atlanticism, Conservative Atlanticism, Neoconservative Atlanticism, Labour Atlanticism, Libertarian Municipalism, Paternalistic Conservatism, Cybersyn Socialism, Libertarian Helveticism, Techno-Social Liberalism, Platformism</li>
-                <li>Added the following ideologies: Paleoconservatism, Left Kemalism,  Nationalist Kemalism, National Communism, Ego-Mutualism, National Collectivism, Liberal Imperialism, Nazi-Maoism, Putinism, Burgundian System, Savinkovism, Davos System, Mosleyism, Fabian Socialism, Russian Imperial Cult, Ujamaa, Longism, Monarquia Syndicalista, Post-Soviet Autocracy, American Technocracy, Cyber-Federalism, Liberal Meritocracy, Serenissimism</li>
-                <li>Added 3 new economic values: Participatory Economics, Corporatocracy, Hierarchical Communism.</li>
-                <li>Added 2 new culture values: Secular Humanism, Amoralism.</li>
-                <li>Added 3 new authority values: Syndicracy, Demarchy, Polycentrism.</li>
-                <li>Added 1 new nation value: Multiculturalism.</li>
-                <li>Added 3 new foreign policy values: Irredentism, Pacifism, Mercantilism.</li>
-                <li>Added 1 new technological value: Convivialism.</li>
-                <li>Added 2 new social control values: Retributivism, Reputationalism.</li>
-                <li>Added 2 new territorial organization values: Subsidiarity, Suzerainty.</li>
-                <li>Fixed match combinations for ideologies</li>
-                <li>Fixed next closest matching</li>
-                <li>Specifically marked AI generated icons</li>
-                <li>Now ideology page shows required values</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>3.5 - 19.10.2026</h3>
-            <ul>
-                <li>Added 2 new values to Technology: Agrarianism and Post-Industrialism.</li>
-                <li>Complete overhaul of the Technology question tree.</li>
-                <li>Added the following ideologies: Libertarian Helveticism, Social-Helveticism.</li>
-                <li>Expanded match combinations for Progressive Helveticism.</li>
-                <li>Added compatibility mappings for Agrarianism and Post-Industrialism across multiple ideological traditions.</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>3.4 - 18.10.2026</h3>
-            <ul>
-                <li>Added 3 new values to Resource Management: Mixed Land Tax, Tariff-Based Funding, and FairTax.</li>
-                <li>Reworked the Resource Management question tree.</li>
-                <li>Removed the "Solidarism" economic value.</li>
-                <li>Added 2 new economic values: Paternalistic Capitalism and Social Solidarity Economy.</li>
-                <li>Added the following ideologies: Tsaingwenism, Kjærsgaardism, Left-Social Democracy, Tridemism, Progressive Helveticism, Austro-Corporatism, Reform Gaullism and Kekkonism.</li>
-                <li>Fixed a calculation bug in results where the next closest match always showed a denominator of 9; it now dynamically calculates against the ideology's actual required values.</li>
-                <li>Added clickable navigation icons for Support and GitHub to the main menu.</li>
-                <li>Added the Support page with verified relief and defense initiatives for Ukraine.</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>3.3 - 18.10.2026</h3>
-            <ul>
-                <li>Replaced the broad "Totalitarianism" value with "Ethical Statism", restricting it strictly to Third Position and idealist ideologies.</li>
-                <li>Re-mapped non-Third Position authoritarian ideologies from Totalitarianism to Autocracy, Partocracy, or Technocracy.</li>
-                <li>Removed the generic "Direct Democracy" value and replaced it with 4 distinct variations: Referendum Democracy, Councilism, Communalism, and Digital Democracy.</li>
-                <li>Added "Technogaianism" to the Technology category.</li>
-                <li>Added the following ideologies: Social-Bonapartism, Techno-Social Liberalism, and Progressive National-Liberalism.</li>
-                <li>Re-mapped all ideologies previously dependent on Direct Democracy across Marxist, Socialist, Left-Libertarian, Centre-Libertarian, and Accelerationist categories.</li>
-                <li>Added Technogaianism compatibility mappings for Solarpunk Anarchism, Anarcho-Transhumanism, and Democratic Transhumanism.</li>
-                <li>Reworked Authority, Nation, Culture and Technology trees.</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>3.2 - 17.10.2026</h3>
-            <ul>
-                <li>Added the following ideologies: Pekerism, Ethnonationalist Kemalism, Eneasism, Social Nationalism, Ethnocacerismo, National Primitivism, 
-                    National Social Capitalism, Right-State Liberalism, One-Nation Conservatism, Conservative Kemalism, Conservative Technoliberalism, 
-                    Right-Social Authoritarianism, Classical Kemalism, Centrist Kemalism, Catholic Social Teaching, Bleeding-Heart Authoritarianism, 
-                    Techno-Neoliberalism, Green Social Democracy, Geo-Social Democracy, Christian Social Democracy, Police Labourism, Ecevitism, 
-                    Left-Social Authoritarianism, Progressive Social Authoritarianism, Left-Wing Populism, New Deal Liberalism, Venizelism, Liberal Kemalism, 
-                    Liberal Social Authoritarianism, Technoliberalism, American Model, Socialist Kemalism, Socialist Technoliberalism, Mugabeism, 
-                    Old Left-Populism, Marxism-Kemalism, Proutism, Yangism, Libertarian Social Democracy, Catholic Workerism, Left-State Liberalism.</li>
-                <li>Narrowed and refined value requirements for Social Democracy and Social Liberalism.</li>
-                <li>Simplified and clarified question and answer wording across Economics, Technology, Social Control, and Territorial Organization.</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>3.1 - 14.10.2026</h3>
-            <ul>
-                <li>Removed the broad umbrella economic values: Social Capitalism and Welfare Capitalism.</li>
-                <li>Added 6 new distinct economic values: Social Market, Rhine Capitalism, Solidarism, Ordnungspolitik, Residualism, and Basic Income Capitalism.</li>
-                <li>Complete ideology overhaul: re-mapped all ideologies.</li>
-                <li>Added "Previous Question" button.</li>
-                <li>Added count of identical values to the next closest match.</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>3.0 - 30.9.2026</h3>
-            <ul>
-                <li>Styling and UI enhancements.</li>
-                <li>Added 2 New Value Categories (14 new values total): Social Control and Territorial Organization.</li>
-                <li>Added Romantic Nationalism and Civilizationism to the Nation category.</li>
-                <li>Created the Dystopian ideology category.</li>
-                <li>Added the following ideologies: Ingsoc, Neo-Bolshevism, Obliteration of the Self, World State Fordism, Gileadism, One State Benefactorism, Cyberpunk Corpostatism, 
-                    Fireman Statism, Soylentism, Social Gaullism, Neo-Gaullism, Bonapartist Gaullism, Left-Gaullism, Classical Eurasianism, Duginism, Left-Eurasianism, Scythianism, 
-                    Steppe Eurasianism, Mladorossism, Liberal Atlanticism, Conservative Atlanticism, Transatlantic Federalism, Neoconservative Atlanticism, Labour Atlanticism, Fourierism, 
-                    Developmental Theocracy, Democratic Transhumanism, Cosmist Vanguardism, Neo-Solidarism, Gandhian Socialism, Minarcho-Avaritionism, Fiumanism.</li>
-                <li>Updated value requirements across multiple ideologies.</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>2.0 - 26.9.2026</h3>
-            <ul>
-                <li>Styling and UI enhancements.</li>
-                <li>Added a 7th Technology category with 13 new values.</li>
-                <li>Added light/dark mode support.</li>
-                <li>Moved Internationalism from Nation to Foreign Policy.</li>
-                <li>Reworked and expanded question branches across all axes.</li>
-                <li>Added the following values: Traditionalist Conservatism, Religious Traditionalism, Alternative Modernism, Religious Nationalism, Alter-Globalism, 
-                    Primitivism, Neo-Luddism, Conservationism, Environmentalism, Instrumentalism, Industrialism, Ecomodernism, Prometheanism, Technocapitalism, Extropianism, 
-                    Techno-Fatalism, Transhumanism, Posthumanism.</li>
-                <li>Added the following ideologies: Rexism, Legionarianism, Techno-Fascism, National Solidarity, Feudal Monarchism, Reactionary Feudalism, Clerical Monarchism, 
-                    Neo-Absolutism, Aristocratic Cameralism, Red Toryism, Green Conservatism, Clerical Conservatism, Gaullism, Free-Market Conservatism, Agrarian Conservatism, 
-                    Liberal Toryism, Social Distributism, Social Georgism, Agrarian Social Democracy, Progressive Corporatism, Bleeding-Heart Liberalism, Geo-Liberalism, Green Liberalism, 
-                    Whiggism, Muscular Liberalism, Cybernetic Socialism, Utopian Communitarianism, Syndicalist Republicanism, Bordigism, Luxemburgism, Eurocommunism, Hoxhaism, Castroism, 
-                    Guevarism, Cyber-Communism, De Leonism, Democratic Confederalism, Guild Socialism, Eco-Socialism, Libertarian Municipalism, Cybersyn Socialism, Minarcho-Distributism, 
-                    Pirate Politics, Agorist Minarchism, Communal Distributism, Cyber-Libertarianism, Objectivism, Fusionism, Solarpunk Anarchism, Christian Anarchism, Insurrectionary Anarchism, 
-                    Mutualist Distributism, Green Anarchism, Anarcho-Primitivism, Anarcho-Transhumanism, Free-Market Anarcho-Distributism, Traditionalist Anarcho-Distributism, Crypto-Anarchism, 
-                    Autarchism, Left-Accelerationism, Right-Accelerationism, Effective Accelerationism, Unconditional Accelerationism.</li>
-                <li>Updated the following icons: State Capitalism, Paleoconservatism, Theocracy, Anarcho-Monarchism, Interventionism.</li>
-            </ul>
-        </div>
-
-         <div class="description-box">
-            <h3>1.4 - 13.3.2026</h3>
-            <ul>
-                <li>Styling and UI enhancements</li>
-                <li>Improved the logic for finding the "Next closest match".</li>
-                <li>Removed the values icons ad ideology description</li>
-                <li>Question tree changes:</li>
-                <li>Added "Free Market Distributism" value</li>
-                <li>Added the following ideologies: Falangism, Agrarian Fascism, Libertarian Fascism, Ego-Fascism, National Capitalism, Buchanan Paleoconservatism, 
-                    Hard Right Paleoconservatism, Old Right Paleoconservatism</li>
-                <li>Greatly expanded the combinations of values that result in specific ideologies</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>1.3 - 11.3.2026</h3>
-            <ul>
-                <li>Added the following values: Cameralism, Reactionary Modernism, Aristocracy, Anarcho-Monarchism, Neocameralism, Communitarianism</li>
-                <li>Renamed Agorism to Counter-Economics</li>
-                <li>Renamed Integralism to Brazilian Integralism</li>
-                <li>Added the following ideologies: Volkism, Strasserism, Optimateism, Integralism, Radicalism, Lys Noir, Anarcho-Communis, Ego-Communism, Council Communism, 
-                    Libertarian Socialism, Nordic Model, Conservative Social Democracy, Mesoconservatism, Rockefeller Republicanism, Compassionate Conservatism.</li>
-                <li>The "Fascist & Third Position" category was renamed to "Third Position", "Libertarian" to "Right-Libertarian"</li>
-                <li>Created a new "Centre-Left" and "Left-Libertarian" category</li>
-                <li>Dark Enlightenment was moved from Right-Anarchist to Right-Libertarian, Social Democracy was moved from Socialist to the new Centre-Left category</li>
-                <li>Altered the required values to match with certain ideologies</li>
-                <li>Several questions and answers were added or expanded to path towards the new values</li>
-                <li>The ideology description page now features required values</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>1.2 - 7.3.2026</h3>
-            <ul>
-                <li>Added ideologies list</li>
-                <li>Added descriptions for ideologies</li>
-            </ul>
-        </div>
-
-        <div class="description-box">
-            <h3>1.1 - 6.3.2026</h3>
-            <ul>
-                <li>New style</li>
-                <li>Improved ideology matching</li>
-                <li>Georgism replaced with LVT</li>
-                <li>Bug fixes</li>
-            </ul>
-        </div>
-        
-        <div class="description-box">
-            <h3>RELEASE 1.0 - 4.3.2026</h3>
-            <ul>
-                <li>License change from MIT to CC BY-NC-SA 4.0</li>
-                <li>Added next closest match to results.</li>
-                <li>Created site icon</li>
-                <li>Added the following values: Social Capitalism, State Socialism, Free Socialism, Communization, Utopian Socialism, Agrarian Socialism, Feudalism, 
-                    Collective Distribution, Egoism, Armed Neutrality</li>
-                <li>Removed Socialism</li>
-                <li>Added Updates & Changelog page</li>
-                <li>Reworked question structure</li>
-                <li>Added version icon</li>
-                <li>Added the following ideologies: National Syndicalism, Clerical Fascism, Integralism, Classical Liberalism, Social Liberalism, National Liberalism, 
-                    Anarcho-Syndicalism, Platformism, Communalism, Left-Agorism, Post-Anarchism, Panarchism, Dark Enlightenment, Anarcho-Distributism, Geoanarchism, 
-                    Avaritionism, Geolibertarianism, Neolibertarianism, Libertarian Conservatism, National Libertarianism, Social Libertarianism, Helvetic Model, Minarcho-Socialism, 
-                    Christian Socialism, Dengism, National Bolshevism, National Conservatism, Christian Democracy, Paternalistic Conservatism, Italian Left Communism, Juche, Mao Zedong Thought, 
-                    Maoism–Third Worldism, Marxism–Leninism–Maoism, Trotskyism.</li>
-            </ul>
-        </div>
-
+    <div class="main-container changelog-page">
+        <h1>Change log</h1>
+        <p class="multi-hint">Everything that has changed, from the first version to the current one.</p>
+        <article class="changelog-body">
+<p>NeoBetterValues is a derivative of [NeoValues](https://github.com/neomediavalist/neovalues) (CC BY-NC-SA 4.0). This log covers everything changed from the NeoBetterValues build that was first uploaded (the "color-icons" zip) up to the current v1.4. Dates are approximate: they follow the days the project notes were saved, so each section covers a working session.</p>
+<h2>At a glance (uploaded build -&gt; now)</h2>
+<p>| | Uploaded build | Now |</p>
+<p>|---|---|---|</p>
+<p>| Dimensions | 12 | 12 |</p>
+<p>| Values (all categories) | 186 | 288 |</p>
+<p>| Ideologies | 240 | 364 |</p>
+<p>| Philosophical values | 11 | 52 |</p>
+<p>| Ethical values | 16 | 27 |</p>
+<p>| Praxis values | 6 | 24 |</p>
+<p>| Values in the original nine categories | 157 | 185 |</p>
+<p>| Test modes | 1 (simple) | 2 (simple + complex) |</p>
+<p>| Files (mostly icons) | 222 | 330 |</p>
+<h2>What is different from NeoValues</h2>
+<p>Already true in the uploaded build: three extra dimensions on top of NeoValues' nine (Philosophical, Ethical, Praxis), colored badge icons, and five interface languages.</p>
+<p>Added since then:</p>
+<ul>
+<li><strong>Complex test (new):</strong> a second quiz that lets you give several answers per category (like HyperValues), with its own results page. The original simple test is untouched.</li>
+<li><strong>Results tools:</strong> export your result as a PNG, copy a share link, and open shared results.</li>
+<li><strong>Exploration tools:</strong> click any value to see every ideology that holds it, related ideologies on each ideology page, and search on the Values and Ideologies pages.</li>
+<li><strong>Updated main menu</strong> with live counts, a v1.4 badge, and a Discord button.</li>
+<li><strong>Many more values and ideologies</strong>, with icons that cite their source (a reference for the idea behind each glyph, or a named credit).</li>
+<li><strong>Marxist-group update</strong> so the group only contains Marxist currents.</li>
+<li><strong>Corrected data:</strong> several broken or unreachable entries were fixed (listed below).</li>
+</ul>
+<h2>v1.4</h2>
+<h3>Complex test (multi-answer mode)</h3>
+<ul>
+<li>New pages <code>complex.html</code>, <code>complex-results.html</code>, and scripts <code>complex.js</code>, <code>complex-match.js</code>. Linked from a "Complex test" card on the main menu.</li>
+<li>Walks the same question tree as the simple test; after each answer you can add another position in the same category (already-picked positions are hidden), skip a category, or go back.</li>
+<li>Scoring reuses the simple test's subcategory similarity and incompatibility rules and adds a coverage term; picking an ideology's full profile ranks it first for all but five (deliberately down-weighted) ideologies.</li>
+<li>Results show the best match, the closest alternative, the top 12 with percentages, and every position you picked; PNG export and share links work here too.</li>
+</ul>
+<h3>Icons</h3>
+<ul>
+<li>105 of the icons I had generated were redrawn with detailed, historically grounded imagery from Game-icons.net (CC BY 3.0, credited in <code>ICON_CREDITS.md</code>) instead of one repeating glyph: for example Hegelianism (owl of Minerva), Entryism (Trojan horse), Cynicism (Diogenes' lantern), Puritanism (pilgrim hat), Boycott (Montgomery bus), Nietzscheanism (eagle). Badge styles were kept.</li>
+<li>The Traditional Progressivism icon is credited to @k.6746 (Discord) on its description page.</li>
+<li>The Technological Meliorism icon is the Crystal Palace (Great Exhibition, 1851).</li>
+</ul>
+<h3>Values</h3>
+<ul>
+<li>New technology value, Technological Meliorism: steady, practical technological progress in methods, safety, living conditions, and lifestyle.</li>
+</ul>
+<h3>Ideologies</h3>
+<ul>
+<li>Removed Post-left.</li>
+<li>Added: Anarcho-Nihilism, Deleuzianism, Foucauldianism, Ontological Anarchism, Structural Marxism, Post-Operaismo, Agonistic Democracy, Posthuman Anarchism, Post-Foundationalism, Post-Structuralism, Libidinal Economy, Marxism, Leninism, Marxist Humanism, Critical Theory, Analytical Marxism, Gaddafism, and Fockewulfism (twelve values taken from a submitted custom result). Situationism and Autonomism were already present.</li>
+<li>Marxist group update: Dengism and Cyber-Communism moved to Socialist, Juche moved to Third Position, Council Communism moved into Marxist, and Third Worldism was rewritten as a Marxist current (Maoism-Third Worldism and dependency theory) with a new Gaddafism entry for the nationalist "Third International Theory" it had been drifting toward.</li>
+</ul>
+<h3>Earlier in v1.4 (version bump)</h3>
+<ul>
+<li>Discord button on the main menu (https://discord.gg/BMCMkN4qNA); version badge reads v1.4.</li>
+<li>New ideology Existentialist Accelerationism.</li>
+<li>Clicking a value opens its description page, which now lists the ideologies that hold it; ideology pages list related ideologies.</li>
+<li>"Save as image" (PNG), "Copy share link", and search boxes on the Values and Ideologies pages.</li>
+</ul>
+<h2>v1.4</h2>
+<ul>
+<li>Updated main menu: hero, live counts, Start button, and cards for Custom results, Values, and Ideologies, using the existing theme, fonts, and corner theme toggle.</li>
+<li>29 values added to the original nine categories (Islamic Economics, Gift Economy, Energy Accounting, Stakeholder Capitalism; Wealth Tax, Basic Income Dividend, Sovereign Wealth Fund; Libertinism, Puritanism, Folk Traditionalism; Epistocracy, Kritarchy, Elective Monarchy, Participatory Democracy; Constitutional Patriotism, Localism, Assimilationism; Non-Alignment, Collective Security, Autarky; Appropriate Technology, Open-Source Commons, Degrowth; Rehabilitationism, Harm Reduction, Zero Tolerance; City-State, Bioregionalism, Supranational Union), each reachable through a "more specific" quiz option.</li>
+<li>35 ideologies added, including Islamic Socialism, Degrowth, Seasteading, Charter Cities, Epistocracy, Swadeshi, Localism, and World Federalism.</li>
+<li>Slavery System (economics) added with a shackles icon; Futurism (culture) added with the supplied dagger-and-oak icon and description.</li>
+<li>Counter-economics was removed from Economics and now exists only as a Praxis value.</li>
+<li>Fascist-era profile corrections: Italian Fascism gained Alternative Modernism and Regimentalism; National-Socialism gained Alternative Modernism; Sansepolcrismo was updated (Alternative Modernism + Futurism, Romantic Nationalism, Social Corporatism); Juche and Stalinism have no cultural value, and Juche gained Totalism. Descriptions now name the terms used in each doctrine and anthem.</li>
+<li>Alternative Modernism keeps its original ouroboros icon; the Supranational Union icon is now the European circle of stars.</li>
+<li>Hierarchical Communism returned to the original artwork; Collective Distribution uses the supplied hammer and sickle fitted inside a circle.</li>
+</ul>
+<h2>v1.4 build work</h2>
+<ul>
+<li><strong>Main screen:</strong> removed the Change log, License, Contact, Other tests, Discord, GitHub, and Support (donate to Ukraine) buttons.</li>
+<li><strong>Ideologies:</strong> Landianism replaced by Xenocapitalism (early Nick Land) and Dark Enlightenment (later Nick Land); added Defensive Accelerationism, Techno-Optimism, Xenofeminism, Fully Automated Luxury Communism, Network State, Singularitarianism, Marxist Accelerationism, Stoic Accelerationism, and Paradise Engineering; later 61 more (including Siegeism with no philosophical, ethical, or praxis values, and many movement and thinker entries).</li>
+<li><strong>Philosophical values (11 to 52):</strong> Kantianism, Nietzscheanism, German Idealism, Actual Idealism, Spinozism, Machiavellianism, Hegelianism, Rousseauianism, Platonism / Neo-Platonism, Aristotelianism, Fichteanism, Cynicism, Relativism, Solipsism, Fatalism, Determinism, Skepticism, Confucianism, Daoism, Legalism, Thomism, Hobbesianism, Lockeanism, Positivism, Phenomenology, Dialectical Materialism, Transcendentalism, Objectivism, Stirnerism, Pantheism, Buddhism, Mohism, Ubuntu, Pessimism, Perennialism, Personalism, Gnosticism, Naturalism, Cartesianism, Humeanism, Burkeanism; each has an icon, translated name, description, quiz path, and matching ideologies. Existentialism and Absurdism, previously held by no ideology, were assigned.</li>
+<li><strong>Ethical values (16 to 27):</strong> Contractualism, Care Ethics, Divine Command Ethics, Natural Law, Eudaimonism, Natural Rights, Ecocentrism, Authenticity Ethics, Nonviolence, Moral Sentimentalism, Honor Ethics; the twelve placeholder ethical icons were redrawn.</li>
+<li><strong>Praxis values (6 to 24):</strong> Civil Disobedience, Guerrilla Struggle, Community Organizing, Entryism, Metapolitics, Prefigurative Politics, Mutual Aid, Trade Unionism, Secession and Exit, Coup d'Etat, Populist Mobilization, Acceleration Strategy, Strategic Withdrawal, Restorationism, Mass Party Building, Popular Education, Agitation and Propaganda, Boycott and Divestment; 298 ideologies were reassigned a more accurate praxis because six values were too few.</li>
+<li><strong>Icons:</strong> all "AI generated" labels removed and replaced with links to the idea behind each glyph; twenty older icons that carried the label were remade; every generated icon was restyled toward the look of the original artwork.</li>
+<li><strong>Quiz:</strong> a Traditional Progressivism option was added to the culture question so every value is reachable; new branches for the philosophical, ethical, and praxis values.</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li>Russian Imperial Cult had a mistyped taxation value (letter case) that made it unreachable.</li>
+<li>Libertarianism listed an ethical value under philosophical values.</li>
+<li>Fair Tax and Traditional Progressivism, which no ideology previously held, were assigned.</li>
+<li>A stale quiz node and legacy value left over from counter-economics were removed.</li>
+</ul>
+<h2>Known limits</h2>
+<ul>
+<li>Value icons for the original nine categories that I did not create are unchanged; I could not compare against the live NeoValues site's current value list.</li>
+<li>PNG export needs the site served over http(s); opened as a local file the browser blocks it.</li>
+<li>Only the English text is complete for descriptions of the newest values; names are translated in all five languages and fall back to English where a translation is missing.</li>
+</ul>
+<h2>v1.4 (latest)</h2>
+<ul>
+<li>Complex test removed. Custom results allows several values per category (multi-select).</li>
+<li>Export is a screenshot of the results (top) and the chosen values, in the site's own theme, last row centred.</li>
+</ul>
+<h2>v1.4 (latest, continued)</h2>
+<ul>
+<li>Start card text changed to 'Take the full test and get your ideology.'</li>
+<li>Slavery System added as an economic value to every capitalist ideology.</li>
+<li>Seven invented, speculative ideologies added (clearly marked as invented in their descriptions).</li>
+<li>Christmas theme reduced to a candy-cane strip and a Santa hat on the logo; the site's normal colours are back; snowfall removed.</li>
+<li>Post-Structuralism is an ideology (already so).</li>
+</ul>
+<h2>Icon redraw (philosophy, praxis and named values)</h2>
+<ul>
+<li>Redrew the 41 added philosophical icons and the 18 added praxis icons in a simpler style: one bold symbol on a solid disc with a black and white ring. The 11 original philosophy icons and 6 original praxis icons were kept.</li>
+<li>Redrew Technological Meliorism, Appropriate Technology, Constitutional Patriotism, Localism, Participatory Democracy, Folk Traditionalism and Libertinism.</li>
+</ul>
+<h2>Rename</h2>
+<ul>
+<li>The economic value Hierarchical Communism is now Proprietary Corporatism (the name used by Ugo Spirito). Its quiz option, ideology links, icon files and icon link moved with it.</li>
+</ul>
+<h2>Flags and figures (v1.4)</h2>
+<ul>
+<li>Added flags for historic movements where the design is well documented (for example Gaullism, Sandinismo, Juche, Gaddafism, Sankarism, Italian Fascism, National-Socialism) and a public figure with a short factual note and link for each.</li>
+<li>Flags for movements without a documented single flag (for example Cooperativism, Chartism, Syndicalism, and several anarchist and Marxist currents) were left out rather than invented. Those pages show the figure only.</li>
+<li>Portraits are not yet supplied; figures show initials.</li>
+</ul>
+<h2>Flags and figures removed; comparison added (v1.4)</h2>
+<ul>
+<li>Removed the flag and public figure panels from ideology pages, along with their flag images.</li>
+<li>Added a Compare page (<code>compare.html</code>) that puts two ideologies side by side across the 12 dimensions, showing which dimensions they share a value in. It's linked from the Ideologies page.</li>
+</ul>
+<h2>Results map and clashes (v1.4)</h2>
+<ul>
+<li>Results now show an unlabelled 2D map with the person placed among all ideologies, and the three biggest clashes as percentages. Positions are precomputed by <code>tools/build_map.py</code> from value overlap; the person's place is an approximation.</li>
+</ul>
+<h2>Results orbit and leader ideologies (v1.4)</h2>
+<ul>
+<li>Replaced the 2D map with a ring-based orbit: ideologies sit on rings by clash with the person (centre = agreement, edge = clash), each group in its own arc, no axes or legend. The earlier map and its precomputed data were removed.</li>
+<li>Added ten leader-based informal labels, each with a short factual description: Lulism, Macronism, Trudeauism, Obamaism, Blairism, Mileism, Bolsonarism, Berlusconism, Kirchnerism, Obradorism. These are informal labels, not formal doctrines.</li>
+</ul>
+<h2>Clash measure (v1.4)</h2>
+<ul>
+<li>A clash is now a conflict between positions the project already treats as incompatible (the incompatibility rules in data.js), not any difference in values. Compatible but different positions no longer count, so typical clashes are moderate and 100% is rare. Ideologies compared on fewer than 4 dimensions are not placed or ranked.</li>
+<li>Clash labels sit beside their dots on the orbit; the four closest ideologies are labelled.</li>
+</ul>
+<h2>Satirical values and results pulse (v1.4)</h2>
+<ul>
+<li>The satirical and fringe values are no longer a separate 'unusual' branch. They sit in the ordinary questions alongside everything else, and their descriptions use the same neutral wording as the rest.</li>
+<li>The ring chart (orbit) was removed. Results now show an ideology pulse: a trace across the 12 dimensions showing how your answers sit against your closest ideology, with no labels. You can choose whether to include it in the exported image.</li>
+<li>The biggest clashes list stays, as before.</li>
+</ul>
+<h2>Joke ideologies and Easter egg (v1.4)</h2>
+<ul>
+<li>Added 33 absurd joke ideologies in the Dystopian group, one for each satirical value. Each is clearly fictional. Nihilocracy has no ideology entry.</li>
+<li>Easter egg: a result that includes Nihilocracy shows a small hidden card, 'Holy Nihilism', on the results page. It is not in the ideology list.</li>
+<li>Reworded the 34 satirical answers as plain statements of each position.</li>
+</ul>
+<h2>Pulse removed; Holy Nihilism as a result (v1.4)</h2>
+<ul>
+<li>Removed the ideology pulse and its export option.</li>
+<li>A result that includes Nihilocracy is now shown as 'Holy Nihilism' (replacing the result label). It is hidden from the Ideologies list and search and has no description page.</li>
+</ul>
+<h2>Humour removed (v1.4)</h2>
+<ul>
+<li>Removed the 33 joke ideologies and the Holy Nihilism result.</li>
+<li>Removed joke and personality-trait values (Goblinism, Memeocracy, Ratocracy, Dumbocracy, Shitpostism, Fartism, Skibidiism, Yappism, Clownarchism, Bananarchy, Cringeism, Gluttonism, Egomania, Idiocracy, Pornocracy, Nihilocracy, Fetishism, Anarcho-fascism, Narcissism, Voyeurism, Sybaritism, Opportunism, Degeneracy, Pseudocracy), with their quiz options, descriptions and icons.</li>
+<li>Kept the values that describe political, economic or philosophical positions: Kleptocracy, Plutocracy, Technofeudalism, Hyperconsumerism, Kakistocracy, Gerontocracy, Social Darwinism, Obscurantism, Dilettantism, Dynastic Loyalty.</li>
+</ul>
+<h2>Export is a screenshot (v1.4)</h2>
+<ul>
+<li>Save as image now captures the page itself (the result label, then the chosen values, centred as on screen) using the bundled MIT-licensed html-to-image library in <code>vendor/</code>. The 'Name your ideology' box and buttons are not included. The old drawn export remains as a fallback.</li>
+</ul>
+<h2>More small additions (v1.4)</h2>
+<ul>
+<li>Ideologies page: 'Surprise me' opens a random ideology's page.</li>
+<li>Results page: 'Print results' opens the print dialog; the print style hides the buttons.</li>
+</ul>
+<h2>Themes and colour choice (v1.4)</h2>
+<ul>
+<li>The theme button now cycles through 14 palettes (Classic dark and light, Ocean, Forest, Sunset, Midnight, Coffee, Slate, Cherry, Sand, Mint, Lavender, Paper, Harvest). The choice is remembered.</li>
+<li>The 'Name your ideology' box has ten colour swatches that set the result's colour, also on the exported image.</li>
+</ul>
+<h2>Batch 1 of small features (v1.4)</h2>
+<ul>
+<li>Quiz: keyboard shortcuts (1-9 choose, arrow keys move, Backspace goes back).</li>
+<li>Quiz: value search within the current question's category; choosing a result moves straight to that value.</li>
+<li>New Stats page (linked from Values): values and ideologies per dimension, and ideologies per group.</li>
+</ul>
+<h2>Repository audit (v1.4)</h2>
+<ul>
+<li>Fixed horizontal overflow on phones on the support page.</li>
+<li>Translated three interface messages into Ukrainian, Russian, German and Spanish.</li>
+<li>Corrected the ideology count in the README (382) and the counts in the project instructions (303 values, 382 ideologies).</li>
+<li>Added AUDIT_REPORT.md listing tests run, fixes, and what was not done.</li>
+</ul>
+<h2>Italian Fascism</h2>
+<ul>
+<li>Added Proprietary Corporatism to Italian Fascism's economic values.</li>
+</ul>
+<h2>Export fix (v1.4)</h2>
+<ul>
+<li>The exported image now includes the result label (showing your ideology name if you typed one), the next-closest line, and the chosen values, as on screen. The export moves the real elements into a capture box and back, instead of copying them, which fixed the label and next-closest line disappearing.</li>
+</ul>
+<h2>Private compass (v1.4)</h2>
+<ul>
+<li>New compass.html, linked from the results page. Shows a dot for your position on two axes (economics across, authority and social control up and down), your three biggest clashes, the closest ideology, a closest public figure (57 figures, 1848 to the present), and up to two book suggestions.</li>
+<li>Private: nothing is stored or sent, and the compass is not part of the exported image.</li>
+<li>Scores for values are judgements, in compass-data.js. Book suggestions were written from memory and should be checked before publication.</li>
+</ul>
+<h2>Seasonal and cleanup (v1.4)</h2>
+<ul>
+<li>Removed the Santa hat from the menu logo. The candy-cane strip stays.</li>
+<li>Falling snow is back on every page (xmas.js), and is turned off for users who prefer reduced motion.</li>
+<li>Removed the 'Name your ideology' box and its colour swatches from the results page.</li>
+<li>Removed the 'Search values in this question' box from the quiz. Keyboard shortcuts still work.</li>
+</ul>
+<h2>Export layout (v1.4)</h2>
+<ul>
+<li>The exported image is portrait (720 px wide). It starts with the NeoBetterValues title, then the result label, the next-closest line, and the values in three columns.</li>
+</ul>
+<h2>Private compass removed (v1.4)</h2>
+<ul>
+<li>Removed compass.html, compass.js, compass-data.js and the 'Private compass' button on the results page.</li>
+</ul>
+<h2>Naming and clash cards (v1.4)</h2>
+<ul>
+<li>Restored the 'Name your ideology' box under 'No exact match'. The typed name becomes the result label and the export title, and it is kept for that result.</li>
+<li>The biggest clashes are shown as cards, each with a percentage bar.</li>
+</ul>
+<h2>Custom mode (v1.4)</h2>
+<ul>
+<li>Custom results (custom mode) works again and is easier to use: each category is a collapsible section with its values as tap-to-select chips, and any number can be chosen per category. This replaces the circle-and-dropdown layout.</li>
+<li>Custom exports show the chosen values as a grid under the NeoBetterValues title.</li>
+</ul>
+<h2>Custom mode layout fix (v1.4)</h2>
+<ul>
+<li>Custom sections stack in one column on phones and desktop (the results container's grid rules were overriding the layout).</li>
+<li>Selected chips are clearly highlighted; a global button hover rule had been turning them white.</li>
+</ul>
+<h2>Layout fixes (v1.4)</h2>
+<ul>
+<li>Links and long labels no longer break in the middle of a word on phones.</li>
+<li>The falling snow now sits behind the text, so it no longer covers words.</li>
+</ul>
+<h2>Export (v1.4)</h2>
+<ul>
+<li>Custom mode exports use the original drawn image again.</li>
+<li>Normal mode exports are the screenshot, with the values in four columns. The column count is set by SCREENSHOT_COLUMNS in export.js.</li>
+</ul>
+<h2>Christmas message (v1.4)</h2>
+<ul>
+<li>A 'Merry Christmas' line on the main menu, under the tagline, translated into all five languages.</li>
+</ul>
+<h2>Social orders, elective dictatorship, result history, poop language and export (v1.4)</h2>
+<ul>
+<li>New authority value: Elective Dictatorship.</li>
+<li>New social-control values: Managerialism (defined as social order maintained through centralized executive management rather than democratic participation), Natural Hierarchy, and Corporate Order. Attached to Dark Enlightenment, Yarvinism and American Technocracy where they fit.</li>
+<li>Elective Dictatorship attached to Chavismo and Putinism.</li>
+<li>Result history: each finished quiz is saved on this device. The Result history page lists the date, closest ideology and biggest clash, and can reopen or delete a result. It is linked from the results page.</li>
+<li>Poop language: a hidden Easter egg. Click the Merry Christmas line on the menu five times to unlock 'Poop' in the language menu.</li>
+<li>Every export now uses the same drawn image as custom mode.</li>
+</ul>
+<h2>Export header and custom naming (v1.4)</h2>
+<ul>
+<li>The exported image shows the NeoBetterValues title and version at the top, and a link to the main menu at the bottom.</li>
+<li>Custom mode has a Name your ideology box. The typed name is the title of the custom export and is kept on this device.</li>
+</ul>
+<h2>Ideology finder and Christmas timer (v1.4)</h2>
+<ul>
+<li>New main-menu card: Ideology finder. Choose any values by category and see the ideologies that hold them, ranked by how many you matched; each opens its description page.</li>
+<li>Christmas decorations (snowflakes and candy-cane strip) show from 1 to 25 December and switch off from 26 December. The dates are set in xmas.js.</li>
+</ul>
+<h2>Atlas and poop language timing (v1.4)</h2>
+<ul>
+<li>Ideology finder replaced by the Atlas: every ideology in a tile map by group, with a value filter that highlights the ideologies holding the chosen values. Each tile opens its description page. Linked from the main menu.</li>
+<li>The Merry Christmas line shows only during the season (1 to 25 December).</li>
+<li>The poop language is an Easter egg before 26 December: five clicks on the title (any time) or on the Merry Christmas line (during the season). From 26 December it is a normal language in the language menu.</li>
+</ul>
+<h2>Atlas rebuilt as a chart (v1.4)</h2>
+<ul>
+<li>The Atlas is a two-axis chart in the site's style: economics across (state-led to market-led), authority and social control up and down (open to authoritarian). Positions come from the scores in atlas-data.js.</li>
+<li>Dystopian ideologies and fascist or Ingsoc-style ideologies sit beyond the frame, in a row above it.</li>
+<li>Search finds an ideology; value chips highlight the ideologies that hold the chosen values. Tap a dot to open its description.</li>
+<li>Ideologies whose values have no score are not placed; the chart says how many.</li>
+</ul>
+<h2>Atlas zoom and accessibility (v1.4)</h2>
+<ul>
+<li>The chart is larger (square, filling the page width up to 720px) and sits within the page's content width.</li>
+<li>Zoom with + and - buttons, the mouse wheel, or the + - 0 keys. Drag or use the arrow keys to move around.</li>
+<li>Every dot is a labelled, keyboard-focusable link. A 'Read the list instead' section gives all placed ideologies as text.</li>
+<li>Labels stay inside the chart; highlighted ideologies are larger and labelled.</li>
+</ul>
+<h2>Atlas cleanup (v1.4)</h2>
+<ul>
+<li>Tidier layout: search and zoom on one row, the chart, then the value highlight and the full list in collapsible panels.</li>
+<li>Labels appear only for highlighted ideologies, and any label that would overlap another is left out (the full list still names it).</li>
+<li>The result summary is announced to screen readers (live region). Dot outlines are stronger so they show against the background.</li>
+</ul>
+<h2>Atlas spacing (v1.4)</h2>
+<ul>
+<li>Removed the empty space above the Atlas chart and moved the beyond-the-lines row close to the frame, so the chart reads as one piece.</li>
+</ul>
+<h2>Atlas overview (v1.4)</h2>
+<ul>
+<li>Selecting an ideology on the Atlas (a dot or an entry in the list) shows a short overview under the chart: name, group, description and values, with a link to the full page. It no longer opens a new page.</li>
+<li>Dots and overview are keyboard-operable (Tab to a dot, Enter or Space to select).</li>
+</ul>
+<h2>Atlas placements (v1.4)</h2>
+<ul>
+<li>Slavery System is no longer counted in the economic score, so it no longer pulls capitalist ideologies to the right.</li>
+<li>Main movements can now have a set placement (ATLAS_OVERRIDE in atlas-data.js) that replaces the average of their values. Added for Marxism, Leninism, Stalinism, Social Democracy, Italian Fascism, National-Socialism, Anarcho-Communism, Anarcho-Capitalism, Thatcherism, Reaganism, Gaullism, Chavismo, Peronism and others. These are judgements and should be checked.</li>
+</ul>
+<h2>Atlas removed (v1.4)</h2>
+<ul>
+<li>Removed the Atlas page (atlas.html, atlas-data.js), its main-menu card and its styles.</li>
+</ul>
+<h2>Export footer (v1.4)</h2>
+<ul>
+<li>The export footer shows only the site address, without the words 'Main menu'.</li>
+</ul>
+<h2>More nationalisms (v1.4)</h2>
+<ul>
+<li>New nation values: Liberal Nationalism, Regional Nationalism and Linguistic Nationalism. Each has its own icon: the same flag as civic nationalism, with the disc, ring and flag recoloured together. Each is an answer on the nation question.</li>
+<li>Ethnic nationalism is unchanged.</li>
+</ul>
+<h2>Ultra and mild nationalisms; quiz wording (v1.4)</h2>
+<ul>
+<li>New nation values: Ultra Nationalism (black disc, red flag and ring), Patriotic Nationalism and Economic Nationalism, each with a recoloured civic nationalism flag icon. They are answers on the nation question.</li>
+<li>The seven newest quiz answers that were only names are now descriptions of the position (elective dictatorship, liberal, regional and linguistic nationalism, managerialism, natural hierarchy, corporate order).</li>
+</ul>
+<h2>More nationalism types (v1.4)</h2>
+<ul>
+<li>New nation values: State Nationalism, Heritage Nationalism and Green Nationalism, each with a recoloured civic nationalism flag icon, as answers on the nation question.</li>
+</ul>
+<h2>Version 1.5</h2>
+<ul>
+<li>Version label is 1.5 everywhere the site shows a version, including exports.</li>
+<li>New look: flatter cards, a blue accent, outlined buttons and tighter corners. It is switched on from 26 December (theme.js adds the v15 class; styles are in v15.css).</li>
+</ul>
+        </article>
         <div class="button-container">
-            <button onclick="location.href='index.html'" data-i18n="back">Back</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
         </div>
     </div>
     <script src="xmas.js"></script>

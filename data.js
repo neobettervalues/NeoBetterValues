@@ -6159,7 +6159,16 @@ const addedValues = {
         "constitutional_patriotism",
         "localism",
         "assimilationism",
-        "dynastic_loyalty"
+        "dynastic_loyalty",
+        "liberal_nationalism",
+        "regional_nationalism",
+        "linguistic_nationalism",
+        "ultra_nationalism",
+        "patriotic_nationalism",
+        "economic_nationalism",
+        "state_nationalism",
+        "heritage_nationalism",
+        "green_nationalism"
     ],
     "foreign": [
         "non_alignment",
@@ -6262,7 +6271,18 @@ const addedValueGroups = {
             "localism"
         ],
         "global": [
-            "dynastic_loyalty"
+            "dynastic_loyalty",
+            "ultra_nationalism",
+            "patriotic_nationalism",
+            "economic_nationalism",
+            "state_nationalism",
+            "heritage_nationalism",
+            "green_nationalism"
+        ],
+        "sub": [
+            "liberal_nationalism",
+            "regional_nationalism",
+            "linguistic_nationalism"
         ]
     },
     "foreign": {
@@ -6375,7 +6395,16 @@ const addedValueSources = {
     "elective_dictatorship": "https://en.wikipedia.org/wiki/Dictatorship",
     "managerialism": "https://en.wikipedia.org/wiki/Managerialism",
     "natural_hierarchy": "https://en.wikipedia.org/wiki/Social_hierarchy",
-    "corporate_order": "https://en.wikipedia.org/wiki/Corporate_state"
+    "corporate_order": "https://en.wikipedia.org/wiki/Corporate_state",
+    "liberal_nationalism": "https://en.wikipedia.org/wiki/Liberal_nationalism",
+    "regional_nationalism": "https://en.wikipedia.org/wiki/Regionalism_(politics)",
+    "linguistic_nationalism": "https://en.wikipedia.org/wiki/Nationalism",
+    "ultra_nationalism": "https://en.wikipedia.org/wiki/Ultranationalism",
+    "patriotic_nationalism": "https://en.wikipedia.org/wiki/Patriotism",
+    "economic_nationalism": "https://en.wikipedia.org/wiki/Economic_nationalism",
+    "state_nationalism": "https://en.wikipedia.org/wiki/Nationalism",
+    "heritage_nationalism": "https://en.wikipedia.org/wiki/Cultural_heritage",
+    "green_nationalism": "https://en.wikipedia.org/wiki/Green_politics"
 };
 
 const addedValueAssociations = {

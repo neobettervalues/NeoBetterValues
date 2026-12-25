@@ -38,6 +38,12 @@ function applyTheme(id) {
     localStorage.setItem('nv_theme', theme.scheme);
 }
 
+// version 1.5 look: switched on from 26 December
+(function () {
+    const now = new Date();
+    if (now >= new Date(now.getFullYear(), 11, 26)) document.documentElement.classList.add('v15');
+})();
+
 (function () {
     const saved = localStorage.getItem('nv_palette') || (localStorage.getItem('nv_theme') === 'light' ? 'classic-light' : 'classic-dark');
     applyTheme(saved);

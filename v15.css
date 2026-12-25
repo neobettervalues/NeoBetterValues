@@ -1,0 +1,47 @@
+/* Version 1.5 look. Applies only when the html element has the v15 class, which theme.js adds from 26 December. */
+html.v15 {
+    --bg-color: #0e1116;
+    --card-bg: #161b22;
+    --text-primary: #e6edf3;
+    --text-dim: #8b949e;
+    --accent-primary: #58a6ff;
+    --accent-soft: #30363d;
+    --border-color: rgba(230, 237, 243, 0.10);
+    --card-border: rgba(230, 237, 243, 0.10);
+    --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+html.v15[data-theme="light"] {
+    --bg-color: #f6f8fa;
+    --card-bg: #ffffff;
+    --text-primary: #1f2328;
+    --text-dim: #59636e;
+    --accent-primary: #0969da;
+    --accent-soft: #d0d7de;
+    --border-color: rgba(31, 35, 40, 0.12);
+    --card-border: rgba(31, 35, 40, 0.12);
+    --soft-shadow: 0 1px 2px rgba(31, 35, 40, 0.08);
+}
+html.v15 body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html.v15 h1, html.v15 h2, html.v15 h3 { font-weight: 700; letter-spacing: -0.02em; }
+html.v15 .menu-card, html.v15 .menu-primary, html.v15 .description-box, html.v15 .history-card,
+html.v15 .clash-row, html.v15 .custom-section, html.v15 .clash-box, html.v15 .compare-table {
+    border-radius: 14px;
+    box-shadow: none;
+    border: 1px solid var(--card-border);
+}
+html.v15 .menu-primary { background: var(--accent-primary); color: #ffffff; border-color: transparent; }
+html.v15 .menu-primary .menu-desc, html.v15 .menu-primary .menu-title { color: #ffffff; }
+html.v15 button {
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: none;
+}
+html.v15 button:hover { background: var(--card-bg); }
+html.v15 .label-bubble { border-radius: 10px; box-shadow: none; }
+html.v15 .search-box { border-radius: 10px; box-shadow: none; }
+html.v15 .value-chip { border-radius: 10px; }
+html.v15 .value-chip.chip-on { background-color: var(--accent-primary); color: #ffffff; }
+html.v15 .theme-toggle-corner { opacity: 0.9; }

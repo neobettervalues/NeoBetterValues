@@ -266,3 +266,21 @@ Added since then:
 
 ## Export footer (v1.4)
 - The export footer shows only the site address, without the words 'Main menu'.
+
+## More nationalisms (v1.4)
+- New nation values: Liberal Nationalism, Regional Nationalism and Linguistic Nationalism. Each has its own icon: the same flag as civic nationalism, with the disc, ring and flag recoloured together. Each is an answer on the nation question.
+- Ethnic nationalism is unchanged.
+
+## Ultra and mild nationalisms; quiz wording (v1.4)
+- New nation values: Ultra Nationalism (black disc, red flag and ring), Patriotic Nationalism and Economic Nationalism, each with a recoloured civic nationalism flag icon. They are answers on the nation question.
+- The seven newest quiz answers that were only names are now descriptions of the position (elective dictatorship, liberal, regional and linguistic nationalism, managerialism, natural hierarchy, corporate order).
+
+## More nationalism types (v1.4)
+- New nation values: State Nationalism, Heritage Nationalism and Green Nationalism, each with a recoloured civic nationalism flag icon, as answers on the nation question.
+
+## Version 1.5
+- Version label is 1.5 everywhere the site shows a version, including exports.
+- New look: flatter cards, a blue accent, outlined buttons and tighter corners. It is switched on from 26 December (theme.js adds the v15 class; styles are in v15.css).
+
+## Change log page
+- A Change log button on the main menu opens a page that lists every change, without dates. The page is generated from this file, so it must be rebuilt when this file changes.
