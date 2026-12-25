@@ -263,3 +263,6 @@ Added since then:
 
 ## Atlas removed (v1.4)
 - Removed the Atlas page (atlas.html, atlas-data.js), its main-menu card and its styles.
+
+## Export footer (v1.4)
+- The export footer shows only the site address, without the words 'Main menu'.

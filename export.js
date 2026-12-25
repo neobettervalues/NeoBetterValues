@@ -259,7 +259,7 @@ const NBV = (function () {
         // footer: link to the main menu
         const menuUrl = location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, 'index.html') : 'index.html';
         ctx.textAlign = 'center'; ctx.fillStyle = textDim; ctx.font = `700 18px ${FONT}`;
-        ctx.fillText('Main menu: ' + menuUrl, W / 2, canvas.height - PAD / 2 - 6);
+        ctx.fillText(menuUrl, W / 2, canvas.height - PAD / 2 - 6);
         try {
             const blob = await new Promise((resolve, reject) => {
                 try { canvas.toBlob(b => b ? resolve(b) : reject(new Error('empty')), 'image/png'); } catch (err) { reject(err); }
