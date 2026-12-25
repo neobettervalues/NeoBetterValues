@@ -260,3 +260,6 @@ Added since then:
 ## Atlas placements (v1.4)
 - Slavery System is no longer counted in the economic score, so it no longer pulls capitalist ideologies to the right.
 - Main movements can now have a set placement (ATLAS_OVERRIDE in atlas-data.js) that replaces the average of their values. Added for Marxism, Leninism, Stalinism, Social Democracy, Italian Fascism, National-Socialism, Anarcho-Communism, Anarcho-Capitalism, Thatcherism, Reaganism, Gaullism, Chavismo, Peronism and others. These are judgements and should be checked.
+
+## Atlas removed (v1.4)
+- Removed the Atlas page (atlas.html, atlas-data.js), its main-menu card and its styles.
