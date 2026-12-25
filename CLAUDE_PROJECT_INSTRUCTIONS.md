@@ -54,8 +54,6 @@ NeoBetterValues is a static website (HTML, JS, JSON) that tests political values
 - Palettes live in `theme.js` (the `THEMES` list). Each palette sets the colour variables; `scheme` decides the sun/moon icon. Add a palette there, not in CSS.
 - The named-result colour swatches are in `results.html` (a curated list, so labels stay readable with white text).
 
-## Version 1.5 look
-- The 1.5 look is in `v15.css`. It applies only when the html element has the `v15` class, which `theme.js` adds from 26 December. Keep the layout; change visuals only in v15.css.
 
 ## Change log page
 - `changelog.html` is generated from `CHANGELOG.md`: remove dates from headings, replace the word 'rework' with 'update', and keep the same section order. Rebuild it whenever CHANGELOG.md changes.
