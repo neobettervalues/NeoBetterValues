@@ -10,34 +10,61 @@
     <script src="translations.js"></script>
     <script src="i18n.js"></script>
     <script src="data.js"></script>
+    <script src="atlas-data.js"></script>
     <link rel="stylesheet" href="xmas.css">
 </head>
 <body>
     <div class="main-container atlas-page">
         <h1>Atlas</h1>
-        <p class="multi-hint">Every ideology, grouped. Choose values to see which ideologies hold them. Tap any tile to read about it.</p>
+        <p class="multi-hint">Every ideology placed by its economics (across) and its authority and social control (up and down). Tap a dot to read about it.</p>
+        <div class="atlas-tools">
+            <input id="atlas-search" class="search-box" type="search" placeholder="Find an ideology" aria-label="Find an ideology">
+            <button id="atlas-clear" type="button">Clear highlights</button>
+        </div>
         <p id="atlas-count" class="compare-summary"></p>
-        <details class="atlas-filter" id="atlas-filter">
-            <summary class="custom-section-title">Filter by values</summary>
-            <div id="atlas-sections" class="custom-sections"></div>
-        </details>
-        <div id="atlas-groups"></div>
+        <div id="atlas-chart" class="atlas-chart"></div>
+        <div class="atlas-tools atlas-tools-after">
+            <details class="atlas-filter">
+                <summary class="custom-section-title">Highlight by values</summary>
+                <div id="atlas-sections" class="custom-sections"></div>
+            </details>
+        </div>
         <div class="button-container">
-            <button id="atlas-clear" type="button">Clear filter</button>
             <button onclick="location.href='index.html'">Back to menu</button>
         </div>
     </div>
     <script>
         const chosen = new Set();
         const openSections = new Set();
+        const NS = 'http://www.w3.org/2000/svg';
+        const avg = a => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
+        const asList = v => (Array.isArray(v) ? v : (v == null ? [] : [v]));
 
-        function ideologyValues(name) {
+        // position of each ideology: x from economics and resource values, y from authority and social control values
+        function positionOf(name) {
             const req = ideologies[name] || {};
-            return Object.entries(req)
-                .filter(([k]) => k !== 'group' && k !== 'color')
-                .flatMap(([, v]) => (Array.isArray(v) ? v : [v]));
+            const xs = [], ys = [];
+            ['economics', 'resource_management'].forEach(c => asList(req[c]).forEach(v => { if (v in ATLAS_X) xs.push(ATLAS_X[v]); }));
+            ['authority', 'social_control'].forEach(c => asList(req[c]).forEach(v => { if (v in ATLAS_Y) ys.push(ATLAS_Y[v]); }));
+            const x = avg(xs), y = avg(ys);
+            return { x, y, beyond: ATLAS_BEYOND.test(name) || req.group === 'Dystopian' };
         }
-        function hitsFor(name) { return ideologyValues(name).filter(v => chosen.has(v)).length; }
+
+        function allValues(name) {
+            const req = ideologies[name] || {};
+            return Object.entries(req).filter(([k]) => k !== 'group' && k !== 'color').flatMap(([, v]) => asList(v));
+        }
+        function hitsFor(name) { return allValues(name).filter(v => chosen.has(v)).length; }
+
+        function placed() {
+            const inside = [], beyond = [];
+            Object.keys(ideologies).forEach(name => {
+                const p = positionOf(name);
+                if (p.beyond) beyond.push(name);
+                else if (p.x !== null && p.y !== null) inside.push({ name, x: p.x, y: p.y });
+            });
+            return { inside, beyond };
+        }
 
         function renderFilter() {
             const box = document.getElementById('atlas-sections');
@@ -63,7 +90,7 @@
                     const label = document.createElement('span');
                     label.innerText = I18n.getValueName(category, id);
                     chip.appendChild(label);
-                    chip.onclick = () => { chosen.has(id) ? chosen.delete(id) : chosen.add(id); renderAll(); };
+                    chip.onclick = () => { chosen.has(id) ? chosen.delete(id) : chosen.add(id); renderChart(); renderFilter(); };
                     grid.appendChild(chip);
                 });
                 details.appendChild(grid);
@@ -71,51 +98,70 @@
             });
         }
 
-        function renderGroups() {
-            const box = document.getElementById('atlas-groups');
+        function el(tag, attrs, text) {
+            const e = document.createElementNS(NS, tag);
+            Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+            if (text != null) e.textContent = text;
+            return e;
+        }
+
+        function renderChart() {
+            const box = document.getElementById('atlas-chart');
             box.innerHTML = '';
+            const query = document.getElementById('atlas-search').value.trim().toLowerCase();
             const filtering = chosen.size > 0;
-            let matches = 0;
-            Object.keys(ideologyGroups).forEach(group => {
-                const section = document.createElement('section');
-                section.className = 'atlas-group';
-                const title = document.createElement('h2');
-                title.className = 'category-title';
-                title.innerText = I18n.getIdeologyGroupTitle(group) + ' (' + ideologyGroups[group].length + ')';
-                section.appendChild(title);
-                const tiles = document.createElement('div');
-                tiles.className = 'tile-grid';
-                ideologyGroups[group].slice().sort((a, b) => a.localeCompare(b)).forEach(name => {
-                    const hits = filtering ? hitsFor(name) : 0;
-                    if (hits) matches++;
-                    const tile = document.createElement('a');
-                    tile.className = 'tile' + (filtering ? (hits ? ' tile-hit' : ' tile-faded') : '');
-                    tile.href = 'description.html?type=ideology&id=' + encodeURIComponent(name);
-                    tile.style.background = labelColors[name] || '#7a7a7a';
-                    tile.innerText = I18n.getIdeologyName(name);
-                    if (hits) {
-                        const badge = document.createElement('span');
-                        badge.className = 'tile-badge';
-                        badge.innerText = hits;
-                        tile.appendChild(badge);
-                    }
-                    tiles.appendChild(tile);
-                });
-                section.appendChild(tiles);
-                box.appendChild(section);
+            const W = 640, H = 640, P = 70;            // frame, plus margin for the beyond-the-lines band
+            const FX = P, FY = P + 40, FW = W - 2 * P, FH = H - P - 80;
+            const px = x => FX + (x + 1) / 2 * FW;
+            const py = y => FY + (1 - (y + 1) / 2) * FH;
+            const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'atlas-svg', role: 'img', 'aria-label': 'Atlas of ideologies' });
+            svg.appendChild(el('rect', { x: FX, y: FY, width: FW, height: FH, rx: 22, class: 'atlas-frame' }));
+            svg.appendChild(el('line', { x1: FX, y1: FY + FH / 2, x2: FX + FW, y2: FY + FH / 2, class: 'atlas-axis' }));
+            svg.appendChild(el('line', { x1: FX + FW / 2, y1: FY, x2: FX + FW / 2, y2: FY + FH, class: 'atlas-axis' }));
+            const { inside, beyond } = placed();
+            const dots = inside.map(d => ({ ...d, cx: px(d.x), cy: py(d.y), beyondDot: false }));
+            // beyond the lines: a row above the frame, spread evenly
+            const bsorted = beyond.slice().sort((a, b) => a.localeCompare(b));
+            bsorted.forEach((name, i) => {
+                const cx = P + 10 + (W - 2 * P - 20) * (bsorted.length > 1 ? i / (bsorted.length - 1) : 0.5);
+                dots.push({ name, cx, cy: FY - 34, beyondDot: true });
             });
+            const matchedCount = dots.filter(d => (filtering ? hitsFor(d.name) : 0) > 0).length;
+            let labelled = 0;
+            dots.forEach(d => {
+                const hits = filtering ? hitsFor(d.name) : 0;
+                const isQuery = query && d.name.toLowerCase().includes(query);
+                const g = el('a', { href: 'description.html?type=ideology&id=' + encodeURIComponent(d.name), class: 'atlas-dot-link' });
+                const r = d.beyondDot ? 7 : ((hits || isQuery) ? 10 : 5);
+                const faded = filtering && !hits && !isQuery;
+                const dot = el('circle', {
+                    cx: d.cx.toFixed(1), cy: d.cy.toFixed(1), r,
+                    class: 'atlas-dot' + (d.beyondDot ? ' atlas-dot-beyond' : '') + (hits || isQuery ? ' atlas-dot-hit' : '') + (faded ? ' atlas-dot-faded' : ''),
+                    fill: labelColors[d.name] || '#7a7a7a'
+                });
+                g.appendChild(dot);
+                g.appendChild(el('title', {}, I18n.getIdeologyName(d.name) + (hits ? ' (' + hits + ' chosen)' : '')));
+                svg.appendChild(g);
+                if ((hits || isQuery) && labelled < 14) {
+                    labelled++;
+                    svg.appendChild(el('text', { x: (d.cx + 10).toFixed(1), y: (d.cy + 4).toFixed(1), class: 'atlas-label' }, I18n.getIdeologyName(d.name)));
+                }
+            });
+            box.appendChild(svg);
+            const unplaced = Object.keys(ideologies).length - inside.length - beyond.length;
             document.getElementById('atlas-count').innerText = filtering
-                ? matches + ' of ' + Object.keys(ideologies).length + ' ideologies hold at least one chosen value.'
-                : Object.keys(ideologies).length + ' ideologies in ' + Object.keys(ideologyGroups).length + ' groups.';
+                ? matchedCount + ' ideologies hold at least one chosen value.'
+                : inside.length + ' ideologies on the chart, ' + beyond.length + ' beyond the lines, ' + unplaced + ' not placed (their values have no score).';
             document.getElementById('atlas-clear').style.display = filtering ? '' : 'none';
         }
 
-        function renderAll() { renderFilter(); renderGroups(); }
-
         document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('atlas-clear').addEventListener('click', () => { chosen.clear(); renderAll(); });
-            renderAll();
+            document.getElementById('atlas-search').addEventListener('input', renderChart);
+            document.getElementById('atlas-clear').addEventListener('click', () => { chosen.clear(); renderChart(); renderFilter(); });
+            renderFilter();
+            renderChart();
         });
+        window.addEventListener('languageChanged', () => { renderFilter(); renderChart(); });
     </script>
 </body>
 </html>

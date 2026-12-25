@@ -232,3 +232,9 @@ Added since then:
 - Ideology finder replaced by the Atlas: every ideology in a tile map by group, with a value filter that highlights the ideologies holding the chosen values. Each tile opens its description page. Linked from the main menu.
 - The Merry Christmas line shows only during the season (1 to 25 December).
 - The poop language is an Easter egg before 26 December: five clicks on the title (any time) or on the Merry Christmas line (during the season). From 26 December it is a normal language in the language menu.
+
+## Atlas rebuilt as a chart (v1.4)
+- The Atlas is a two-axis chart in the site's style: economics across (state-led to market-led), authority and social control up and down (open to authoritarian). Positions come from the scores in atlas-data.js.
+- Dystopian ideologies and fascist or Ingsoc-style ideologies sit beyond the frame, in a row above it.
+- Search finds an ideology; value chips highlight the ideologies that hold the chosen values. Tap a dot to open its description.
+- Ideologies whose values have no score are not placed; the chart says how many.

@@ -1362,13 +1362,18 @@ button.menu-primary-alt:hover {
 .history-actions { display: flex; gap: 8px; }
 .history-actions button { flex: 1; }
 
-/* atlas */
-.atlas-page { max-width: 980px; }
-.atlas-filter { max-width: 760px; margin: 14px auto 18px; }
-.atlas-group { margin-bottom: 22px; }
-.tile-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.tile { position: relative; display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 14px; color: #ffffff; font-weight: 700; font-size: 0.88rem; text-decoration: none; box-shadow: var(--soft-shadow); transition: opacity 0.2s ease, transform 0.2s ease; }
-.tile:hover { transform: translateY(-2px); }
-.tile-faded { opacity: 0.22; }
-.tile-hit { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
-.tile-badge { margin-left: 8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #ffffff; color: #111111; font-size: 0.75rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+/* atlas: chart in the site's style */
+.atlas-page { max-width: 760px; }
+.atlas-tools { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 14px auto 6px; }
+.atlas-tools button { align-self: flex-start; }
+.atlas-filter { border: 1px solid var(--card-border); border-radius: 16px; background-color: var(--card-bg); padding: 4px 14px; }
+.atlas-chart { max-width: 640px; margin: 10px auto 18px; }
+.atlas-svg { width: 100%; height: auto; overflow: visible; }
+.atlas-frame { fill: var(--card-bg); stroke: var(--card-border); stroke-width: 1.5; }
+.atlas-axis { stroke: var(--card-border); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.atlas-dot { stroke: var(--bg-color); stroke-width: 1.5; transition: opacity 0.2s ease; }
+.atlas-dot-hit { stroke: var(--text-primary); stroke-width: 2.5; }
+.atlas-dot-faded { opacity: 0.15; }
+.atlas-dot-beyond { stroke: var(--accent-primary); stroke-width: 2; }
+.atlas-dot-link:hover .atlas-dot { opacity: 0.8; }
+.atlas-label { font-size: 14px; font-weight: 700; fill: var(--text-primary); paint-order: stroke; stroke: var(--bg-color); stroke-width: 3px; }
