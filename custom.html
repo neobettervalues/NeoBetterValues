@@ -21,6 +21,7 @@
                 </div>
                 <p class="custom-subtitle" data-i18n="customResults">Custom results</p>
                 <p class="multi-hint" data-i18n="multiHint">Pick as many values as you like in each category. Click a chosen value again to remove it.</p>
+                <input id="custom-name" class="search-box name-box" type="text" maxlength="60" placeholder="Name your ideology" aria-label="Name your ideology">
                 <div id="results-container"></div>
             </div>
 
@@ -270,7 +271,17 @@
                 container.appendChild(details);
             });
         }
-        document.addEventListener('DOMContentLoaded', () => { renderCustomPage(); updateCustomMatch(); });
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCustomPage(); updateCustomMatch();
+            const nameBox = document.getElementById('custom-name');
+            if (nameBox) {
+                nameBox.value = localStorage.getItem('customIdeologyName') || '';
+                nameBox.addEventListener('input', () => {
+                    const v = nameBox.value.trim();
+                    if (v) localStorage.setItem('customIdeologyName', v); else localStorage.removeItem('customIdeologyName');
+                });
+            }
+        });
     </script>
     <script src="xmas.js"></script>
 </body>

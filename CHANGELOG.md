@@ -219,3 +219,16 @@ Added since then:
 - Result history: each finished quiz is saved on this device. The Result history page lists the date, closest ideology and biggest clash, and can reopen or delete a result. It is linked from the results page.
 - Poop language: a hidden Easter egg. Click the Merry Christmas line on the menu five times to unlock 'Poop' in the language menu.
 - Every export now uses the same drawn image as custom mode.
+
+## Export header and custom naming (v1.4)
+- The exported image shows the NeoBetterValues title and version at the top, and a link to the main menu at the bottom.
+- Custom mode has a Name your ideology box. The typed name is the title of the custom export and is kept on this device.
+
+## Ideology finder and Christmas timer (v1.4)
+- New main-menu card: Ideology finder. Choose any values by category and see the ideologies that hold them, ranked by how many you matched; each opens its description page.
+- Christmas decorations (snowflakes and candy-cane strip) show from 1 to 25 December and switch off from 26 December. The dates are set in xmas.js.
+
+## Atlas and poop language timing (v1.4)
+- Ideology finder replaced by the Atlas: every ideology in a tile map by group, with a value filter that highlights the ideologies holding the chosen values. Each tile opens its description page. Linked from the main menu.
+- The Merry Christmas line shows only during the season (1 to 25 December).
+- The poop language is an Easter egg before 26 December: five clicks on the title (any time) or on the Merry Christmas line (during the season). From 26 December it is a normal language in the language menu.

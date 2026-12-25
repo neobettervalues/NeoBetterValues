@@ -59,6 +59,11 @@
                     <span class="menu-title" data-i18n="values">Values</span>
                     <span class="menu-desc" data-i18n="menuValuesDesc">Browse every value with icons and sources.</span>
                 </button>
+                <button class="menu-card" onclick="location.href='atlas.html'">
+                    <svg class="menu-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span class="menu-title">Atlas</span>
+                    <span class="menu-desc">Explore every ideology by group, and filter by the values it holds.</span>
+                </button>
                 <button class="menu-card" onclick="location.href='ideologies.html'">
                     <svg class="menu-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3.2"/></svg>
                     <span class="menu-title" data-i18n="ideologies">Ideologies</span>
@@ -90,20 +95,27 @@
     </script>
     <script src="xmas.js"></script>
     <script>
-        // Easter egg: click the Merry Christmas line five times to unlock the poop language.
+        // Easter egg: five clicks on the title (any time before 26 December) or on the Merry Christmas line
+        // (during the season) unlock the poop language.
         (function () {
+            const now = new Date();
+            const beforeChristmasOver = now < new Date(now.getFullYear(), 11, 26);
             const line = document.querySelector('.menu-merry');
-            if (!line) return;
+            const title = document.querySelector('.menu-page h1, .main-container h1');
+            const inSeason = now >= new Date(now.getFullYear(), 11, 1) && now < new Date(now.getFullYear(), 11, 26);
+            if (line && !inSeason) line.style.display = 'none';
+            if (!beforeChristmasOver) return;
             let clicks = 0;
-            line.style.cursor = 'pointer';
-            line.addEventListener('click', () => {
+            const unlock = () => {
                 clicks++;
                 if (clicks < 5) return;
                 clicks = 0;
                 localStorage.setItem('nv_poop', '1');
-                line.innerText = 'Poop language unlocked. Look for it in the language menu.';
+                if (line && inSeason) line.innerText = 'Poop language unlocked. Look for it in the language menu.';
                 setTimeout(() => location.reload(), 1600);
-            });
+            };
+            if (title) { title.style.cursor = 'pointer'; title.addEventListener('click', unlock); }
+            if (line && inSeason) { line.style.cursor = 'pointer'; line.addEventListener('click', unlock); }
         })();
     </script>
 </body>

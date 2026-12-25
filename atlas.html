@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v1.4 - Atlas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container atlas-page">
+        <h1>Atlas</h1>
+        <p class="multi-hint">Every ideology, grouped. Choose values to see which ideologies hold them. Tap any tile to read about it.</p>
+        <p id="atlas-count" class="compare-summary"></p>
+        <details class="atlas-filter" id="atlas-filter">
+            <summary class="custom-section-title">Filter by values</summary>
+            <div id="atlas-sections" class="custom-sections"></div>
+        </details>
+        <div id="atlas-groups"></div>
+        <div class="button-container">
+            <button id="atlas-clear" type="button">Clear filter</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        const chosen = new Set();
+        const openSections = new Set();
+
+        function ideologyValues(name) {
+            const req = ideologies[name] || {};
+            return Object.entries(req)
+                .filter(([k]) => k !== 'group' && k !== 'color')
+                .flatMap(([, v]) => (Array.isArray(v) ? v : [v]));
+        }
+        function hitsFor(name) { return ideologyValues(name).filter(v => chosen.has(v)).length; }
+
+        function renderFilter() {
+            const box = document.getElementById('atlas-sections');
+            box.innerHTML = '';
+            categories.forEach(category => {
+                const details = document.createElement('details');
+                details.className = 'custom-section';
+                details.open = openSections.has(category);
+                details.addEventListener('toggle', () => { details.open ? openSections.add(category) : openSections.delete(category); });
+                const picked = (categoryValues[category] || []).filter(v => chosen.has(v)).length;
+                const summary = document.createElement('summary');
+                summary.className = 'custom-section-title';
+                summary.innerText = I18n.getCategoryTitle(category) + (picked ? '  (' + picked + ')' : '');
+                details.appendChild(summary);
+                const grid = document.createElement('div');
+                grid.className = 'chip-grid';
+                (categoryValues[category] || []).forEach(id => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'value-chip' + (chosen.has(id) ? ' chip-on' : '');
+                    chip.setAttribute('aria-pressed', chosen.has(id) ? 'true' : 'false');
+                    chip.appendChild(createValueIcon(category, id, 'chip-icon', I18n.getValueName(category, id)));
+                    const label = document.createElement('span');
+                    label.innerText = I18n.getValueName(category, id);
+                    chip.appendChild(label);
+                    chip.onclick = () => { chosen.has(id) ? chosen.delete(id) : chosen.add(id); renderAll(); };
+                    grid.appendChild(chip);
+                });
+                details.appendChild(grid);
+                box.appendChild(details);
+            });
+        }
+
+        function renderGroups() {
+            const box = document.getElementById('atlas-groups');
+            box.innerHTML = '';
+            const filtering = chosen.size > 0;
+            let matches = 0;
+            Object.keys(ideologyGroups).forEach(group => {
+                const section = document.createElement('section');
+                section.className = 'atlas-group';
+                const title = document.createElement('h2');
+                title.className = 'category-title';
+                title.innerText = I18n.getIdeologyGroupTitle(group) + ' (' + ideologyGroups[group].length + ')';
+                section.appendChild(title);
+                const tiles = document.createElement('div');
+                tiles.className = 'tile-grid';
+                ideologyGroups[group].slice().sort((a, b) => a.localeCompare(b)).forEach(name => {
+                    const hits = filtering ? hitsFor(name) : 0;
+                    if (hits) matches++;
+                    const tile = document.createElement('a');
+                    tile.className = 'tile' + (filtering ? (hits ? ' tile-hit' : ' tile-faded') : '');
+                    tile.href = 'description.html?type=ideology&id=' + encodeURIComponent(name);
+                    tile.style.background = labelColors[name] || '#7a7a7a';
+                    tile.innerText = I18n.getIdeologyName(name);
+                    if (hits) {
+                        const badge = document.createElement('span');
+                        badge.className = 'tile-badge';
+                        badge.innerText = hits;
+                        tile.appendChild(badge);
+                    }
+                    tiles.appendChild(tile);
+                });
+                section.appendChild(tiles);
+                box.appendChild(section);
+            });
+            document.getElementById('atlas-count').innerText = filtering
+                ? matches + ' of ' + Object.keys(ideologies).length + ' ideologies hold at least one chosen value.'
+                : Object.keys(ideologies).length + ' ideologies in ' + Object.keys(ideologyGroups).length + ' groups.';
+            document.getElementById('atlas-clear').style.display = filtering ? '' : 'none';
+        }
+
+        function renderAll() { renderFilter(); renderGroups(); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('atlas-clear').addEventListener('click', () => { chosen.clear(); renderAll(); });
+            renderAll();
+        });
+    </script>
+</body>
+</html>

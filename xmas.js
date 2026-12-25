@@ -1,4 +1,12 @@
 // Falling snow for the Christmas theme. Skipped for users who prefer reduced motion.
+// Christmas season: decorations show from 1 to 25 December and switch off from 26 December.
+function xmasActive(now) {
+    const y = now.getFullYear();
+    return now >= new Date(y, 11, 1) && now < new Date(y, 11, 26);
+}
+if (!xmasActive(new Date())) {
+    document.documentElement.classList.add('xmas-off');
+} else
 (function () {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const flakes = ['\u2744', '\u2745', '\u2746', '\u2022'];

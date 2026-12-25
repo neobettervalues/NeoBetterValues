@@ -12,3 +12,5 @@ body::before {
 .xmas-snow { position: fixed; top: -10px; color: #fff; pointer-events: none; z-index: -1; animation-name: xmas-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
 @keyframes xmas-fall { to { transform: translate3d(30px, 110vh, 0); } }
 @media (prefers-reduced-motion: reduce) { .xmas-snow { display: none; } }
+
+html.xmas-off body::before, html.xmas-off .xmas-snow { display: none !important; }

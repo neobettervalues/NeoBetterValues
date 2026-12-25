@@ -238,7 +238,13 @@ I18n.languageIcons.poop = 'icons/language/poop.svg';
         return (this.currentLanguage === 'poop' && typeof s === 'string') ? poopify(s) : s;
     };
 });
-if (localStorage.getItem('nv_poop') === '1' && !I18n.supportedLanguages.includes('poop')) I18n.supportedLanguages.push('poop');
+// once Christmas is over (26 December or later) the poop language becomes a normal language and stays available
+(function () {
+    const now = new Date();
+    if (now >= new Date(now.getFullYear(), 11, 26)) localStorage.setItem('nv_poop_normal', '1');
+    const available = localStorage.getItem('nv_poop_normal') === '1' || localStorage.getItem('nv_poop') === '1';
+    if (available && !I18n.supportedLanguages.includes('poop')) I18n.supportedLanguages.push('poop');
+})();
 
 // poop language: the fixed labels on each page are turned into poop words after the normal translation runs
 function poopifyPageText() {

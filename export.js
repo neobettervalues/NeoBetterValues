@@ -179,10 +179,14 @@ const NBV = (function () {
             const v = results && results[c];
             (Array.isArray(v) ? v : (v ? [v] : [])).forEach(id => entries.push({ category: c, id }));
         });
-        const primary = readLabel('label');
+        let primary = readLabel('label');
         const secondary = readLabel('secondary-label');
+        // a name typed on the custom page becomes the title of the result
+        const typedName = (document.getElementById('custom-name') || {}).value;
+        if (typedName && typedName.trim()) primary = { text: typedName.trim(), color: primary ? primary.color : '#5b5b5b', filled: true };
 
         const W = 1200, PAD = 48, GAP = 24, COLS = 4;
+        const headerH = 84, footerH = 72;
         const cardW = Math.floor((W - PAD * 2 - GAP * (COLS - 1)) / COLS);
         const cellH = 214;
         const rows = Math.ceil(entries.length / COLS);
@@ -190,14 +194,23 @@ const NBV = (function () {
         const secondaryH = secondary ? 64 : 0;
         const topH = (primary ? primaryH + 22 : 0) + (secondary ? secondaryH + 30 : 0);
         const pulseH = 0;
-        const H = PAD + topH + rows * cellH + Math.max(0, rows - 1) * GAP + pulseH + PAD;
+        const H = PAD + headerH + topH + rows * cellH + Math.max(0, rows - 1) * GAP + pulseH + footerH;
 
         const canvas = document.createElement('canvas');
         canvas.width = W; canvas.height = Math.max(H, 200);
         const ctx = canvas.getContext('2d');
         ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, canvas.height);
         ctx.textBaseline = 'alphabetic';
-        let y = PAD;
+        // header: the site name and version
+        ctx.fillStyle = textPrimary; ctx.textAlign = 'left'; ctx.font = `800 40px ${FONT}`;
+        ctx.fillText('NeoBetterValues', PAD, PAD + 40);
+        const nameW = ctx.measureText('NeoBetterValues').width;
+        ctx.font = `800 18px ${FONT}`;
+        const badgeW = ctx.measureText(VERSION).width + 26;
+        roundRect(ctx, PAD + nameW + 14, PAD + 12, badgeW, 32, 16);
+        ctx.fillStyle = cssVar('--card-bg', '#27272a'); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = cssVar('--card-border', '#3f3f46'); ctx.stroke();
+        ctx.fillStyle = textDim; ctx.textAlign = 'center'; ctx.fillText(VERSION, PAD + nameW + 14 + badgeW / 2, PAD + 34);
+        let y = PAD + headerH;
 
         // results on top, as on the results page
         if (primary) {
@@ -243,6 +256,10 @@ const NBV = (function () {
             ctx.fillText(String(I18n.getCategoryTitle(e.category)).toUpperCase(), x + cardW / 2, catY);
         });
 
+        // footer: link to the main menu
+        const menuUrl = location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, 'index.html') : 'index.html';
+        ctx.textAlign = 'center'; ctx.fillStyle = textDim; ctx.font = `700 18px ${FONT}`;
+        ctx.fillText('Main menu: ' + menuUrl, W / 2, canvas.height - PAD / 2 - 6);
         try {
             const blob = await new Promise((resolve, reject) => {
                 try { canvas.toBlob(b => b ? resolve(b) : reject(new Error('empty')), 'image/png'); } catch (err) { reject(err); }
