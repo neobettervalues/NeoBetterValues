@@ -1,0 +1,83 @@
+# NeoBetterValues 2.0: ideology data audit
+
+This report lists items for review. Nothing in the data was changed.
+
+## Summary
+- Ideologies: 403
+- Ideologies with an internal tension (two values held in the same dimension that the project marks as incompatible): 70
+- Ideologies sharing a placeholder description: 7 (the invented ideologies Ledger Socialism, Lunar Commonwealth, Hearth Localism, Orbital Syndicalism, Mycelial Mutualism, Chronoethical Liberalism, Quiet Meritocracy). Each needs a real description or a decision to remove it.
+- Ideologies with no description: 0
+- Ideologies defining fewer than three dimensions: 0
+
+## Internal tensions (review)
+Some of these may be deliberate (for example, a movement that combines parties and parliaments). Each should be checked against its source.
+- Agrarian Social Democracy
+- American Technocracy
+- Anarcho-Capitalism
+- Charter Cities
+- Chavismo
+- Christian Social Democracy
+- Confucian Meritocracy
+- Conservative Social Democracy
+- Cosmopolitan Distributism
+- Crypto-Anarchism
+- Cyber-Libertarianism
+- Cybernetic Socialism
+- Dark Enlightenment
+- Ego-Mutualism
+- Erdoganism
+- Eurocommunism
+- Existentialist Accelerationism
+- Fabian Socialism
+- Free-Market Anarcho-Distributism
+- Gaddafism
+- Gandhian Socialism
+- Gaullism
+- Geo-Social Democracy
+- Geoanarchism
+- Geolibertarianism
+- Gramscianism
+- Green Social Democracy
+- Guild Socialism
+- Hungarism
+- Left-Agorism
+- Left-Social Authoritarianism
+- Liberal Imperialism
+- Liberal Meritocracy
+- Libertarian Social Democracy
+- Market Anarchism
+- Marxism
+- Marxist Accelerationism
+- Monarquia Syndicalista
+- Mugabeism
+- Mutualist Distributism
+- Narodism
+- Nasserism
+- National Social Capitalism
+- Nationalist Kemalism
+- Nkrumaism
+- Old Left-Populism
+- Ontological Anarchism
+- Orbanism
+- Paradise Engineering
+- Platonic Guardianship
+- Post-Soviet Autocracy
+- Post-Structuralism
+- Posthuman Anarchism
+- Progressivism
+- Putinism
+- Red Toryism
+- Revolutionary Nationalism
+- Right Hegelianism
+- Sandinismo
+- Sankarism
+- Singularitarianism
+- Social Democracy
+- Social Nationalism
+- Social-Bonapartism
+- Socialist Technoliberalism
+- Stoic Accelerationism
+- Syndicalist Republicanism
+- Techno-Optimism
+- Utopian Communitarianism
+- Yarvinism

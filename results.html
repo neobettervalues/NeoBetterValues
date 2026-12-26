@@ -17,7 +17,7 @@
             <div class="top-section">
                 <div class="title-container">
                     <h1>NeoBetterValues</h1>
-                    <span class="version-text">v1.5</span>
+                    <span class="version-text">v2.0</span>
                 </div>
                 <p id="shared-note" class="shared-note" style="display:none" data-i18n="sharedResultsNote">You are viewing shared results.</p>
             <div id="results-container"></div>
@@ -134,6 +134,41 @@
                 });
                 labelDiv.insertAdjacentElement('afterend', nameBox);
                 if (nameBox.value.trim()) labelDiv.innerText = nameBox.value.trim();
+            }
+
+            // why this matched: a quiet, collapsed breakdown of the top match, dimension by dimension
+            document.querySelectorAll('#why-match').forEach(n => n.remove());
+            const topMatch = scoredLabels[0];
+            if (topMatch && answeredCount > 0) {
+                const details = document.createElement('details');
+                details.id = 'why-match';
+                details.className = 'why-match';
+                const summary = document.createElement('summary');
+                summary.innerText = 'Why ' + I18n.getIdeologyName(topMatch.label) + (topMatch.isFullMatch ? ' matched' : ' is the closest match');
+                details.appendChild(summary);
+                const list = document.createElement('ul');
+                list.className = 'why-list';
+                categories.forEach(c => {
+                    if (!results[c]) return;
+                    const req = ideologies[topMatch.label][c];
+                    const allowed = req == null ? [] : (Array.isArray(req) ? req : [req]);
+                    if (!allowed.length) return;
+                    const groups = subCategories[c] || {};
+                    const mine = results[c];
+                    const status = allowed.includes(mine) ? 'shared'
+                        : (allowed.some(v => Object.keys(groups).some(g => groups[g].includes(v) && groups[g].includes(mine))) ? 'related' : 'different');
+                    const li = document.createElement('li');
+                    li.className = 'why-' + status;
+                    const cat = document.createElement('span');
+                    cat.className = 'why-cat';
+                    cat.innerText = I18n.getCategoryTitle(c);
+                    const text = document.createElement('span');
+                    text.innerText = I18n.getValueName(c, mine) + ' · ' + status;
+                    li.appendChild(cat); li.appendChild(text);
+                    list.appendChild(li);
+                });
+                details.appendChild(list);
+                document.getElementById('secondary-label').insertAdjacentElement('afterend', details);
             }
 
             const secondaryLabelDiv = document.getElementById('secondary-label');

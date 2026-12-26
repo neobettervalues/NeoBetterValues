@@ -293,3 +293,15 @@ Added since then:
 - The result history now uses the same matching as the results page, so a saved result shows the same result and next-closest match as opening it. The matching moved to matcher.js, which both pages use.
 - Yarvinism, Dark Enlightenment and Aristocratic Cameralism gained State Enterprise Revenue as a resource value.
 - New ideologies: Decelerationist Futurism and Neo Futurism.
+
+## Version 2.0
+- The version is 2.0 everywhere the site shows one, including exports.
+- Results include a collapsed 'Why this matched' section: for the top match, each answered dimension is marked as shared, related or different.
+- Clean-up: the matching logic is shared by the results page and the result history, so they always agree.
+
+## Ideology relationships and audit (v2.0)
+- Ideology pages show an 'Internal tensions' note (collapsed): values an ideology holds in the same dimension that the project marks as incompatible.
+- An ideology data audit (AUDIT_2.0.md) lists tensions for review, and the seven invented ideologies that share a placeholder description. No data was changed.
+
+## Compatibility grid (v2.0)
+- A Compatibility page shows how closely each pair of ideology groups agrees on values, as an average over every pair of ideologies in the two groups. It is linked from the Ideologies page and uses the same measure as the rest of the matching.

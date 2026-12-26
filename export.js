@@ -1,6 +1,6 @@
-/* NeoBetterValues v1.5: shared helpers for exporting results as an image and sharing results by link. */
+/* NeoBetterValues v2.0: shared helpers for exporting results as an image and sharing results by link. */
 const NBV = (function () {
-    const VERSION = 'v1.5';
+    const VERSION = 'v2.0';
 
     function cssVar(name, fallback) {
         const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();

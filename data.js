@@ -5062,7 +5062,7 @@ const ideologies = {
         praxis_ideologies: "mass_party_building"
     },
 
-    /* ideologies that tie the nationalism and other newer values to a position (v1.5) */
+    /* ideologies that tie the nationalism and other newer values to a position (v2.0) */
     "Kleptocratic Patronage": {
         group: "Dystopian",
         color: "#76392cff",

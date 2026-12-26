@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v2.0 - Compatibility</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container compat-page">
+        <h1>Compatibility</h1>
+        <p class="multi-hint">How closely each pair of ideology groups agrees on values. Higher numbers mean more shared positions. Each figure is the average across every pair of ideologies in the two groups.</p>
+        <div class="compat-scroll">
+            <table class="compat-table" id="compat-table" aria-label="Average compatibility between ideology groups, in percent"></table>
+        </div>
+        <div class="button-container">
+            <button onclick="location.href='ideologies.html'">Back to ideologies</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        // share of the dimensions both ideologies define where they hold no value in common
+        function dissimilarity(a, b) {
+            const asList = v => (Array.isArray(v) ? v : (v == null ? [] : [v]));
+            let both = 0, clash = 0;
+            categories.forEach(c => {
+                const x = asList(ideologies[a][c]), y = asList(ideologies[b][c]);
+                if (!x.length || !y.length) return;
+                both++;
+                if (!x.some(v => y.includes(v))) clash++;
+            });
+            return both ? clash / both : null;
+        }
+
+        function groupMatrix() {
+            const groups = Object.keys(ideologyGroups);
+            const members = groups.map(g => ideologyGroups[g].filter(n => ideologies[n]));
+            const m = groups.map(() => groups.map(() => null));
+            groups.forEach((_, i) => groups.forEach((_, j) => {
+                let sum = 0, n = 0;
+                members[i].forEach(a => members[j].forEach(b => {
+                    if (a === b) return;
+                    const d = dissimilarity(a, b);
+                    if (d !== null) { sum += 1 - d; n++; }
+                }));
+                m[i][j] = n ? Math.round(sum / n * 100) : null;
+            }));
+            return { groups, m };
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const { groups, m } = groupMatrix();
+            const table = document.getElementById('compat-table');
+            const head = document.createElement('tr');
+            head.appendChild(document.createElement('th'));
+            groups.forEach(g => {
+                const th = document.createElement('th');
+                th.scope = 'col';
+                th.innerText = I18n.getIdeologyGroupTitle(g);
+                head.appendChild(th);
+            });
+            table.appendChild(head);
+            groups.forEach((g, i) => {
+                const tr = document.createElement('tr');
+                const rowHead = document.createElement('th');
+                rowHead.scope = 'row';
+                rowHead.innerText = I18n.getIdeologyGroupTitle(g);
+                tr.appendChild(rowHead);
+                groups.forEach((_, j) => {
+                    const td = document.createElement('td');
+                    const v = m[i][j];
+                    td.innerText = v === null ? '–' : v + '%';
+                    if (v !== null) td.style.backgroundColor = 'hsla(210, 25%, 55%, ' + (0.08 + 0.55 * v / 100).toFixed(2) + ')';
+                    td.title = I18n.getIdeologyGroupTitle(groups[i]) + ' and ' + I18n.getIdeologyGroupTitle(groups[j]) + (v === null ? '' : ': ' + v + '%');
+                    tr.appendChild(td);
+                });
+                table.appendChild(tr);
+            });
+        });
+    </script>
+</body>
+</html>

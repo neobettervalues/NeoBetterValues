@@ -96,6 +96,39 @@
             container.appendChild(box);
         }
 
+        // internal tensions: two values an ideology holds in the same dimension that the project marks as incompatible
+        function appendTensions(container, id) {
+            const groupOf = (cat, v) => {
+                const g = subCategories[cat] || {};
+                return Object.keys(g).find(k => g[k].includes(v)) || null;
+            };
+            const incompat = (a, b) => (incompatibleSubCategories[a] || []).includes(b) || (incompatibleSubCategories[b] || []).includes(a);
+            const pairs = [];
+            categories.forEach(cat => {
+                const raw = (ideologies[id] || {})[cat];
+                const vals = raw == null ? [] : (Array.isArray(raw) ? raw : [raw]);
+                for (let i = 0; i < vals.length; i++) for (let j = i + 1; j < vals.length; j++) {
+                    const g1 = groupOf(cat, vals[i]), g2 = groupOf(cat, vals[j]);
+                    if (g1 && g2 && g1 !== g2 && incompat(g1, g2)) pairs.push({ cat, a: vals[i], b: vals[j] });
+                }
+            });
+            if (!pairs.length) return;
+            const box = document.createElement('details');
+            box.className = 'description-box tensions';
+            box.style.marginTop = '20px';
+            const summary = document.createElement('summary');
+            summary.innerText = 'Internal tensions (' + pairs.length + ')';
+            box.appendChild(summary);
+            const list = document.createElement('ul');
+            pairs.forEach(p => {
+                const li = document.createElement('li');
+                li.innerText = I18n.getCategoryTitle(p.cat) + ': ' + I18n.getValueName(p.cat, p.a) + ' and ' + I18n.getValueName(p.cat, p.b) + ' are usually held apart.';
+                list.appendChild(li);
+            });
+            box.appendChild(list);
+            container.appendChild(box);
+        }
+
         function appendRelatedIdeologies(container, id) {
             const mine = ideologyValueTokens(id);
             if (!mine.size) return;
@@ -207,6 +240,7 @@
                     reqBox.appendChild(list);
                     container.appendChild(reqBox);
                 }
+                appendTensions(container, id);
                 appendRelatedIdeologies(container, id);
             } else {
                 if (!cat) {

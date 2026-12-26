@@ -1364,3 +1364,25 @@ button.menu-primary-alt:hover {
 
 
 
+
+/* results: why this matched */
+.why-match { max-width: 520px; margin: 18px auto; text-align: left; }
+.why-match summary { cursor: pointer; color: var(--text-dim); font-weight: 700; text-align: center; }
+.why-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.why-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--card-border); font-size: 0.92rem; }
+.why-cat { color: var(--text-dim); font-weight: 700; }
+.why-shared .why-cat { color: var(--text-primary); }
+.why-different { opacity: 0.6; }
+
+/* ideology page: internal tensions */
+.tensions summary { cursor: pointer; font-weight: 700; color: var(--text-dim); }
+.tensions ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.55; font-size: 0.92rem; }
+
+/* compatibility grid */
+.compat-page { max-width: 980px; }
+.compat-scroll { overflow-x: auto; margin: 16px 0; border: 1px solid var(--card-border); border-radius: 14px; background-color: var(--card-bg); }
+.compat-table { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
+.compat-table th, .compat-table td { padding: 8px 10px; text-align: center; border: 1px solid var(--card-border); white-space: nowrap; }
+.compat-table thead th, .compat-table tr:first-child th { font-weight: 700; color: var(--text-dim); }
+.compat-table th[scope="row"] { text-align: left; font-weight: 700; color: var(--text-primary); }
+.compat-table td { color: var(--text-primary); font-variant-numeric: tabular-nums; }
