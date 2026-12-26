@@ -5060,7 +5060,148 @@ const ideologies = {
         ethical_values: "compassionism",
         praxis_ideologies: "mass_party_building"
     },
-    /* absurd joke ideologies for the satirical values (v1.4) */
+
+    /* ideologies that tie the nationalism and other newer values to a position (v1.5) */
+    "Kleptocratic Patronage": {
+        group: "Dystopian",
+        color: "#76392cff",
+        economics: "kleptocracy",
+        authority: "autocracy",
+        social_control: "securitism",
+        nation: "egoism"
+    },
+    "Plutocratic Liberalism": {
+        group: "Dystopian",
+        color: "#2c7675ff",
+        economics: "plutocracy",
+        authority: "oligarchy",
+        nation: "Cosmopolitanism"
+    },
+    "Platform Feudalism": {
+        group: "Dystopian",
+        color: "#36762cff",
+        economics: "technofeudalism",
+        authority: "digital_democracy",
+        nation: "Cosmopolitanism"
+    },
+    "Consumerist Accelerationism": {
+        group: "Accelerationist",
+        color: "#2c7576ff",
+        economics: "hyperconsumerism",
+        culture: "postmodernism",
+        social_control: "permissivism",
+        authority: "parliamentary_democracy"
+    },
+    "Kakistocratic Rule": {
+        group: "Dystopian",
+        color: "#2c7676ff",
+        authority: "kakistocracy",
+        social_control: "permissivism",
+        economics: "corporatocracy"
+    },
+    "Gerontocratic Conservatism": {
+        group: "Conservative",
+        color: "#762c37ff",
+        authority: "gerontocracy",
+        culture: "folk_traditionalism",
+        economics: "corporatism"
+    },
+    "Dynastic Legitimism": {
+        group: "Conservative",
+        color: "#76522cff",
+        nation: "dynastic_loyalty",
+        authority: "absolute",
+        culture: "folk_traditionalism"
+    },
+    "Liberal Nationalism": {
+        group: "Liberal",
+        color: "#76302cff",
+        nation: "liberal_nationalism",
+        culture: "civil_liberalism",
+        authority: "constitutional",
+        social_control: "civil_libertarianism"
+    },
+    "Regional Nationalism": {
+        group: "Centre-Left",
+        color: "#76612cff",
+        nation: "regional_nationalism",
+        territorial_organization: "confederalism",
+        authority: "referendum_democracy"
+    },
+    "Linguistic Nationalism": {
+        group: "Centrist",
+        color: "#2c7675ff",
+        nation: "linguistic_nationalism",
+        culture: "folk_traditionalism",
+        authority: "parliamentary_democracy"
+    },
+    "Ultra Nationalism": {
+        group: "Third Position",
+        color: "#762c6eff",
+        nation: "ultra_nationalism",
+        authority: "autocracy",
+        social_control: "totalism",
+        foreign: "Realpolitik"
+    },
+    "Patriotic Nationalism": {
+        group: "Conservative",
+        color: "#2c5076ff",
+        nation: "patriotic_nationalism",
+        culture: "folk_traditionalism",
+        authority: "parliamentary_democracy",
+        foreign: "Non_Interventionism"
+    },
+    "Economic Nationalism": {
+        group: "Centrist",
+        color: "#76752cff",
+        nation: "economic_nationalism",
+        economics: "dirigisme",
+        foreign: "Realpolitik"
+    },
+    "State Nationalism": {
+        group: "Conservative",
+        color: "#762c4bff",
+        nation: "state_nationalism",
+        authority: "constitutional",
+        foreign: "Realpolitik",
+        social_control: "legal_moralism"
+    },
+    "Heritage Nationalism": {
+        group: "Conservative",
+        color: "#72762cff",
+        nation: "heritage_nationalism",
+        culture: "folk_traditionalism",
+        authority: "constitutional"
+    },
+    "Green Nationalism": {
+        group: "Centre-Left",
+        color: "#5a762cff",
+        nation: "green_nationalism",
+        technology: "conservationism",
+        territorial_organization: "bioregionalism",
+        economics: "social_solidarity_economy"
+    },
+    "Obscurantism": {
+        group: "Reactionary",
+        color: "#6c762cff",
+        philosophical_values: "obscurantism",
+        social_control: "legal_moralism",
+        authority: "autocracy"
+    },
+    "Dilettantism": {
+        group: "Dystopian",
+        color: "#2c7663ff",
+        philosophical_values: "dilettantism",
+        ethical_values: "moral_relativism",
+        authority: "demarchy"
+    },
+    "Social Darwinism": {
+        group: "Right-Libertarian",
+        color: "#76352cff",
+        ethical_values: "social_darwinism",
+        economics: "laissez_faire",
+        social_control: "natural_hierarchy"
+    },
 };
 /*
 "": {

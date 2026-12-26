@@ -2113,84 +2113,12 @@
           "next": "n_more"
         },
         {
-          "next": "dynastic_loyalty",
-          "en": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
-          "uk": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
-          "ru": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
-          "de": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution",
-          "es": "Loyalty and legitimacy are anchored in a ruling family rather than the nation or constitution"
-        },
-        {
-          "next": "liberal_nationalism",
-          "en": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "uk": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "ru": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "de": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "es": "National identity built on shared institutions and rights, open to anyone who accepts them"
-        },
-        {
-          "next": "regional_nationalism",
-          "en": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
-          "uk": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
-          "ru": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
-          "de": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
-          "es": "Loyalty to a region within a larger state, seeking self-government and cultural recognition"
-        },
-        {
-          "next": "linguistic_nationalism",
-          "en": "National identity built on a shared language that should be protected in public life and education",
-          "uk": "National identity built on a shared language that should be protected in public life and education",
-          "ru": "National identity built on a shared language that should be protected in public life and education",
-          "de": "National identity built on a shared language that should be protected in public life and education",
-          "es": "National identity built on a shared language that should be protected in public life and education"
-        },
-        {
-          "next": "ultra_nationalism",
-          "en": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
-          "uk": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
-          "ru": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
-          "de": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies",
-          "es": "Extreme nationalism: the nation above everything, rivals and minorities treated as enemies"
-        },
-        {
-          "next": "patriotic_nationalism",
-          "en": "Strong love of one's country and its traditions, without hostility to other nations",
-          "uk": "Strong love of one's country and its traditions, without hostility to other nations",
-          "ru": "Strong love of one's country and its traditions, without hostility to other nations",
-          "de": "Strong love of one's country and its traditions, without hostility to other nations",
-          "es": "Strong love of one's country and its traditions, without hostility to other nations"
-        },
-        {
-          "next": "economic_nationalism",
-          "en": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
-          "uk": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
-          "ru": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
-          "de": "Protect domestic industry and jobs with tariffs, subsidies and preferences",
-          "es": "Protect domestic industry and jobs with tariffs, subsidies and preferences"
-        },
-        {
-          "next": "state_nationalism",
-          "en": "Loyalty centred on the state: its borders, sovereignty and institutions",
-          "uk": "Loyalty centred on the state: its borders, sovereignty and institutions",
-          "ru": "Loyalty centred on the state: its borders, sovereignty and institutions",
-          "de": "Loyalty centred on the state: its borders, sovereignty and institutions",
-          "es": "Loyalty centred on the state: its borders, sovereignty and institutions"
-        },
-        {
-          "next": "heritage_nationalism",
-          "en": "National identity built on protecting historic sites, traditions and heritage",
-          "uk": "National identity built on protecting historic sites, traditions and heritage",
-          "ru": "National identity built on protecting historic sites, traditions and heritage",
-          "de": "National identity built on protecting historic sites, traditions and heritage",
-          "es": "National identity built on protecting historic sites, traditions and heritage"
-        },
-        {
-          "next": "green_nationalism",
-          "en": "National pride built on protecting the country's land, water and wildlife",
-          "uk": "National pride built on protecting the country's land, water and wildlife",
-          "ru": "National pride built on protecting the country's land, water and wildlife",
-          "de": "National pride built on protecting the country's land, water and wildlife",
-          "es": "National pride built on protecting the country's land, water and wildlife"
+          "next": "n_forms",
+          "en": "A form of national identity, from liberal and civic to ultra",
+          "uk": "A form of national identity, from liberal and civic to ultra",
+          "ru": "A form of national identity, from liberal and civic to ultra",
+          "de": "A form of national identity, from liberal and civic to ultra",
+          "es": "A form of national identity, from liberal and civic to ultra"
         }
       ]
     },
@@ -2434,6 +2362,96 @@
           "de": "Zugewanderte sollten die Nationalkultur und -sprache annehmen, um dazuzugehören",
           "es": "Los recién llegados deberían adoptar la cultura y la lengua nacionales para pertenecer",
           "next": "assimilationism"
+        }
+      ]
+    },
+    {
+      "id": "n_forms",
+      "en": "Which form of national identity fits you best?",
+      "uk": "Which form of national identity fits you best?",
+      "ru": "Which form of national identity fits you best?",
+      "de": "Which form of national identity fits you best?",
+      "es": "Which form of national identity fits you best?",
+      "options": [
+        {
+          "next": "liberal_nationalism",
+          "en": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "uk": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "ru": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "de": "National identity built on shared institutions and rights, open to anyone who accepts them",
+          "es": "National identity built on shared institutions and rights, open to anyone who accepts them"
+        },
+        {
+          "next": "regional_nationalism",
+          "en": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "uk": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "ru": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "de": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
+          "es": "Loyalty to a region within a larger state, seeking self-government and cultural recognition"
+        },
+        {
+          "next": "linguistic_nationalism",
+          "en": "National identity built on a shared language, with that language protected in public life and education",
+          "uk": "National identity built on a shared language, with that language protected in public life and education",
+          "ru": "National identity built on a shared language, with that language protected in public life and education",
+          "de": "National identity built on a shared language, with that language protected in public life and education",
+          "es": "National identity built on a shared language, with that language protected in public life and education"
+        },
+        {
+          "next": "patriotic_nationalism",
+          "en": "Strong love of one's country and its traditions, without hostility toward other nations",
+          "uk": "Strong love of one's country and its traditions, without hostility toward other nations",
+          "ru": "Strong love of one's country and its traditions, without hostility toward other nations",
+          "de": "Strong love of one's country and its traditions, without hostility toward other nations",
+          "es": "Strong love of one's country and its traditions, without hostility toward other nations"
+        },
+        {
+          "next": "economic_nationalism",
+          "en": "Economic policy that prioritises domestic industry and jobs, using tariffs, subsidies and preferences",
+          "uk": "Economic policy that prioritises domestic industry and jobs, using tariffs, subsidies and preferences",
+          "ru": "Economic policy that prioritises domestic industry and jobs, using tariffs, subsidies and preferences",
+          "de": "Economic policy that prioritises domestic industry and jobs, using tariffs, subsidies and preferences",
+          "es": "Economic policy that prioritises domestic industry and jobs, using tariffs, subsidies and preferences"
+        },
+        {
+          "next": "state_nationalism",
+          "en": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "uk": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "ru": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "de": "Loyalty centred on the state: its borders, sovereignty and institutions",
+          "es": "Loyalty centred on the state: its borders, sovereignty and institutions"
+        },
+        {
+          "next": "heritage_nationalism",
+          "en": "National identity built on protecting historic sites, traditions and cultural heritage",
+          "uk": "National identity built on protecting historic sites, traditions and cultural heritage",
+          "ru": "National identity built on protecting historic sites, traditions and cultural heritage",
+          "de": "National identity built on protecting historic sites, traditions and cultural heritage",
+          "es": "National identity built on protecting historic sites, traditions and cultural heritage"
+        },
+        {
+          "next": "green_nationalism",
+          "en": "National identity that makes protecting the country's land, water and wildlife a central duty",
+          "uk": "National identity that makes protecting the country's land, water and wildlife a central duty",
+          "ru": "National identity that makes protecting the country's land, water and wildlife a central duty",
+          "de": "National identity that makes protecting the country's land, water and wildlife a central duty",
+          "es": "National identity that makes protecting the country's land, water and wildlife a central duty"
+        },
+        {
+          "next": "ultra_nationalism",
+          "en": "Extreme nationalism that puts the nation above all else and treats rivals and minorities as enemies",
+          "uk": "Extreme nationalism that puts the nation above all else and treats rivals and minorities as enemies",
+          "ru": "Extreme nationalism that puts the nation above all else and treats rivals and minorities as enemies",
+          "de": "Extreme nationalism that puts the nation above all else and treats rivals and minorities as enemies",
+          "es": "Extreme nationalism that puts the nation above all else and treats rivals and minorities as enemies"
+        },
+        {
+          "next": "dynastic_loyalty",
+          "en": "Legitimacy anchored in a ruling family rather than the nation or constitution",
+          "uk": "Legitimacy anchored in a ruling family rather than the nation or constitution",
+          "ru": "Legitimacy anchored in a ruling family rather than the nation or constitution",
+          "de": "Legitimacy anchored in a ruling family rather than the nation or constitution",
+          "es": "Legitimacy anchored in a ruling family rather than the nation or constitution"
         }
       ]
     }

@@ -283,3 +283,8 @@ Added since then:
 
 ## Change log page
 - A Change log button on the main menu opens a page that lists every change, without dates. The page is generated from this file, so it must be rebuilt when this file changes.
+
+## Nationalism forms and ideology links (v1.5)
+- Every value is now held by at least one ideology. Nineteen values that had none (including the newer nationalisms, Kleptocracy, Plutocracy, Technofeudalism, Hyperconsumerism, Kakistocracy, Gerontocracy, Dynastic Loyalty, Obscurantism, Dilettantism and Social Darwinism) gained an ideology each, with a short description and a profile of existing values.
+- The nation question's nationalism forms are grouped under one sub-question, 'Which form of national identity fits you best?', and every answer there is a description of the position.
+- Custom mode lists the new values automatically, and choosing one exports as before.
