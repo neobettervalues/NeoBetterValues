@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v2.0 - Lineage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <script src="thinkers-data.js"></script>
+    <script src="matcher.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container lineage-page">
+        <h1>Lineage</h1>
+        <p class="multi-hint">Choose an ideology to see the thinkers behind it, its values, and the ideologies nearest to it.</p>
+        <select id="lineage-pick" class="search-box" aria-label="Choose an ideology"></select>
+        <div class="lineage-grid">
+            <section class="lineage-col" aria-labelledby="lin-thinkers">
+                <h2 id="lin-thinkers" class="category-title">Thinkers</h2>
+                <ul id="lin-thinkers-list" class="lineage-list"></ul>
+            </section>
+            <section class="lineage-col lineage-centre" aria-labelledby="lin-centre">
+                <h2 id="lin-centre" class="category-title">Ideology</h2>
+                <div id="lin-centre-body"></div>
+            </section>
+            <section class="lineage-col" aria-labelledby="lin-near">
+                <h2 id="lin-near" class="category-title">Nearest</h2>
+                <ul id="lin-near-list" class="lineage-list"></ul>
+            </section>
+        </div>
+        <div class="button-container">
+            <button onclick="location.href='ideologies.html'">Back to ideologies</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        const asL = v => (Array.isArray(v) ? v : (v == null ? [] : [v]));
+        function dissim(a, b) {
+            let both = 0, clash = 0;
+            categories.forEach(c => {
+                const x = asL(ideologies[a][c]), y = asL(ideologies[b][c]);
+                if (!x.length || !y.length) return;
+                both++;
+                if (!x.some(v => y.includes(v))) clash++;
+            });
+            return both ? clash / both : null;
+        }
+        function nearest(name, n) {
+            return Object.keys(ideologies).filter(o => o !== name)
+                .map(o => ({ name: o, d: dissim(name, o) }))
+                .filter(x => x.d !== null)
+                .sort((a, b) => a.d - b.d || a.name.localeCompare(b.name))
+                .slice(0, n);
+        }
+        function link(text, href) {
+            const a = document.createElement('a');
+            a.href = href; a.innerText = text;
+            return a;
+        }
+        function render() {
+            const name = document.getElementById('lineage-pick').value;
+            const thinkers = THINKERS.filter(t => t.tag === name).sort((a, b) => parseInt(a.years, 10) - parseInt(b.years, 10));
+            const tl = document.getElementById('lin-thinkers-list'); tl.innerHTML = '';
+            if (!thinkers.length) { const li = document.createElement('li'); li.innerText = 'No thinker profile is tied to this ideology yet.'; tl.appendChild(li); }
+            thinkers.forEach(t => {
+                const li = document.createElement('li');
+                li.innerText = t.name + ' (' + t.years + ')';
+                const p = document.createElement('p'); p.className = 'lineage-note'; p.innerText = t.note;
+                li.appendChild(p); tl.appendChild(li);
+            });
+            const body = document.getElementById('lin-centre-body'); body.innerHTML = '';
+            const title = document.createElement('h3'); title.innerText = I18n.getIdeologyName(name);
+            body.appendChild(title);
+            const group = document.createElement('p'); group.className = 'lineage-note';
+            group.innerText = I18n.getIdeologyGroupTitle(ideologies[name].group);
+            body.appendChild(group);
+            const dl = document.createElement('dl'); dl.className = 'lineage-values';
+            categories.forEach(c => {
+                if (ideologies[name][c] == null) return;
+                const dt = document.createElement('dt'); dt.innerText = I18n.getCategoryTitle(c);
+                const dd = document.createElement('dd');
+                dd.innerText = asL(ideologies[name][c]).map(v => I18n.getValueName(c, v)).join(', ');
+                dl.appendChild(dt); dl.appendChild(dd);
+            });
+            body.appendChild(dl);
+            body.appendChild(link('Open the full page', 'description.html?type=ideology&id=' + encodeURIComponent(name)));
+            const nl = document.getElementById('lin-near-list'); nl.innerHTML = '';
+            nearest(name, 6).forEach(x => {
+                const li = document.createElement('li');
+                li.appendChild(link(I18n.getIdeologyName(x.name), 'lineage.html?pick=' + encodeURIComponent(x.name)));
+                nl.appendChild(li);
+            });
+        }
+        function fill() {
+            const sel = document.getElementById('lineage-pick');
+            const current = sel.value;
+            sel.innerHTML = '';
+            Object.keys(ideologies).sort((a, b) => I18n.getIdeologyName(a).localeCompare(I18n.getIdeologyName(b))).forEach(n => {
+                const o = document.createElement('option'); o.value = n; o.innerText = I18n.getIdeologyName(n); sel.appendChild(o);
+            });
+            const pick = new URLSearchParams(location.search).get('pick');
+            sel.value = pick && ideologies[pick] ? pick : (current || 'Marxism');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            fill();
+            document.getElementById('lineage-pick').addEventListener('change', render);
+            render();
+        });
+        window.addEventListener('languageChanged', () => { const v = document.getElementById('lineage-pick').value; fill(); document.getElementById('lineage-pick').value = v; render(); });
+    </script>
+</body>
+</html>

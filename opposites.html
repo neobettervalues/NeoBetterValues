@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v2.0 - Opposites</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <script src="thinkers-data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container lineage-page">
+        <h1>Opposites</h1>
+        <p class="multi-hint">Choose an ideology to see the ideologies that conflict with it most. The percentage is the share of compared dimensions where the two hold incompatible positions.</p>
+        <select id="opp-pick" class="search-box" aria-label="Choose an ideology"></select>
+        <div class="lineage-grid lineage-grid-two">
+            <section class="lineage-col lineage-centre" aria-labelledby="opp-centre">
+                <h2 id="opp-centre" class="category-title">Ideology</h2>
+                <div id="opp-centre-body"></div>
+            </section>
+            <section class="lineage-col" aria-labelledby="opp-far">
+                <h2 id="opp-far" class="category-title">Furthest apart</h2>
+                <ul id="opp-far-list" class="lineage-list"></ul>
+            </section>
+        </div>
+        <div class="button-container">
+            <button onclick="location.href='lineage.html'">Lineage</button>
+            <button onclick="location.href='ideologies.html'">Back to ideologies</button>
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        const asO = v => (Array.isArray(v) ? v : (v == null ? [] : [v]));
+        // a disagreement is a conflict between positions the project marks as incompatible (the same rule as the clash list)
+        function groupOf(cat, v) {
+            const g = subCategories[cat] || {};
+            return Object.keys(g).find(k => g[k].includes(v)) || null;
+        }
+        function incompatible(g1, g2) {
+            return (incompatibleSubCategories[g1] || []).includes(g2) || (incompatibleSubCategories[g2] || []).includes(g1);
+        }
+        function disagreement(a, b) {
+            let both = 0, conflicts = 0;
+            categories.forEach(c => {
+                const x = asO(ideologies[a][c]), y = asO(ideologies[b][c]);
+                if (!x.length || !y.length) return;
+                both++;
+                if (x.some(v => y.includes(v))) return;
+                const clash = x.some(v => y.some(w => {
+                    const g1 = groupOf(c, v), g2 = groupOf(c, w);
+                    return g1 && g2 && g1 !== g2 && incompatible(g1, g2);
+                }));
+                if (clash) conflicts++;
+            });
+            return both >= 4 ? { p: conflicts / both, compared: both } : null;
+        }
+        function furthest(name, n) {
+            return Object.keys(ideologies).filter(o => o !== name)
+                .map(o => ({ name: o, d: disagreement(name, o) }))
+                .filter(x => x.d)
+                .sort((a, b) => b.d.p - a.d.p || b.d.compared - a.d.compared || a.name.localeCompare(b.name))
+                .slice(0, n);
+        }
+        function render() {
+            const name = document.getElementById('opp-pick').value;
+            const body = document.getElementById('opp-centre-body'); body.innerHTML = '';
+            const title = document.createElement('h3'); title.innerText = I18n.getIdeologyName(name); body.appendChild(title);
+            const group = document.createElement('p'); group.className = 'lineage-note';
+            group.innerText = I18n.getIdeologyGroupTitle(ideologies[name].group); body.appendChild(group);
+            const dl = document.createElement('dl'); dl.className = 'lineage-values';
+            categories.forEach(c => {
+                if (ideologies[name][c] == null) return;
+                const dt = document.createElement('dt'); dt.innerText = I18n.getCategoryTitle(c);
+                const dd = document.createElement('dd'); dd.innerText = asO(ideologies[name][c]).map(v => I18n.getValueName(c, v)).join(', ');
+                dl.appendChild(dt); dl.appendChild(dd);
+            });
+            body.appendChild(dl);
+            const more = document.createElement('a');
+            more.href = 'description.html?type=ideology&id=' + encodeURIComponent(name);
+            more.innerText = 'Open the full page'; more.style.fontWeight = '700';
+            body.appendChild(more);
+            const list = document.getElementById('opp-far-list'); list.innerHTML = '';
+            furthest(name, 8).forEach(x => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = 'opposites.html?pick=' + encodeURIComponent(x.name);
+                a.innerText = I18n.getIdeologyName(x.name);
+                const pc = document.createElement('span'); pc.className = 'opp-percent';
+                pc.innerText = Math.round(x.d.p * 100) + '%';
+                li.appendChild(a); li.appendChild(pc); list.appendChild(li);
+            });
+            if (!list.children.length) { const li = document.createElement('li'); li.innerText = 'Not enough shared dimensions to compare.'; list.appendChild(li); }
+        }
+        function fill() {
+            const sel = document.getElementById('opp-pick');
+            const current = sel.value;
+            sel.innerHTML = '';
+            Object.keys(ideologies).sort((a, b) => I18n.getIdeologyName(a).localeCompare(I18n.getIdeologyName(b))).forEach(n => {
+                const o = document.createElement('option'); o.value = n; o.innerText = I18n.getIdeologyName(n); sel.appendChild(o);
+            });
+            const pick = new URLSearchParams(location.search).get('pick');
+            sel.value = pick && ideologies[pick] ? pick : (current || 'Marxism');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            fill();
+            document.getElementById('opp-pick').addEventListener('change', render);
+            render();
+        });
+        window.addEventListener('languageChanged', () => { const v = document.getElementById('opp-pick').value; fill(); document.getElementById('opp-pick').value = v; render(); });
+    </script>
+</body>
+</html>

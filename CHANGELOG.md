@@ -305,3 +305,19 @@ Added since then:
 
 ## Compatibility grid (v2.0)
 - A Compatibility page shows how closely each pair of ideology groups agrees on values, as an average over every pair of ideologies in the two groups. It is linked from the Ideologies page and uses the same measure as the rest of the matching.
+
+## Thinkers (v2.0)
+- A Thinkers page with 31 short profiles, each with dates, a one-sentence summary and a link to its value or ideology. Searchable and linked from the Ideologies page.
+- Ideology pages show their key thinkers when a profile is tied to them.
+
+## More thinkers and reading order (v2.0)
+- 15 more thinker profiles, bringing the total to 46, each linked to a value or ideology.
+- Surprise me button on the Thinkers page.
+- Ideology pages show 'Where to start': the thinkers tied to the ideology, oldest first.
+
+## Lineage and reading path (v2.0)
+- A Lineage page: choose an ideology to see the thinkers behind it, its values, and its nearest ideologies, in three columns. Linked from the Ideologies page.
+- The results page shows a collapsed reading path for the top match: its thinkers, oldest first, with a link to its lineage.
+
+## Opposites (v2.0)
+- An Opposites page: choose an ideology to see the ideologies that disagree with it most, with the percentage of compared dimensions where their positions conflict (the same incompatibility rule as the clash list). Its layout matches Lineage, and it is linked from the Ideologies page.

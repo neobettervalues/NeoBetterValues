@@ -49,6 +49,7 @@
     <script src="vendor/html-to-image.js"></script>
     <script src="export.js"></script>
     <script src="matcher.js"></script>
+    <script src="thinkers-data.js"></script>
     <script src="clashes.js"></script>
     <script>
         function renderResults() {
@@ -169,6 +170,36 @@
                 });
                 details.appendChild(list);
                 document.getElementById('secondary-label').insertAdjacentElement('afterend', details);
+            }
+
+            // reading path: the thinkers behind the top match, oldest first
+            document.querySelectorAll('#reading-path').forEach(n => n.remove());
+            const pathMatch = scoredLabels[0];
+            const pathThinkers = pathMatch && typeof THINKERS !== 'undefined'
+                ? THINKERS.filter(t => t.tag === pathMatch.label).sort((a, b) => parseInt(a.years, 10) - parseInt(b.years, 10))
+                : [];
+            if (pathThinkers.length && answeredCount > 0) {
+                const path = document.createElement('details');
+                path.id = 'reading-path';
+                path.className = 'why-match';
+                const sum = document.createElement('summary');
+                sum.innerText = 'Reading path: ' + I18n.getIdeologyName(pathMatch.label);
+                path.appendChild(sum);
+                const ul = document.createElement('ul');
+                ul.className = 'why-list';
+                pathThinkers.forEach(t => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('span'); a.className = 'why-cat'; a.innerText = t.name + ' (' + t.years + ')';
+                    const b = document.createElement('span'); b.innerText = t.note;
+                    li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+                });
+                path.appendChild(ul);
+                const more = document.createElement('a');
+                more.href = 'lineage.html?pick=' + encodeURIComponent(pathMatch.label);
+                more.innerText = 'Open the lineage';
+                more.style.fontWeight = '700';
+                path.appendChild(more);
+                document.getElementById('why-match') ? document.getElementById('why-match').insertAdjacentElement('afterend', path) : document.getElementById('secondary-label').insertAdjacentElement('afterend', path);
             }
 
             const secondaryLabelDiv = document.getElementById('secondary-label');

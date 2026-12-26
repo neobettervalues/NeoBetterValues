@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v2.0 - Thinkers</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <script src="thinkers-data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container thinkers-page">
+        <h1>Thinkers</h1>
+        <p class="multi-hint">Short profiles of the thinkers behind the positions in this test. Each links to the value or ideology it belongs to.</p>
+        <div class="thinkers-tools"><input id="thinkers-search" class="search-box" type="search" placeholder="Find a thinker" aria-label="Find a thinker"><button type="button" onclick="surpriseThinker()">Surprise me</button></div>
+        <p id="thinkers-count" class="compare-summary" aria-live="polite"></p>
+        <ul id="thinkers-list" class="thinkers-list"></ul>
+        <div class="button-container">
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        function tagLabel(tag) {
+            if (ideologies[tag]) return I18n.getIdeologyName(tag);
+            const cat = categories.find(c => (categoryValues[c] || []).includes(tag));
+            return cat ? I18n.getValueName(cat, tag) : tag;
+        }
+        function tagHref(tag) {
+            if (ideologies[tag]) return 'description.html?type=ideology&id=' + encodeURIComponent(tag);
+            const cat = categories.find(c => (categoryValues[c] || []).includes(tag));
+            return 'description.html?id=' + encodeURIComponent(tag) + '&cat=' + (cat || '');
+        }
+        function surpriseThinker() {
+            const pick = THINKERS[Math.floor(Math.random() * THINKERS.length)];
+            document.getElementById('thinkers-search').value = pick.name;
+            renderThinkers();
+        }
+        function renderThinkers() {
+            const q = document.getElementById('thinkers-search').value.trim().toLowerCase();
+            const list = document.getElementById('thinkers-list');
+            list.innerHTML = '';
+            const items = THINKERS.filter(t => !q || t.name.toLowerCase().includes(q) || t.note.toLowerCase().includes(q))
+                .sort((a, b) => a.name.localeCompare(b.name));
+            document.getElementById('thinkers-count').innerText = items.length + ' of ' + THINKERS.length + ' thinkers';
+            items.forEach(t => {
+                const li = document.createElement('li');
+                li.className = 'thinker';
+                const name = document.createElement('div'); name.className = 'thinker-name';
+                name.innerText = t.name + ' (' + t.years + ')';
+                const note = document.createElement('p'); note.className = 'thinker-note'; note.innerText = t.note;
+                const link = document.createElement('a'); link.className = 'thinker-link';
+                link.href = tagHref(t.tag); link.innerText = 'Related: ' + tagLabel(t.tag);
+                li.appendChild(name); li.appendChild(note); li.appendChild(link);
+                list.appendChild(li);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('thinkers-search').addEventListener('input', renderThinkers);
+            renderThinkers();
+        });
+    </script>
+</body>
+</html>
