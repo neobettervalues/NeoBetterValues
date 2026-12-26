@@ -10,7 +10,7 @@
     <script src="translations.js"></script>
     <script src="i18n.js"></script>
     <script src="data.js"></script>
-    <script src="clashes.js"></script>
+    <script src="matcher.js"></script>
     <link rel="stylesheet" href="xmas.css">
 </head>
 <body>
@@ -27,15 +27,18 @@
         function historyEntries() { return JSON.parse(localStorage.getItem('resultHistory') || '[]'); }
         function saveEntries(list) { localStorage.setItem('resultHistory', JSON.stringify(list)); }
 
+        // the same rule the results page uses: the full match if there is one, otherwise a "no exact match" with the next closest
         function describeEntry(entry) {
-            const answers = answersOf(entry.results);
-            const r = clashResult(entry.results);
-            const closest = r.placed.slice().sort((a, b) => r.p[a] - r.p[b] || a.localeCompare(b))[0];
+            const scored = rankIdeologies(entry.results);
+            const exact = scored.filter(item => item.isFullMatch);
+            const finalLabel = exact[0] ? exact[0].label : null;
+            const next = scored.find(item => item.label !== (finalLabel || ''));
             return {
                 date: new Date(entry.date).toLocaleString(),
-                answered: Object.keys(answers).length,
-                closest: closest ? I18n.getIdeologyName(closest) : 'No exact comparison yet',
-                clash: r.clashes[0] ? r.clashes[0].name + ' (' + r.clashes[0].percent + '%)' : 'Not enough answers'
+                result: finalLabel ? I18n.getIdeologyName(finalLabel) : I18n.t('noExactMatch'),
+                next: next && next.matchPercentage > 0
+                    ? I18n.getIdeologyName(next.label) + ' (' + next.identicalCount + '/' + next.totalRequired + ')'
+                    : 'none'
             };
         }
 
@@ -56,7 +59,7 @@
                 card.innerHTML = '<div class="history-date"></div><div class="history-meta"></div><div class="history-actions"></div>';
                 card.querySelector('.history-date').innerText = d.date;
                 card.querySelector('.history-meta').innerText =
-                    d.answered + ' dimensions answered · closest: ' + d.closest + ' · biggest clash: ' + d.clash;
+                    'Result: ' + d.result + ' · Next closest: ' + d.next;
                 const actions = card.querySelector('.history-actions');
                 const open = document.createElement('button'); open.type = 'button'; open.innerText = 'Open';
                 open.onclick = () => { localStorage.setItem('quizResults', JSON.stringify(entry.results)); location.href = 'results.html'; };

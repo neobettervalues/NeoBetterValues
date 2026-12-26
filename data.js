@@ -829,7 +829,8 @@ const ideologies = {
         culture: "reactionaryism",
         authority: "aristocracy",
         nation: "cultural_nationalism",
-        foreign: "Isolationism"
+        foreign: "Isolationism",
+        resource_management: "state_enterprise_revenue",
     },
     "Feudal Monarchism": {
         group: "Reactionary",
@@ -2508,7 +2509,7 @@ const ideologies = {
         group: "Right-Libertarian",
         color: "#6d5000ff",
         economics: ["cameralism", "laissez_faire", "slavery_system"],
-        resource_management: ["flat_taxation", "regressive_taxation"],
+        resource_management: ["flat_taxation", "regressive_taxation", "state_enterprise_revenue"],
         culture: "neoreactionaryism",
         authority: "neocameralism",
         technology: ["instrumentalism", "industrialism"],
@@ -2975,7 +2976,7 @@ const ideologies = {
         group: "Accelerationist",
         color: "#2b2b36ff",
         economics: ["laissez_faire", "cameralism", "state_capitalism", "slavery_system"],
-        resource_management: ["flat_taxation", "regressive_taxation"],
+        resource_management: ["flat_taxation", "regressive_taxation", "state_enterprise_revenue"],
         culture: "neoreactionaryism",
         authority: ["neocameralism", "autocracy"],
         foreign: "Realpolitik",
@@ -5201,6 +5202,22 @@ const ideologies = {
         ethical_values: "social_darwinism",
         economics: "laissez_faire",
         social_control: "natural_hierarchy"
+    },
+    "Decelerationist Futurism": {
+        group: "Centre-Libertarian",
+        color: "#762c62ff",
+        culture: "futurism",
+        technology: "neoluddism",
+        philosophical_values: "pessimism",
+        praxis_ideologies: "strategic_withdrawal"
+    },
+    "Neo Futurism": {
+        group: "Accelerationist",
+        color: "#46762cff",
+        culture: "futurism",
+        technology: "transhumanism",
+        philosophical_values: "transcendentalism",
+        praxis_ideologies: "acceleration_strategy"
     },
 };
 /*

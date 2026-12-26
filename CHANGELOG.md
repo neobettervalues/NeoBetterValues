@@ -288,3 +288,8 @@ Added since then:
 - Every value is now held by at least one ideology. Nineteen values that had none (including the newer nationalisms, Kleptocracy, Plutocracy, Technofeudalism, Hyperconsumerism, Kakistocracy, Gerontocracy, Dynastic Loyalty, Obscurantism, Dilettantism and Social Darwinism) gained an ideology each, with a short description and a profile of existing values.
 - The nation question's nationalism forms are grouped under one sub-question, 'Which form of national identity fits you best?', and every answer there is a description of the position.
 - Custom mode lists the new values automatically, and choosing one exports as before.
+
+## Results history match and futurisms (v1.5)
+- The result history now uses the same matching as the results page, so a saved result shows the same result and next-closest match as opening it. The matching moved to matcher.js, which both pages use.
+- Yarvinism, Dark Enlightenment and Aristocratic Cameralism gained State Enterprise Revenue as a resource value.
+- New ideologies: Decelerationist Futurism and Neo Futurism.

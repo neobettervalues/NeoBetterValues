@@ -400,6 +400,8 @@ const TRANSLATIONS = {
             "ochlocracy": "Ochlocracy"
         },
         descriptions: {
+            "Decelerationist Futurism": "A futurist outlook that accepts the imagination of technological progress but argues its pace should be slowed, so that societies can absorb, govern and reflect on each change before the next.",
+            "Neo Futurism": "A revived futurism that keeps the early movement's enthusiasm for speed, machines and the future, updated for digital networks, space travel and biotechnology.",
             "Kleptocratic Patronage": "A system in which public office and state funds are treated as private resources, with support secured through patronage.",
             "Plutocratic Liberalism": "A system in which concentrated wealth translates directly into political influence, with market freedoms defended for those who hold capital.",
             "Platform Feudalism": "An economy in which a few owners of digital platforms control infrastructure and collect rent from users and workers.",
