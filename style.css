@@ -1499,3 +1499,13 @@ button.menu-primary-alt:hover {
 @media (max-width: 480px) { .paths-panel { margin: 10px 0; padding: 4px 12px; } }
 
 .lane-step .search-box, .lane-editor .search-box { box-sizing: border-box; width: 100%; max-width: 100%; margin: 0; }
+
+/* doctrine: guide */
+.how-to { max-width: 620px; margin: 14px auto; padding-left: 22px; line-height: 1.55; color: var(--text-dim); font-size: 0.95rem; }
+.how-to li { margin-bottom: 4px; }
+#doc-export:disabled { opacity: 0.4; }
+
+/* doctrine: full-width name and summary fields */
+.doctrine-form { width: 100%; max-width: 620px; margin: 14px auto 10px; box-sizing: border-box; }
+.doctrine-form .search-box, .doctrine-form textarea { width: 100%; max-width: 100%; box-sizing: border-box; margin: 0; display: block; }
+.doctrine-page .touch-full { max-width: 620px; margin-left: auto; margin-right: auto; display: block; }

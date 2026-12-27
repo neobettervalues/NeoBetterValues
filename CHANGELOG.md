@@ -356,3 +356,8 @@ Added since then:
 ## Features separated (v2.1)
 - Custom results is values only again. Its paths panel and summary box are removed, and its export is the value image.
 - The Doctrine builder is a separate page again, linked from the menu. It holds the lanes, a name, a summary, and the side-by-side export.
+
+## Doctrine builder guidance (v2.1)
+- A short numbered guide at the top of the Doctrine builder, a Load an example button, and a lane ready from the start.
+- The Add button names the lane it adds to. Export stays disabled until there is at least one step.
+- Name and summary fields are full width on phones.

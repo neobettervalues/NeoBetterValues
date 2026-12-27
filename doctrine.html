@@ -15,7 +15,13 @@
 <body>
     <div class="main-container doctrine-page">
         <h1>Doctrine builder</h1>
-        <p class="multi-hint">Build lanes, one for each track of government. Each lane is a route from a starting value to a destination. The lanes export side by side.</p>
+        <ol class="how-to">
+            <li>Name the lane, for example "Economics".</li>
+            <li>Pick a category and a value, then add it to the lane. The first step is the start, the last is the destination.</li>
+            <li>Add a new lane for each other track of government.</li>
+            <li>Export the lanes as one image.</li>
+        </ol>
+        <button type="button" id="doc-example" class="touch-btn touch-full">Load an example</button>
         <div class="doctrine-form">
             <input id="doc-name" class="search-box" type="text" maxlength="60" placeholder="Name your doctrine" aria-label="Doctrine name">
             <textarea id="doc-summary" class="search-box doc-summary" maxlength="400" rows="2" placeholder="A short summary (optional)" aria-label="Doctrine summary"></textarea>
@@ -30,12 +36,13 @@
                         <select id="lane-cat" class="search-box" aria-label="Category"></select>
                         <label class="step-label" for="lane-value">Value</label>
                         <select id="lane-value" class="search-box" aria-label="Value"></select>
-                        <button type="button" id="lane-add-step" class="touch-btn">Add step to this lane</button>
+                        <button type="button" id="lane-add-step" class="touch-btn">Add to this lane</button>
                     </div>
                     <button type="button" id="lane-add-lane" class="touch-btn touch-full">New lane</button>
                 </section>
+        <p id="lanes-hint" class="compare-summary" aria-live="polite"></p>
         <div class="doc-actions doc-actions-center">
-            <button type="button" id="doc-export" class="touch-btn" onclick="exportCustomAll()">Export as image</button>
+            <button type="button" id="doc-export" class="touch-btn" onclick="exportCustomAll()" disabled>Export lanes as image</button>
         </div>
         <div class="button-container">
             <button onclick="location.href='index.html'">Back to menu</button>
@@ -115,7 +122,7 @@
             box.appendChild(del);
         }
 
-        function renderLanes() { renderTabs(); renderEditor(); }
+        function renderLanes() { renderTabs(); renderEditor(); if (typeof syncControls === 'function') syncControls(); }
 
         function fillCategories() {
             const sel = document.getElementById('lane-cat');
@@ -132,10 +139,30 @@
             (categoryValues[cat] || []).forEach(v => { const o = document.createElement('option'); o.value = v; o.innerText = valueLabel(cat, v); sel.appendChild(o); });
         }
 
+        const EXAMPLE = [
+            { cat: 'economics', id: 'corporatism' }, { cat: 'economics', id: 'social_corporatism' },
+            { cat: 'economics', id: 'syndicalism' }, { cat: 'economics', id: 'parecon' }
+        ];
+        function syncControls() {
+            const lane = lanes[activeLane];
+            const total = lanes.reduce((s, l) => s + l.steps.length, 0);
+            document.getElementById('lane-add-step').innerText = lane ? 'Add to ' + laneTitle(lane, activeLane) : 'Add to a lane';
+            document.getElementById('doc-export').disabled = total === 0;
+            const hint = document.getElementById('lanes-hint');
+            if (hint) hint.innerText = total === 0 ? 'Nothing to export yet. Add at least one step.' : '';
+        }
+        function loadExample() {
+            lanes = [{ name: 'Economics', steps: EXAMPLE.map(s => ({ ...s, note: '' })) }];
+            activeLane = 0; saveLanes(); renderLanes();
+            if (!document.getElementById('doc-name').value.trim()) { document.getElementById('doc-name').value = 'From corporatism to participatory economics'; localStorage.setItem('doctrineName', document.getElementById('doc-name').value); }
+        }
+
         function initPaths() {
+            if (!lanes.length) { lanes.push({ name: 'Lane 1', steps: [] }); saveLanes(); }
             fillCategories();
             renderLanes();
             document.getElementById('lane-cat').addEventListener('change', fillValues);
+            document.getElementById('doc-example').addEventListener('click', loadExample);
             document.getElementById('lane-add-lane').addEventListener('click', () => {
                 lanes.push({ name: '', steps: [] });
                 activeLane = lanes.length - 1; saveLanes(); renderLanes();
