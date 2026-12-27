@@ -2167,6 +2167,14 @@
           "ru": "A form of national identity, from liberal and civic to ultra",
           "de": "A form of national identity, from liberal and civic to ultra",
           "es": "A form of national identity, from liberal and civic to ultra"
+        },
+        {
+          "next": "organic_nationalism",
+          "en": "Organic nationalism: a community grown from shared roots, land and tradition",
+          "uk": "Organic nationalism: a community grown from shared roots, land and tradition",
+          "ru": "Organic nationalism: a community grown from shared roots, land and tradition",
+          "de": "Organic nationalism: a community grown from shared roots, land and tradition",
+          "es": "Organic nationalism: a community grown from shared roots, land and tradition"
         }
       ]
     },
@@ -3721,6 +3729,14 @@
           "ru": "Superficial, amateur engagement is preferred to deep expertise",
           "de": "Superficial, amateur engagement is preferred to deep expertise",
           "es": "Superficial, amateur engagement is preferred to deep expertise"
+        },
+        {
+          "next": "organicism",
+          "en": "Organicism: society as a living whole whose parts each have a function",
+          "uk": "Organicism: society as a living whole whose parts each have a function",
+          "ru": "Organicism: society as a living whole whose parts each have a function",
+          "de": "Organicism: society as a living whole whose parts each have a function",
+          "es": "Organicism: society as a living whole whose parts each have a function"
         }
       ]
     },

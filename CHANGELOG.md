@@ -366,3 +366,8 @@ Added since then:
 - Council planning uses the supplied symbol as its icon (red and black wheel with a star).
 - Council planning is held by Situationism, Council Communism and Autonomism.
 - Its description now reads: council communist economics, with workers' councils running production under a labour-voucher exchange during the socialist phase of the communist mode of production.
+
+## Organicism, grouped values, and the Doctrine overview (v2.1)
+- New values: Organicism (philosophical) and Organic nationalism (nation), each with an icon. New ideology: Organic Nationalism, which holds both and Organic state.
+- Custom results groups each category's values under sub-headings (for example Classical, Existential, Worldview), so values sit clearly together.
+- The Doctrine builder opens on an Overview: add the values that define a movement, with a short note on how each works in it, and export a clean overview image. Lanes remain available behind the Lanes switch.

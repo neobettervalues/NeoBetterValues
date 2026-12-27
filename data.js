@@ -5235,6 +5235,14 @@ const ideologies = {
         nation: "regional_nationalism",
         territorial_organization: "confederalism",
         authority: "referendum_democracy"
+    },
+
+    "Organic Nationalism": {
+        group: "Conservative",
+        color: "#762c5fff",
+        nation: "organic_nationalism",
+        philosophical_values: "organicism",
+        authority: "organic_state"
     }
 };
 /*
@@ -6350,7 +6358,8 @@ const addedValues = {
         "economic_nationalism",
         "state_nationalism",
         "heritage_nationalism",
-        "green_nationalism"
+        "green_nationalism",
+        "organic_nationalism"
     ],
     "foreign": [
         "non_alignment",
@@ -6383,7 +6392,8 @@ const addedValues = {
     "philosophical_values": [
         "obscurantism",
         "dilettantism",
-        "augustinianism"
+        "augustinianism",
+        "organicism"
     ]
 };
 
@@ -6456,7 +6466,8 @@ const addedValueGroups = {
             "assimilationism"
         ],
         "local": [
-            "localism"
+            "localism",
+            "organic_nationalism"
         ],
         "global": [
             "dynastic_loyalty",
@@ -6530,6 +6541,9 @@ const addedValueGroups = {
             "obscurantism",
             "dilettantism",
             "augustinianism"
+        ],
+        "worldview": [
+            "organicism"
         ]
     }
 };
@@ -6598,7 +6612,9 @@ const addedValueSources = {
     "council_planning": "https://en.wikipedia.org/wiki/Council_communism",
     "cyber_council_planning": "https://en.wikipedia.org/wiki/Project_Cybersyn",
     "command_economy": "https://en.wikipedia.org/wiki/Planned_economy",
-    "organic_state": "https://en.wikipedia.org/wiki/Organic_state"
+    "organic_state": "https://en.wikipedia.org/wiki/Organic_state",
+    "organicism": "https://en.wikipedia.org/wiki/Organicism",
+    "organic_nationalism": "https://en.wikipedia.org/wiki/Organic_nationalism"
 };
 
 const addedValueAssociations = {

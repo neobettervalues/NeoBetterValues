@@ -101,6 +101,8 @@ const TRANSLATIONS = {
             praxis_ideologies: "Praxis Ideologies"
         },
         values: {
+            organicism: "Organicism",
+            organic_nationalism: "Organic nationalism",
             austrian_economics: "Austrian economics",
             modern_monetary_theory: "Modern Monetary Theory",
             council_planning: "Council planning",
@@ -406,6 +408,9 @@ const TRANSLATIONS = {
             "ochlocracy": "Ochlocracy"
         },
         descriptions: {
+            organicism: "The view that society is a living whole whose parts, like the organs of a body, each have a function, so that the health of the whole depends on those parts working properly.",
+            organic_nationalism: "A national identity understood as an organic community grown from shared roots, land and tradition, rather than a contract between individuals.",
+            "Organic Nationalism": "A nationalism that treats the nation as an organic community grown from shared roots, land and tradition, with each part of society serving the whole.",
             "Dixieland Separatism": "A movement seeking independence, or a much greater degree of self-government, for a southern region of a larger state, grounded in regional identity and grievance over central policy.",
             austrian_economics: "Economic thought that emphasises subjective value, entrepreneurship and the limits of central planning, associated with Menger, Mises and Hayek.",
             modern_monetary_theory: "The view that a government that issues its own currency is not financially constrained in the way a household is, so spending is limited by inflation rather than by revenue.",

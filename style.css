@@ -1509,3 +1509,13 @@ button.menu-primary-alt:hover {
 .doctrine-form { width: 100%; max-width: 620px; margin: 14px auto 10px; box-sizing: border-box; }
 .doctrine-form .search-box, .doctrine-form textarea { width: 100%; max-width: 100%; box-sizing: border-box; margin: 0; display: block; }
 .doctrine-page .touch-full { max-width: 620px; margin-left: auto; margin-right: auto; display: block; }
+
+.chip-group-title { width: 100%; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); margin: 12px 0 2px; }
+
+/* doctrine: overview */
+.ov-list { display: flex; flex-direction: column; gap: 10px; max-width: 620px; margin: 12px auto; }
+.ov-item { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; background: var(--card-bg); }
+.ov-note { width: 100%; box-sizing: border-box; margin: 10px 0 0; resize: vertical; font-family: inherit; }
+.ov-remove { margin-top: 8px; }
+#overview-mode, #lanes-mode { max-width: 620px; margin: 0 auto; }
+#overview-mode .step-add { max-width: 620px; margin: 12px auto; }

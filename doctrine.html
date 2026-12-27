@@ -15,6 +15,28 @@
 <body>
     <div class="main-container doctrine-page">
         <h1>Doctrine builder</h1>
+        <div class="doctrine-form">
+            <input id="doc-name" class="search-box" type="text" maxlength="60" placeholder="Name your doctrine" aria-label="Doctrine name">
+            <textarea id="doc-summary" class="search-box doc-summary" maxlength="400" rows="2" placeholder="A short summary (optional)" aria-label="Doctrine summary"></textarea>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Doctrine format">
+            <button type="button" id="mode-overview" role="tab" aria-selected="true">Overview</button>
+            <button type="button" id="mode-lanes" role="tab" aria-selected="false">Lanes</button>
+        </div>
+        <div id="overview-mode">
+            <p class="multi-hint">Add the values that define the movement, and say briefly how each one works in it.</p>
+            <div class="step-add">
+                <label class="step-label" for="ov-cat">Category</label>
+                <select id="ov-cat" class="search-box" aria-label="Category"></select>
+                <label class="step-label" for="ov-value">Value</label>
+                <select id="ov-value" class="search-box" aria-label="Value"></select>
+                <button type="button" id="ov-add" class="touch-btn">Add value</button>
+            </div>
+            <div id="ov-list" class="ov-list"></div>
+            <p id="ov-hint" class="compare-summary" aria-live="polite"></p>
+            <button type="button" id="ov-export" class="touch-btn touch-full" disabled>Export overview as image</button>
+        </div>
+        <div id="lanes-mode" hidden>
         <ol class="how-to">
             <li>Name the lane, for example "Economics".</li>
             <li>Pick a category and a value, then add it to the lane. The first step is the start, the last is the destination.</li>
@@ -22,10 +44,6 @@
             <li>Export the lanes as one image.</li>
         </ol>
         <button type="button" id="doc-example" class="touch-btn touch-full">Load an example</button>
-        <div class="doctrine-form">
-            <input id="doc-name" class="search-box" type="text" maxlength="60" placeholder="Name your doctrine" aria-label="Doctrine name">
-            <textarea id="doc-summary" class="search-box doc-summary" maxlength="400" rows="2" placeholder="A short summary (optional)" aria-label="Doctrine summary"></textarea>
-        </div>
                 <section class="paths-panel" id="paths-panel">
                     <h2 class="category-title">Lanes <span id="paths-count"></span></h2>
                     <p class="multi-hint">Each lane is one track of government, from a starting value to a destination.</p>
@@ -43,6 +61,7 @@
         <p id="lanes-hint" class="compare-summary" aria-live="polite"></p>
         <div class="doc-actions doc-actions-center">
             <button type="button" id="doc-export" class="touch-btn" onclick="exportCustomAll()" disabled>Export lanes as image</button>
+        </div>
         </div>
         <div class="button-container">
             <button onclick="location.href='index.html'">Back to menu</button>
@@ -279,8 +298,114 @@
         }
 
 
+
+        // ---- Overview: values with a short note on how each works in this movement
+        let overview = JSON.parse(localStorage.getItem('doctrineOverview') || '[]');
+        const saveOverview = () => localStorage.setItem('doctrineOverview', JSON.stringify(overview));
+        function fillOvCats() {
+            const sel = document.getElementById('ov-cat');
+            sel.innerHTML = '';
+            categories.forEach(c => { const o = document.createElement('option'); o.value = c; o.innerText = I18n.getCategoryTitle(c); sel.appendChild(o); });
+            fillOvValues();
+        }
+        function fillOvValues() {
+            const cat = document.getElementById('ov-cat').value;
+            const sel = document.getElementById('ov-value');
+            sel.innerHTML = '';
+            (categoryValues[cat] || []).forEach(v => { const o = document.createElement('option'); o.value = v; o.innerText = valueLabel(cat, v); sel.appendChild(o); });
+        }
+        function renderOverview() {
+            const list = document.getElementById('ov-list');
+            list.innerHTML = '';
+            overview.forEach((item, i) => {
+                const card = document.createElement('div');
+                card.className = 'ov-item';
+                const head = document.createElement('div'); head.className = 'lane-step-head';
+                const name = document.createElement('div'); name.className = 'lane-step-name';
+                name.innerText = valueLabel(item.cat, item.id);
+                const cat = document.createElement('div'); cat.className = 'lane-step-cat';
+                cat.innerText = I18n.getCategoryTitle(item.cat);
+                head.appendChild(name); head.appendChild(cat);
+                const note = document.createElement('textarea');
+                note.className = 'search-box ov-note'; note.rows = 2; note.maxLength = 240;
+                note.placeholder = 'How this works in this movement (optional)';
+                note.value = item.note || '';
+                note.setAttribute('aria-label', 'How ' + valueLabel(item.cat, item.id) + ' works in this movement');
+                note.addEventListener('input', () => { item.note = note.value; saveOverview(); });
+                const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'touch-btn ov-remove'; rm.innerText = 'Remove';
+                rm.onclick = () => { overview.splice(i, 1); saveOverview(); renderOverview(); };
+                card.appendChild(head); card.appendChild(note); card.appendChild(rm);
+                list.appendChild(card);
+            });
+            document.getElementById('ov-export').disabled = overview.length === 0;
+            document.getElementById('ov-hint').innerText = overview.length ? '' : 'Add the values that define your movement.';
+        }
+        function exportOverview() {
+            const name = document.getElementById('doc-name').value.trim() || 'Untitled movement';
+            const summary = document.getElementById('doc-summary').value.trim();
+            const W = 1200, PAD = 80, bg = '#16181c', ink = '#f2f2f2', dim = '#9aa0a6', rule = '#2c3036', accent = '#c9b26b';
+            const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+            const m = document.createElement('canvas').getContext('2d');
+            const wrap = (text, font, maxW) => {
+                m.font = font; const out = []; let line = '';
+                String(text).split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (m.measureText(t).width > maxW) { if (line) out.push(line); line = w; } else line = t; });
+                if (line) out.push(line);
+                return out;
+            };
+            const nameLines = wrap(name, `800 60px ${FONT}`, W - PAD * 2);
+            const sumLines = summary ? wrap(summary, `400 28px ${FONT}`, W - PAD * 2) : [];
+            const items = overview.map(it => ({
+                cat: I18n.getCategoryTitle(it.cat).toUpperCase(),
+                name: valueLabel(it.cat, it.id),
+                noteLines: it.note ? wrap(it.note, `400 26px ${FONT}`, W - PAD * 2) : []
+            }));
+            let H = PAD + 30 + nameLines.length * 68 + 14;
+            if (sumLines.length) H += sumLines.length * 38 + 30;
+            H += 24;
+            items.forEach(it => { H += 26 + 50 + it.noteLines.length * 36 + 34; });
+            H += 60 + PAD;
+            const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic';
+            let y = PAD;
+            ctx.fillStyle = dim; ctx.font = `700 22px ${FONT}`; ctx.fillText('NeoBetterValues  ·  v2.1  ·  Overview', PAD, y + 22); y += 50;
+            ctx.fillStyle = ink; ctx.font = `800 60px ${FONT}`; nameLines.forEach((l, i) => ctx.fillText(l, PAD, y + 50 + i * 68)); y += nameLines.length * 68 + 14;
+            if (sumLines.length) { ctx.fillStyle = dim; ctx.font = `400 28px ${FONT}`; sumLines.forEach((l, i) => ctx.fillText(l, PAD, y + 28 + i * 38)); y += sumLines.length * 38 + 30; }
+            ctx.fillStyle = rule; ctx.fillRect(PAD, y, W - PAD * 2, 2); y += 24;
+            items.forEach(it => {
+                ctx.fillStyle = accent; ctx.font = `700 20px ${FONT}`; ctx.fillText(it.cat, PAD, y + 20); y += 26;
+                ctx.fillStyle = ink; ctx.font = `700 34px ${FONT}`; ctx.fillText(it.name, PAD, y + 34); y += 50;
+                ctx.fillStyle = dim; ctx.font = `400 26px ${FONT}`;
+                it.noteLines.forEach((l, k) => ctx.fillText(l, PAD, y + 24 + k * 36));
+                y += it.noteLines.length * 36 + 34;
+            });
+            const url = location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, 'index.html') : 'index.html';
+            ctx.fillStyle = dim; ctx.font = `400 22px ${FONT}`; ctx.fillText(url, PAD, H - PAD / 2);
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = (name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'overview') + '.png';
+            document.body.appendChild(a); a.click(); a.remove();
+        }
+        function setDocMode(m) {
+            document.getElementById('overview-mode').hidden = m !== 'overview';
+            document.getElementById('lanes-mode').hidden = m !== 'lanes';
+            document.getElementById('mode-overview').setAttribute('aria-selected', m === 'overview');
+            document.getElementById('mode-lanes').setAttribute('aria-selected', m === 'lanes');
+            localStorage.setItem('doctrineMode', m);
+        }
         document.addEventListener('DOMContentLoaded', () => {
             initPaths();
+            fillOvCats(); renderOverview(); setDocMode(localStorage.getItem('doctrineMode') || 'overview');
+            document.getElementById('mode-overview').addEventListener('click', () => setDocMode('overview'));
+            document.getElementById('mode-lanes').addEventListener('click', () => setDocMode('lanes'));
+            document.getElementById('ov-cat').addEventListener('change', fillOvValues);
+            document.getElementById('ov-add').addEventListener('click', () => {
+                const cat = document.getElementById('ov-cat').value, id = document.getElementById('ov-value').value;
+                if (!categoryValues[cat] || !categoryValues[cat].includes(id)) return;
+                if (overview.some(x => x.cat === cat && x.id === id)) return;
+                overview.push({ cat, id, note: '' }); saveOverview(); renderOverview();
+            });
+            document.getElementById('ov-export').addEventListener('click', exportOverview);
             const name = document.getElementById('doc-name');
             name.value = localStorage.getItem('doctrineName') || '';
             name.addEventListener('input', () => localStorage.setItem('doctrineName', name.value));

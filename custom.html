@@ -233,6 +233,22 @@
         // Tap a chip to add or remove that value; any number can be chosen per category.
         const openCustomSections = new Set();
 
+        // values grouped under their sub-group headings (for example, the philosophical traditions)
+        function groupTitle(k) { return k.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()); }
+        function groupValues(category) {
+            const all = categoryValues[category] || [];
+            const groups = subCategories[category] || {};
+            const used = new Set();
+            const out = Object.keys(groups).map(k => {
+                const ids = all.filter(v => groups[k].includes(v));
+                ids.forEach(v => used.add(v));
+                return { title: groupTitle(k), ids };
+            }).filter(g => g.ids.length);
+            const rest = all.filter(v => !used.has(v));
+            if (rest.length) out.push({ title: '', ids: rest });
+            return out;
+        }
+
         function renderCustomPage() {
             const container = document.getElementById('results-container');
             if (!container) return;
@@ -255,7 +271,7 @@
 
                 const chips = document.createElement('div');
                 chips.className = 'chip-grid';
-                (categoryValues[category] || []).forEach(valId => {
+                groupValues(category).forEach(g => { if (g.title) { const gt = document.createElement('div'); gt.className = 'chip-group-title'; gt.innerText = g.title; chips.appendChild(gt); } g.ids.forEach(valId => {
                     const chip = document.createElement('button');
                     chip.type = 'button';
                     const selected = picks.includes(valId);
@@ -268,7 +284,7 @@
                     chip.appendChild(name);
                     chip.onclick = () => { selectCustomValue(category, valId); };
                     chips.appendChild(chip);
-                });
+                }); });
                 details.appendChild(chips);
                 container.appendChild(details);
             });
