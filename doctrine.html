@@ -1,1 +1,266 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=custom.html"><title>NeoBetterValues - Custom results</title><script>location.replace("custom.html");</script></head><body><a href="custom.html">Custom results</a></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues v2.1 - Doctrine builder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+    <link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+    <div class="main-container doctrine-page">
+        <h1>Doctrine builder</h1>
+        <p class="multi-hint">Build lanes, one for each track of government. Each lane is a route from a starting value to a destination. The lanes export side by side.</p>
+        <div class="doctrine-form">
+            <input id="doc-name" class="search-box" type="text" maxlength="60" placeholder="Name your doctrine" aria-label="Doctrine name">
+            <textarea id="doc-summary" class="search-box doc-summary" maxlength="400" rows="2" placeholder="A short summary (optional)" aria-label="Doctrine summary"></textarea>
+        </div>
+                <section class="paths-panel" id="paths-panel">
+                    <h2 class="category-title">Lanes <span id="paths-count"></span></h2>
+                    <p class="multi-hint">Each lane is one track of government, from a starting value to a destination.</p>
+                    <div id="lane-tabs" class="lane-tabs" role="tablist" aria-label="Lanes"></div>
+                    <div id="lane-editor" class="lane-editor"></div>
+                    <div class="step-add">
+                        <label class="step-label" for="lane-cat">Category</label>
+                        <select id="lane-cat" class="search-box" aria-label="Category"></select>
+                        <label class="step-label" for="lane-value">Value</label>
+                        <select id="lane-value" class="search-box" aria-label="Value"></select>
+                        <button type="button" id="lane-add-step" class="touch-btn">Add step to this lane</button>
+                    </div>
+                    <button type="button" id="lane-add-lane" class="touch-btn touch-full">New lane</button>
+                </section>
+        <div class="doc-actions doc-actions-center">
+            <button type="button" id="doc-export" class="touch-btn" onclick="exportCustomAll()">Export as image</button>
+        </div>
+        <div class="button-container">
+            <button onclick="location.href='index.html'">Back to menu</button>
+        </div>
+    </div>
+    <script>
+        // ---- Paths: lanes. One lane is shown at a time; steps are added from two short menus.
+        let lanes = JSON.parse(localStorage.getItem('doctrineLanes') || '[]');
+        let activeLane = 0;
+        const saveLanes = () => localStorage.setItem('doctrineLanes', JSON.stringify(lanes));
+        const valueLabel = (cat, id) => I18n.getValueName(cat, id) || id;
+        const laneTitle = (lane, i) => (lane.name && lane.name.trim()) || ('Lane ' + (i + 1));
+
+        function renderTabs() {
+            const tabs = document.getElementById('lane-tabs');
+            tabs.innerHTML = '';
+            document.getElementById('paths-count').innerText = lanes.length ? '(' + lanes.length + ')' : '';
+            lanes.forEach((lane, i) => {
+                const t = document.createElement('button');
+                t.type = 'button'; t.className = 'lane-tab touch-btn';
+                t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', i === activeLane ? 'true' : 'false');
+                t.innerText = laneTitle(lane, i);
+                t.onclick = () => { activeLane = i; renderLanes(); };
+                tabs.appendChild(t);
+            });
+            if (!lanes.length) { const p = document.createElement('p'); p.className = 'compare-summary'; p.innerText = 'No lanes yet. Tap New lane to start one.'; tabs.appendChild(p); }
+        }
+
+        function renderEditor() {
+            const box = document.getElementById('lane-editor');
+            box.innerHTML = '';
+            const lane = lanes[activeLane];
+            if (!lane) return;
+            const name = document.createElement('input');
+            name.type = 'text'; name.maxLength = 40; name.className = 'search-box lane-name';
+            name.value = lane.name || ''; name.placeholder = 'Lane name';
+            name.setAttribute('aria-label', 'Lane name');
+            name.addEventListener('input', () => { lane.name = name.value; saveLanes(); });
+            name.addEventListener('change', renderTabs);
+            box.appendChild(name);
+            if (!lane.steps.length) {
+                const p = document.createElement('p'); p.className = 'compare-summary';
+                p.innerText = 'No steps yet. Choose a category and value below.';
+                box.appendChild(p);
+            }
+            const ol = document.createElement('ol'); ol.className = 'lane-steps';
+            lane.steps.forEach((s, i) => {
+                const li = document.createElement('li');
+                li.className = 'lane-step';
+                const head = document.createElement('div'); head.className = 'lane-step-head';
+                const role = i === 0 ? 'Start' : (i === lane.steps.length - 1 && lane.steps.length > 1 ? 'Destination' : 'Step ' + (i + 1));
+                const label = document.createElement('div'); label.className = 'lane-step-name';
+                label.innerText = role + ' · ' + valueLabel(s.cat, s.id);
+                const sub = document.createElement('div'); sub.className = 'lane-step-cat';
+                sub.innerText = I18n.getCategoryTitle(s.cat);
+                head.appendChild(label); head.appendChild(sub);
+                const note = document.createElement('input');
+                note.type = 'text'; note.maxLength = 120; note.className = 'search-box lane-note';
+                note.placeholder = 'Why this step (optional)'; note.value = s.note || '';
+                note.setAttribute('aria-label', 'Note for step ' + (i + 1));
+                note.addEventListener('input', () => { s.note = note.value; saveLanes(); });
+                const tools = document.createElement('div'); tools.className = 'lane-tools';
+                const mk = (txt, label2, fn, disabled) => {
+                    const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'touch-btn';
+                    b2.innerText = txt; b2.setAttribute('aria-label', label2); b2.disabled = disabled; b2.onclick = fn; return b2;
+                };
+                tools.appendChild(mk('▲', 'Move step ' + (i + 1) + ' up', () => { [lane.steps[i - 1], lane.steps[i]] = [lane.steps[i], lane.steps[i - 1]]; saveLanes(); renderEditor(); }, i === 0));
+                tools.appendChild(mk('▼', 'Move step ' + (i + 1) + ' down', () => { [lane.steps[i + 1], lane.steps[i]] = [lane.steps[i], lane.steps[i + 1]]; saveLanes(); renderEditor(); }, i === lane.steps.length - 1));
+                tools.appendChild(mk('Remove', 'Remove step ' + (i + 1), () => { lane.steps.splice(i, 1); saveLanes(); renderEditor(); }, false));
+                li.appendChild(head); li.appendChild(note); li.appendChild(tools);
+                ol.appendChild(li);
+            });
+            box.appendChild(ol);
+            const del = document.createElement('button'); del.type = 'button'; del.className = 'touch-btn touch-full lane-delete';
+            del.innerText = 'Delete this lane';
+            del.onclick = () => { lanes.splice(activeLane, 1); activeLane = Math.max(0, Math.min(activeLane, lanes.length - 1)); saveLanes(); renderLanes(); };
+            box.appendChild(del);
+        }
+
+        function renderLanes() { renderTabs(); renderEditor(); }
+
+        function fillCategories() {
+            const sel = document.getElementById('lane-cat');
+            const current = sel.value;
+            sel.innerHTML = '';
+            categories.forEach(c => { const o = document.createElement('option'); o.value = c; o.innerText = I18n.getCategoryTitle(c); sel.appendChild(o); });
+            if (current) sel.value = current;
+            fillValues();
+        }
+        function fillValues() {
+            const cat = document.getElementById('lane-cat').value;
+            const sel = document.getElementById('lane-value');
+            sel.innerHTML = '';
+            (categoryValues[cat] || []).forEach(v => { const o = document.createElement('option'); o.value = v; o.innerText = valueLabel(cat, v); sel.appendChild(o); });
+        }
+
+        function initPaths() {
+            fillCategories();
+            renderLanes();
+            document.getElementById('lane-cat').addEventListener('change', fillValues);
+            document.getElementById('lane-add-lane').addEventListener('click', () => {
+                lanes.push({ name: '', steps: [] });
+                activeLane = lanes.length - 1; saveLanes(); renderLanes();
+                document.getElementById('lane-editor').querySelector('input').focus();
+            });
+            document.getElementById('lane-add-step').addEventListener('click', () => {
+                if (!lanes.length) { lanes.push({ name: '', steps: [] }); activeLane = 0; }
+                const cat = document.getElementById('lane-cat').value;
+                const id = document.getElementById('lane-value').value;
+                if (!categoryValues[cat] || !categoryValues[cat].includes(id)) return;
+                lanes[activeLane].steps.push({ cat, id, note: '' });
+                saveLanes(); renderLanes();
+            });
+        }
+
+        // ---- combined export: lanes side by side, values listed below ----
+        function exportCustomAll() {
+            if (!lanes.length) { alert('Add a lane first.'); return; }
+            const name = (document.getElementById('doc-name').value || '').trim() || 'Ideal government';
+            const summary = (document.getElementById('doc-summary').value || '').trim();
+            const W = 1600, PAD = 72, GAP = 28, bg = '#16181c', ink = '#f2f2f2', dim = '#9aa0a6', rule = '#2c3036', accent = '#c9b26b';
+            const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+            const m = document.createElement('canvas').getContext('2d');
+            const wrap = (text, font, maxW) => {
+                m.font = font; const out = []; let line = '';
+                String(text).split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (m.measureText(t).width > maxW) { if (line) out.push(line); line = w; } else line = t; });
+                if (line) out.push(line);
+                return out;
+            };
+            const totalSteps = lanes.reduce((s, l) => s + l.steps.length, 0);
+            const stepFont = totalSteps > 14 ? 22 : 26;
+            const cols = Math.min(lanes.length, 4);
+            const laneW = (W - PAD * 2 - (cols - 1) * GAP) / cols;
+            // lay out each lane
+            const laid = lanes.map(lane => {
+                const items = [];
+                const nameLines = wrap(lane.name || 'Lane', `800 28px ${FONT}`, laneW - 40);
+                let h = 24 + nameLines.length * 36 + 14;
+                if (lane.steps.length > 1) {
+                    const route = 'From ' + valueLabel(lane.steps[0].cat, lane.steps[0].id) + ' to ' + valueLabel(lane.steps[lane.steps.length - 1].cat, lane.steps[lane.steps.length - 1].id);
+                    const rl = wrap(route, `400 22px ${FONT}`, laneW - 40); h += rl.length * 30 + 12;
+                    items.push({ kind: 'route', lines: rl });
+                }
+                lane.steps.forEach((s, i) => {
+                    const role = i === 0 ? 'START' : (i === lane.steps.length - 1 && lane.steps.length > 1 ? 'DESTINATION' : 'STEP ' + (i + 1));
+                    const nm = wrap(valueLabel(s.cat, s.id), `700 ${stepFont}px ${FONT}`, laneW - 56);
+                    const nt = s.note ? wrap(s.note, `400 20px ${FONT}`, laneW - 56) : [];
+                    const bh = 30 + nm.length * (stepFont + 8) + nt.length * 28 + 22;
+                    items.push({ kind: 'step', role, nm, nt, h: bh, first: i === 0, last: i === lane.steps.length - 1 });
+                    h += bh + 12;
+                });
+                return { name: nameLines, items, h: h + 20 };
+            });
+            // rows of up to four lanes
+            const rows = [];
+            for (let i = 0; i < laid.length; i += cols) rows.push(laid.slice(i, i + cols));
+            const laneHeight = rows.map(r => Math.max(...r.map(l => l.h)));
+            // values section
+            const valueBlocks = [];
+            const nameLines = wrap(name, `800 60px ${FONT}`, W - PAD * 2);
+            const sumLines = summary ? wrap(summary, `400 26px ${FONT}`, W - PAD * 2) : [];
+            let H = PAD + 30 + 22 + nameLines.length * 68 + 12;
+            if (sumLines.length) H += sumLines.length * 36 + 14;
+            H += 30 + laneHeight.reduce((s, h) => s + h + 24, 0);
+            if (valueBlocks.length) { H += 40; valueBlocks.forEach(b => { H += 30 + b.lines.length * 34 + 22; }); }
+            H += 60 + PAD;
+            const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = Math.min(16000, H);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic';
+            let y = PAD;
+            ctx.fillStyle = dim; ctx.font = `700 22px ${FONT}`; ctx.fillText('NeoBetterValues  ·  v2.1', PAD, y + 22); y += 52;
+            ctx.fillStyle = ink; ctx.font = `800 60px ${FONT}`; nameLines.forEach((l, i) => ctx.fillText(l, PAD, y + 50 + i * 68)); y += nameLines.length * 68 + 12;
+            if (sumLines.length) { ctx.fillStyle = dim; ctx.font = `400 26px ${FONT}`; sumLines.forEach((l, i) => ctx.fillText(l, PAD, y + 26 + i * 36)); y += sumLines.length * 36 + 14; }
+            ctx.fillStyle = rule; ctx.fillRect(PAD, y, W - PAD * 2, 2); y += 30;
+            rows.forEach((row, ri) => {
+                row.forEach((lane, ci) => {
+                    const x0 = PAD + ci * (laneW + GAP);
+                    let ly = y;
+                    ctx.fillStyle = accent; ctx.font = `800 28px ${FONT}`;
+                    lane.name.forEach((l, k) => ctx.fillText(l, x0, ly + 28 + k * 36)); ly += 24 + lane.name.length * 36 + 14;
+                    lane.items.forEach(it => {
+                        if (it.kind === 'route') {
+                            ctx.fillStyle = dim; ctx.font = `400 22px ${FONT}`;
+                            it.lines.forEach((l, k) => ctx.fillText(l, x0, ly + 22 + k * 30)); ly += it.lines.length * 30 + 12;
+                            return;
+                        }
+                        ctx.fillStyle = '#1f2227';
+                        ctx.fillRect(x0, ly, laneW, it.h);
+                        ctx.fillStyle = it.first || it.last ? accent : dim; ctx.font = `700 18px ${FONT}`;
+                        ctx.fillText(it.role, x0 + 20, ly + 26);
+                        ctx.fillStyle = ink; ctx.font = `700 ${stepFont}px ${FONT}`;
+                        it.nm.forEach((l, k) => ctx.fillText(l, x0 + 20, ly + 62 + k * (stepFont + 8)));
+                        ctx.fillStyle = dim; ctx.font = `400 20px ${FONT}`;
+                        const ny = ly + 62 + it.nm.length * (stepFont + 8);
+                        it.nt.forEach((l, k) => ctx.fillText(l, x0 + 20, ny + k * 28));
+                        ly += it.h + 12;
+                    });
+                });
+                y += laneHeight[ri] + 24;
+            });
+            if (valueBlocks.length) {
+                ctx.fillStyle = rule; ctx.fillRect(PAD, y, W - PAD * 2, 2); y += 36;
+                valueBlocks.forEach(b => {
+                    ctx.fillStyle = dim; ctx.font = `700 20px ${FONT}`; ctx.fillText(b.cat.toUpperCase(), PAD, y + 22); y += 30;
+                    ctx.fillStyle = ink; ctx.font = `400 24px ${FONT}`; b.lines.forEach((l, k) => ctx.fillText(l, PAD, y + 22 + k * 34)); y += b.lines.length * 34 + 22;
+                });
+            }
+            const url = location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, 'index.html') : 'index.html';
+            ctx.fillStyle = dim; ctx.font = `400 22px ${FONT}`; ctx.fillText(url, PAD, H - PAD / 2);
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = (name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'ideal-government') + '.png';
+            document.body.appendChild(a); a.click(); a.remove();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPaths();
+            const name = document.getElementById('doc-name');
+            name.value = localStorage.getItem('doctrineName') || '';
+            name.addEventListener('input', () => localStorage.setItem('doctrineName', name.value));
+            const sum = document.getElementById('doc-summary');
+            sum.value = localStorage.getItem('doctrineSummary') || '';
+            sum.addEventListener('input', () => localStorage.setItem('doctrineSummary', sum.value));
+        });
+    </script>
+</body>
+</html>

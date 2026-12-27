@@ -349,3 +349,10 @@ Added since then:
 
 ## Version 2.1
 - The version label is 2.1 everywhere the site shows one, including exports.
+
+## Paths on mobile (v2.1)
+- The paths panel is easier to use on a phone: lanes appear as tabs with one lane shown at a time, steps are picked from a short category menu and value menu, and each step has larger Up, Down and Remove buttons.
+
+## Features separated (v2.1)
+- Custom results is values only again. Its paths panel and summary box are removed, and its export is the value image.
+- The Doctrine builder is a separate page again, linked from the menu. It holds the lanes, a name, a summary, and the side-by-side export.

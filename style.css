@@ -1474,3 +1474,28 @@ button.menu-primary-alt:hover {
 .lane-add { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
 .lane-add select { flex: 1 1 240px; }
 .doc-summary { width: 100%; max-width: 720px; box-sizing: border-box; margin: 8px auto; resize: vertical; font-family: inherit; display: block; }
+
+/* paths: mobile-friendly lanes */
+.touch-btn { min-height: 44px; min-width: 44px; padding: 10px 14px; }
+.touch-full { width: 100%; margin-top: 12px; }
+.lane-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
+.lane-tab { flex: 0 0 auto; white-space: nowrap; }
+.lane-tab[aria-selected="true"] { background: var(--text-primary); color: var(--bg-color); }
+.lane-editor { display: flex; flex-direction: column; gap: 10px; }
+.lane-name { font-weight: 700; font-size: 1rem; }
+.lane-steps { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.lane-step { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; background: var(--bg-color); }
+.lane-step-name { font-weight: 700; line-height: 1.35; }
+.lane-step-cat { font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+.lane-note { margin: 10px 0 0; font-size: 0.92rem; }
+.lane-tools { display: flex; gap: 8px; margin-top: 10px; }
+.lane-tools button { flex: 1; }
+.lane-tools button:disabled { opacity: 0.35; }
+.lane-delete { margin-top: 6px; }
+.step-add { display: flex; flex-direction: column; gap: 6px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--card-border); }
+.step-add .search-box { width: 100%; margin: 0; }
+.step-label { font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.step-add .touch-btn { margin-top: 6px; }
+@media (max-width: 480px) { .paths-panel { margin: 10px 0; padding: 4px 12px; } }
+
+.lane-step .search-box, .lane-editor .search-box { box-sizing: border-box; width: 100%; max-width: 100%; margin: 0; }

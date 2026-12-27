@@ -22,19 +22,8 @@
                 <p class="custom-subtitle" data-i18n="customResults">Custom results</p>
                 <p class="multi-hint" data-i18n="multiHint">Pick as many values as you like in each category. Click a chosen value again to remove it.</p>
                 <input id="custom-name" class="search-box name-box" type="text" maxlength="60" placeholder="Name your ideology" aria-label="Name your ideology">
-                <textarea id="custom-summary" class="search-box doc-summary" maxlength="400" rows="2" placeholder="A short summary (optional)" aria-label="Summary"></textarea>
                 <button id="save-ideology" type="button">Save to my ideologies</button>
                 <p id="save-note" class="compare-summary" aria-live="polite"></p>
-                <details class="paths-panel" id="paths-panel">
-                    <summary class="custom-section-title">Paths <span id="paths-count"></span></summary>
-                    <p class="multi-hint">Add lanes, one for each track of government. Each lane is a path from a starting value to a destination. The lanes export side by side.</p>
-                    <div id="lanes"></div>
-                    <div class="lane-add">
-                        <select id="lane-value" class="search-box" aria-label="Value to add to the chosen lane"></select>
-                        <button type="button" id="lane-add-step">Add step to lane</button>
-                        <button type="button" id="lane-add-lane">Add lane</button>
-                    </div>
-                </details>
                 <div id="results-container"></div>
             </div>
 
@@ -43,7 +32,7 @@
                 <div id="secondary-label"></div>
 
                 <div id="buttons" style="margin-top: 30px;">
-                    <button type="button" onclick="exportCustomAll()" data-i18n="exportImage">Save as image</button>
+                    <button type="button" onclick="NBV.exportImage(customResults)" data-i18n="exportImage">Save as image</button>
                     <button type="button" onclick="NBV.copyShareLink(customResults, this)" data-i18n="copyShareLink">Copy share link</button>
                     <button type="button" onclick="resetCustomResults()" data-i18n="reset">Reset</button>
                     <button type="button" onclick="location.href='index.html'" data-i18n="backToMenu">Back to menu</button>
@@ -307,196 +296,7 @@
             }
         });
 
-        // ---- Paths: lanes, each a route from a starting value to a destination ----
-        let lanes = JSON.parse(localStorage.getItem('customLanes') || '[]');
-        let activeLane = 0;
-        const saveLanes = () => localStorage.setItem('customLanes', JSON.stringify(lanes));
-        const valueLabel = (cat, id) => I18n.getValueName(cat, id) || id;
-
-        function renderLanes() {
-            const box = document.getElementById('lanes');
-            box.innerHTML = '';
-            document.getElementById('paths-count').innerText = lanes.length ? '(' + lanes.length + ')' : '';
-            lanes.forEach((lane, li) => {
-                const card = document.createElement('div');
-                card.className = 'lane' + (li === activeLane ? ' lane-active' : '');
-                const head = document.createElement('div');
-                head.className = 'lane-head';
-                const name = document.createElement('input');
-                name.type = 'text'; name.maxLength = 40; name.className = 'lane-name';
-                name.value = lane.name; name.placeholder = 'Lane name';
-                name.setAttribute('aria-label', 'Lane name');
-                name.addEventListener('input', () => { lane.name = name.value; saveLanes(); });
-                name.addEventListener('focus', () => { activeLane = li; });
-                const rm = document.createElement('button'); rm.type = 'button'; rm.innerText = 'Remove lane';
-                rm.onclick = () => { lanes.splice(li, 1); activeLane = Math.max(0, Math.min(activeLane, lanes.length - 1)); saveLanes(); renderLanes(); };
-                head.appendChild(name); head.appendChild(rm);
-                card.appendChild(head);
-                const ol = document.createElement('ol'); ol.className = 'lane-steps';
-                lane.steps.forEach((s, i) => {
-                    const row = document.createElement('li');
-                    row.className = 'lane-step';
-                    const label = document.createElement('span');
-                    label.className = 'lane-label';
-                    label.innerText = (i === 0 ? 'Start: ' : (i === lane.steps.length - 1 ? 'Destination: ' : (i + 1) + '. ')) + valueLabel(s.cat, s.id);
-                    const note = document.createElement('input');
-                    note.type = 'text'; note.maxLength = 120; note.className = 'path-note';
-                    note.placeholder = 'Why this step (optional)'; note.value = s.note || '';
-                    note.setAttribute('aria-label', 'Note for step ' + (i + 1));
-                    note.addEventListener('input', () => { s.note = note.value; saveLanes(); });
-                    const up = document.createElement('button'); up.type = 'button'; up.innerText = 'Up'; up.disabled = i === 0;
-                    up.onclick = () => { [lane.steps[i - 1], lane.steps[i]] = [lane.steps[i], lane.steps[i - 1]]; saveLanes(); renderLanes(); };
-                    const down = document.createElement('button'); down.type = 'button'; down.innerText = 'Down'; down.disabled = i === lane.steps.length - 1;
-                    down.onclick = () => { [lane.steps[i + 1], lane.steps[i]] = [lane.steps[i], lane.steps[i + 1]]; saveLanes(); renderLanes(); };
-                    const del = document.createElement('button'); del.type = 'button'; del.innerText = 'Remove';
-                    del.onclick = () => { lane.steps.splice(i, 1); saveLanes(); renderLanes(); };
-                    const tools = document.createElement('div'); tools.className = 'path-tools';
-                    tools.appendChild(up); tools.appendChild(down); tools.appendChild(del);
-                    row.appendChild(label); row.appendChild(note); row.appendChild(tools);
-                    ol.appendChild(row);
-                });
-                if (!lane.steps.length) { const li2 = document.createElement('li'); li2.className = 'compare-summary'; li2.innerText = 'No steps yet. Choose a value below and add it to this lane.'; ol.appendChild(li2); }
-                card.appendChild(ol);
-                box.appendChild(card);
-            });
-            if (!lanes.length) { const p = document.createElement('p'); p.className = 'compare-summary'; p.innerText = 'No lanes yet.'; box.appendChild(p); }
-            fillLaneValues();
-        }
-
-        function fillLaneValues() {
-            const sel = document.getElementById('lane-value');
-            const current = sel.value;
-            sel.innerHTML = '';
-            categories.forEach(c => {
-                const og = document.createElement('optgroup'); og.label = I18n.getCategoryTitle(c);
-                (categoryValues[c] || []).forEach(v => {
-                    const o = document.createElement('option'); o.value = c + '|' + v; o.innerText = valueLabel(c, v); og.appendChild(o);
-                });
-                sel.appendChild(og);
-            });
-            if (current) sel.value = current;
-        }
-
-        // ---- combined export: lanes side by side, values listed below ----
-        function exportCustomAll() {
-            if (!lanes.length) { NBV.exportImage(customResults); return; }
-            const name = (document.getElementById('custom-name').value || '').trim() || 'Ideal government';
-            const summary = (document.getElementById('custom-summary').value || '').trim();
-            const W = 1600, PAD = 72, GAP = 28, bg = '#16181c', ink = '#f2f2f2', dim = '#9aa0a6', rule = '#2c3036', accent = '#c9b26b';
-            const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
-            const m = document.createElement('canvas').getContext('2d');
-            const wrap = (text, font, maxW) => {
-                m.font = font; const out = []; let line = '';
-                String(text).split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (m.measureText(t).width > maxW) { if (line) out.push(line); line = w; } else line = t; });
-                if (line) out.push(line);
-                return out;
-            };
-            const totalSteps = lanes.reduce((s, l) => s + l.steps.length, 0);
-            const stepFont = totalSteps > 14 ? 22 : 26;
-            const cols = Math.min(lanes.length, 4);
-            const laneW = (W - PAD * 2 - (cols - 1) * GAP) / cols;
-            // lay out each lane
-            const laid = lanes.map(lane => {
-                const items = [];
-                const nameLines = wrap(lane.name || 'Lane', `800 28px ${FONT}`, laneW - 40);
-                let h = 24 + nameLines.length * 36 + 14;
-                if (lane.steps.length > 1) {
-                    const route = 'From ' + valueLabel(lane.steps[0].cat, lane.steps[0].id) + ' to ' + valueLabel(lane.steps[lane.steps.length - 1].cat, lane.steps[lane.steps.length - 1].id);
-                    const rl = wrap(route, `400 22px ${FONT}`, laneW - 40); h += rl.length * 30 + 12;
-                    items.push({ kind: 'route', lines: rl });
-                }
-                lane.steps.forEach((s, i) => {
-                    const role = i === 0 ? 'START' : (i === lane.steps.length - 1 && lane.steps.length > 1 ? 'DESTINATION' : 'STEP ' + (i + 1));
-                    const nm = wrap(valueLabel(s.cat, s.id), `700 ${stepFont}px ${FONT}`, laneW - 56);
-                    const nt = s.note ? wrap(s.note, `400 20px ${FONT}`, laneW - 56) : [];
-                    const bh = 30 + nm.length * (stepFont + 8) + nt.length * 28 + 22;
-                    items.push({ kind: 'step', role, nm, nt, h: bh, first: i === 0, last: i === lane.steps.length - 1 });
-                    h += bh + 12;
-                });
-                return { name: nameLines, items, h: h + 20 };
-            });
-            // rows of up to four lanes
-            const rows = [];
-            for (let i = 0; i < laid.length; i += cols) rows.push(laid.slice(i, i + cols));
-            const laneHeight = rows.map(r => Math.max(...r.map(l => l.h)));
-            // values section
-            const valueBlocks = categories.filter(c => customResults[c] && customResults[c].length).map(c => ({
-                cat: I18n.getCategoryTitle(c),
-                lines: wrap(customResults[c].map(v => valueLabel(c, v)).join('  ·  '), `400 24px ${FONT}`, W - PAD * 2)
-            }));
-            const nameLines = wrap(name, `800 60px ${FONT}`, W - PAD * 2);
-            const sumLines = summary ? wrap(summary, `400 26px ${FONT}`, W - PAD * 2) : [];
-            let H = PAD + 30 + 22 + nameLines.length * 68 + 12;
-            if (sumLines.length) H += sumLines.length * 36 + 14;
-            H += 30 + laneHeight.reduce((s, h) => s + h + 24, 0);
-            if (valueBlocks.length) { H += 40; valueBlocks.forEach(b => { H += 30 + b.lines.length * 34 + 22; }); }
-            H += 60 + PAD;
-            const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = Math.min(16000, H);
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic';
-            let y = PAD;
-            ctx.fillStyle = dim; ctx.font = `700 22px ${FONT}`; ctx.fillText('NeoBetterValues  ·  v2.1', PAD, y + 22); y += 52;
-            ctx.fillStyle = ink; ctx.font = `800 60px ${FONT}`; nameLines.forEach((l, i) => ctx.fillText(l, PAD, y + 50 + i * 68)); y += nameLines.length * 68 + 12;
-            if (sumLines.length) { ctx.fillStyle = dim; ctx.font = `400 26px ${FONT}`; sumLines.forEach((l, i) => ctx.fillText(l, PAD, y + 26 + i * 36)); y += sumLines.length * 36 + 14; }
-            ctx.fillStyle = rule; ctx.fillRect(PAD, y, W - PAD * 2, 2); y += 30;
-            rows.forEach((row, ri) => {
-                row.forEach((lane, ci) => {
-                    const x0 = PAD + ci * (laneW + GAP);
-                    let ly = y;
-                    ctx.fillStyle = accent; ctx.font = `800 28px ${FONT}`;
-                    lane.name.forEach((l, k) => ctx.fillText(l, x0, ly + 28 + k * 36)); ly += 24 + lane.name.length * 36 + 14;
-                    lane.items.forEach(it => {
-                        if (it.kind === 'route') {
-                            ctx.fillStyle = dim; ctx.font = `400 22px ${FONT}`;
-                            it.lines.forEach((l, k) => ctx.fillText(l, x0, ly + 22 + k * 30)); ly += it.lines.length * 30 + 12;
-                            return;
-                        }
-                        ctx.fillStyle = '#1f2227';
-                        ctx.fillRect(x0, ly, laneW, it.h);
-                        ctx.fillStyle = it.first || it.last ? accent : dim; ctx.font = `700 18px ${FONT}`;
-                        ctx.fillText(it.role, x0 + 20, ly + 26);
-                        ctx.fillStyle = ink; ctx.font = `700 ${stepFont}px ${FONT}`;
-                        it.nm.forEach((l, k) => ctx.fillText(l, x0 + 20, ly + 62 + k * (stepFont + 8)));
-                        ctx.fillStyle = dim; ctx.font = `400 20px ${FONT}`;
-                        const ny = ly + 62 + it.nm.length * (stepFont + 8);
-                        it.nt.forEach((l, k) => ctx.fillText(l, x0 + 20, ny + k * 28));
-                        ly += it.h + 12;
-                    });
-                });
-                y += laneHeight[ri] + 24;
-            });
-            if (valueBlocks.length) {
-                ctx.fillStyle = rule; ctx.fillRect(PAD, y, W - PAD * 2, 2); y += 36;
-                valueBlocks.forEach(b => {
-                    ctx.fillStyle = dim; ctx.font = `700 20px ${FONT}`; ctx.fillText(b.cat.toUpperCase(), PAD, y + 22); y += 30;
-                    ctx.fillStyle = ink; ctx.font = `400 24px ${FONT}`; b.lines.forEach((l, k) => ctx.fillText(l, PAD, y + 22 + k * 34)); y += b.lines.length * 34 + 22;
-                });
-            }
-            const url = location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, 'index.html') : 'index.html';
-            ctx.fillStyle = dim; ctx.font = `400 22px ${FONT}`; ctx.fillText(url, PAD, H - PAD / 2);
-            const a = document.createElement('a');
-            a.href = canvas.toDataURL('image/png');
-            a.download = (name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'ideal-government') + '.png';
-            document.body.appendChild(a); a.click(); a.remove();
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
-            fillLaneValues();
-            renderLanes();
-            const sum = document.getElementById('custom-summary');
-            sum.value = localStorage.getItem('customSummary') || '';
-            sum.addEventListener('input', () => localStorage.setItem('customSummary', sum.value));
-            document.getElementById('lane-add-lane').addEventListener('click', () => {
-                lanes.push({ name: 'Lane ' + (lanes.length + 1), steps: [] });
-                activeLane = lanes.length - 1; saveLanes(); renderLanes();
-            });
-            document.getElementById('lane-add-step').addEventListener('click', () => {
-                if (!lanes.length) { lanes.push({ name: 'Lane 1', steps: [] }); activeLane = 0; }
-                const [cat, id] = document.getElementById('lane-value').value.split('|');
-                if (!categoryValues[cat] || !categoryValues[cat].includes(id)) return;
-                lanes[activeLane].steps.push({ cat, id, note: '' });
-                saveLanes(); renderLanes();
-            });
         });
     </script>
     <script src="xmas.js"></script>
