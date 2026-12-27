@@ -2206,7 +2206,7 @@ const ideologies = {
     "Council Communism": {
         group: "Marxist",
         color: "#740909ff",
-        economics: ["free_socialism", "communization"],
+        economics: ["free_socialism", "communization", "council_planning"],
         resource_management: "collective_distribution",
         culture: "social_progressivism",
         authority: "councilism",
@@ -4005,7 +4005,7 @@ const ideologies = {
     "Autonomism": {
         group: "Left-Libertarian",
         color: "#63762cff",
-        economics: "communization",
+        economics: ["communization", "council_planning"],
         resource_management: "collective_distribution",
         culture: ["progressivism", "postmodernism"],
         authority: ["councilism", "anarchism"],
@@ -4023,7 +4023,8 @@ const ideologies = {
         social_control: "permissivism",
         philosophical_values: "hegelianism",
         ethical_values: "individualism",
-        praxis_ideologies: "spontaneous_insurrection"
+        praxis_ideologies: "spontaneous_insurrection",
+        economics: "council_planning"
     },
     "Zapatismo": {
         group: "Left-Libertarian",
@@ -6201,6 +6202,7 @@ const iconSources = {
 // NeoBetterValues icon handling. Raster artwork is used where supplied.
 // New-category icons remain N/A until an actual icon has been supplied and confirmed.
 const valueIconExtensions = {
+    "council_planning": "jpg",
     proprietary_corporatism: "png",
     dual_power: "png",
     spontaneous_insurrection: "png",

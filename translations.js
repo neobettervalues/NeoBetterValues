@@ -409,7 +409,7 @@ const TRANSLATIONS = {
             "Dixieland Separatism": "A movement seeking independence, or a much greater degree of self-government, for a southern region of a larger state, grounded in regional identity and grievance over central policy.",
             austrian_economics: "Economic thought that emphasises subjective value, entrepreneurship and the limits of central planning, associated with Menger, Mises and Hayek.",
             modern_monetary_theory: "The view that a government that issues its own currency is not financially constrained in the way a household is, so spending is limited by inflation rather than by revenue.",
-            council_planning: "Economic coordination by elected workers' and citizens' councils that plan production and distribution.",
+            council_planning: "Council communist economics: workers' councils run production under a labour-voucher exchange during the socialist phase of the communist mode of production.",
             cyber_council_planning: "Economic coordination by councils that use computer networks to gather information and plan production in real time.",
             command_economy: "An economy in which the state sets output, prices and allocation through central plans rather than through markets.",
             organic_state: "A conception of the state as a living whole, in which each part, such as class, estate or region, has a defined function within the body politic.",

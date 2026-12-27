@@ -361,3 +361,8 @@ Added since then:
 - A short numbered guide at the top of the Doctrine builder, a Load an example button, and a lane ready from the start.
 - The Add button names the lane it adds to. Export stays disabled until there is at least one step.
 - Name and summary fields are full width on phones.
+
+## Council planning (v2.1)
+- Council planning uses the supplied symbol as its icon (red and black wheel with a star).
+- Council planning is held by Situationism, Council Communism and Autonomism.
+- Its description now reads: council communist economics, with workers' councils running production under a labour-voucher exchange during the socialist phase of the communist mode of production.
