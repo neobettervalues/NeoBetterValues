@@ -71,6 +71,46 @@
           "ru": "Continuous, ever-growing consumption is the main source of identity and purpose",
           "de": "Continuous, ever-growing consumption is the main source of identity and purpose",
           "es": "Continuous, ever-growing consumption is the main source of identity and purpose"
+        },
+        {
+          "next": "austrian_economics",
+          "en": "Austrian economics",
+          "uk": "Austrian economics",
+          "ru": "Austrian economics",
+          "de": "Austrian economics",
+          "es": "Austrian economics"
+        },
+        {
+          "next": "modern_monetary_theory",
+          "en": "Modern Monetary Theory",
+          "uk": "Modern Monetary Theory",
+          "ru": "Modern Monetary Theory",
+          "de": "Modern Monetary Theory",
+          "es": "Modern Monetary Theory"
+        },
+        {
+          "next": "council_planning",
+          "en": "Council planning",
+          "uk": "Council planning",
+          "ru": "Council planning",
+          "de": "Council planning",
+          "es": "Council planning"
+        },
+        {
+          "next": "cyber_council_planning",
+          "en": "Cyber-council planning",
+          "uk": "Cyber-council planning",
+          "ru": "Cyber-council planning",
+          "de": "Cyber-council planning",
+          "es": "Cyber-council planning"
+        },
+        {
+          "next": "command_economy",
+          "en": "Command economy",
+          "uk": "Command economy",
+          "ru": "Command economy",
+          "de": "Command economy",
+          "es": "Command economy"
         }
       ]
     },
@@ -1560,6 +1600,14 @@
           "ru": "A leader is chosen in an election but then holds extraordinary powers for a set term",
           "de": "A leader is chosen in an election but then holds extraordinary powers for a set term",
           "es": "A leader is chosen in an election but then holds extraordinary powers for a set term"
+        },
+        {
+          "next": "organic_state",
+          "en": "Organic state",
+          "uk": "Organic state",
+          "ru": "Organic state",
+          "de": "Organic state",
+          "es": "Organic state"
         }
       ]
     },

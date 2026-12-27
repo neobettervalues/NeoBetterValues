@@ -574,7 +574,7 @@ const ideologies = {
         foreign: "Non_Interventionism",
         social_control: "permissivism"
     },
-    "Eneasism": {
+    "National Reedification": {
         group: "Third Position",
         color: "#1e4638",
         economics: ["dirigisme", "state_capitalism", "slavery_system"],
@@ -3883,7 +3883,7 @@ const ideologies = {
     "Austrian Economics": {
         group: "Right-Libertarian",
         color: "#2c4976ff",
-        economics: ["laissez_faire", "slavery_system"],
+        economics: ["laissez_faire", "slavery_system", "austrian_economics"],
         resource_management: "flat_taxation",
         culture: "conservative_liberalism",
         authority: "minarchism",
@@ -5062,7 +5062,7 @@ const ideologies = {
         praxis_ideologies: "mass_party_building"
     },
 
-    /* ideologies that tie the nationalism and other newer values to a position (v2.0) */
+    /* ideologies that tie the nationalism and other newer values to a position (v2.1) */
     "Kleptocratic Patronage": {
         group: "Dystopian",
         color: "#76392cff",
@@ -5219,6 +5219,22 @@ const ideologies = {
         philosophical_values: "transcendentalism",
         praxis_ideologies: "acceleration_strategy"
     },
+    "Poopism": {
+        group: "Dystopian",
+        color: "#765f2cff",
+        nation: "egoism",
+        technology: "transhumanism",
+        authority: ["anarcho_monarchism", "absolute"],
+        economics: "slavery_system"
+    },
+
+    "Dixieland Separatism": {
+        group: "Centrist",
+        color: "#2c7641ff",
+        nation: "regional_nationalism",
+        territorial_organization: "confederalism",
+        authority: "referendum_democracy"
+    }
 };
 /*
 "": {
@@ -5390,7 +5406,7 @@ const philosophicalSchoolAssociations = {
     "Effective Accelerationism": ["positivism"],
     "Ego-Communism": ["nietzscheanism", "solipsism", "stirnerism", "existentialism"],
     "Ego-Mutualism": ["nietzscheanism", "solipsism", "stirnerism", "existentialism"],
-    "Eneasism": ["actual_idealism"],
+    "National Reedification": ["actual_idealism"],
     "Eurocommunism": ["hegelianism", "dialectical_materialism"],
     "Evolianism": ["nietzscheanism", "platonism", "fatalism", "perennialism", "gnosticism"],
     "Fabian Socialism": ["positivism", "naturalism"],
@@ -5687,7 +5703,7 @@ const praxisAssignments = {
     "Effective Accelerationism": ["acceleration_strategy"],
     "Ego-Communism": ["dual_power"],
     "Ego-Mutualism": ["counter_economics"],
-    "Eneasism": ["populist_mobilization"],
+    "National Reedification": ["populist_mobilization"],
     "Erdoganism": ["populist_mobilization"],
     "Ethnocacerismo": ["populist_mobilization"],
     "Eurocommunism": ["mass_party_building", "reformism"],
@@ -6290,7 +6306,12 @@ const addedValues = {
         "kleptocracy",
         "plutocracy",
         "technofeudalism",
-        "hyperconsumerism"
+        "hyperconsumerism",
+        "austrian_economics",
+        "modern_monetary_theory",
+        "council_planning",
+        "cyber_council_planning",
+        "command_economy"
     ],
     "resource_management": [
         "wealth_tax",
@@ -6311,7 +6332,8 @@ const addedValues = {
         "participatory_democracy",
         "kakistocracy",
         "gerontocracy",
-        "elective_dictatorship"
+        "elective_dictatorship",
+        "organic_state"
     ],
     "nation": [
         "constitutional_patriotism",
@@ -6379,7 +6401,12 @@ const addedValueGroups = {
             "kleptocracy",
             "plutocracy",
             "technofeudalism",
-            "hyperconsumerism"
+            "hyperconsumerism",
+            "austrian_economics",
+            "modern_monetary_theory",
+            "council_planning",
+            "cyber_council_planning",
+            "command_economy"
         ]
     },
     "resource_management": {
@@ -6417,7 +6444,8 @@ const addedValueGroups = {
         "divine": [
             "kakistocracy",
             "gerontocracy",
-            "elective_dictatorship"
+            "elective_dictatorship",
+            "organic_state"
         ]
     },
     "nation": {
@@ -6562,7 +6590,13 @@ const addedValueSources = {
     "economic_nationalism": "https://en.wikipedia.org/wiki/Economic_nationalism",
     "state_nationalism": "https://en.wikipedia.org/wiki/Nationalism",
     "heritage_nationalism": "https://en.wikipedia.org/wiki/Cultural_heritage",
-    "green_nationalism": "https://en.wikipedia.org/wiki/Green_politics"
+    "green_nationalism": "https://en.wikipedia.org/wiki/Green_politics",
+    "austrian_economics": "https://en.wikipedia.org/wiki/Austrian_school",
+    "modern_monetary_theory": "https://en.wikipedia.org/wiki/Modern_monetary_theory",
+    "council_planning": "https://en.wikipedia.org/wiki/Council_communism",
+    "cyber_council_planning": "https://en.wikipedia.org/wiki/Project_Cybersyn",
+    "command_economy": "https://en.wikipedia.org/wiki/Planned_economy",
+    "organic_state": "https://en.wikipedia.org/wiki/Organic_state"
 };
 
 const addedValueAssociations = {

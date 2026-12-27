@@ -321,3 +321,31 @@ Added since then:
 
 ## Opposites (v2.0)
 - An Opposites page: choose an ideology to see the ideologies that disagree with it most, with the percentage of compared dimensions where their positions conflict (the same incompatibility rule as the clash list). Its layout matches Lineage, and it is linked from the Ideologies page.
+
+## Ideologies, values and saved results (v2.0)
+- Added the values Austrian economics, Modern Monetary Theory, Council planning, Cyber-council planning, Command economy and Organic state, each with an icon. Austrian Economics now holds the Austrian economics value.
+- Added the ideology Poopism.
+- Renamed Eneasism to National Reedification.
+- Custom results can be saved to My ideologies with a name. The Ideologies page lists saved ideologies, with Open and Delete.
+- The Ideologies page groups its explore links into one Explore panel, with Surprise me beneath it.
+
+## Southern Separatism (v2.0)
+- Added the ideology Southern Separatism: regional separatism for a southern region of a larger state, using regional nationalism, confederal organisation and referendum democracy.
+
+## Doctrine builder and Dixieland Separatism (v2.0)
+- Renamed Southern Separatism to Dixieland Separatism.
+- New Doctrine builder, linked from the menu. Name a doctrine, add an optional summary, and choose values by category. A live preview lists the positions and the closest existing ideologies (compared on at least three dimensions). Save to My ideologies, or export a clean image with the title, summary, values, closest ideologies and the site address.
+
+## Doctrine paths (v2.0)
+- The Doctrine builder has two modes. Positions works as before. Path lets you choose a starting point, add steps in order, reorder or remove them, and add an optional note to each step. The last step is the destination.
+- Path exports as a clean vertical timeline: start, steps and destination, with notes and the site address.
+- A Load example button sets up the path from corporatism through social corporatism and syndicalism to participatory economics.
+- Paths are exported as images only; they are not saved to My ideologies.
+
+## Custom mode with paths (v2.0)
+- The Doctrine builder is merged into Custom results. Custom results now has a Paths panel: add lanes (one per track of government), name each lane, and add steps from any category. The first step is the start and the last is the destination.
+- Custom results has a summary box. The export combines the name, summary, lanes and chosen values: lanes sit side by side, up to four per row, with the values listed below.
+- The separate Doctrine builder page now forwards to Custom results, and its menu card is removed.
+
+## Version 2.1
+- The version label is 2.1 everywhere the site shows one, including exports.

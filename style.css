@@ -1416,3 +1416,61 @@ button.menu-primary-alt:hover {
 .opp-percent { color: var(--accent-primary); font-weight: 800; font-size: 0.9rem; }
 .lineage-list li { display: flex; justify-content: space-between; gap: 12px; }
 @media (max-width: 760px) { .lineage-grid-two { grid-template-columns: 1fr; } }
+
+/* ideologies page: explore panel and my ideologies */
+.explore-panel { max-width: 520px; margin: 16px auto; border: 1px solid var(--card-border); border-radius: 14px; background-color: var(--card-bg); padding: 4px 16px; }
+.explore-panel summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: var(--text-primary); text-align: center; }
+.explore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 0 16px; }
+.explore-grid a { display: block; padding: 12px; text-align: center; border: 1px solid var(--card-border); border-radius: 10px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.my-ideologies { max-width: 620px; margin: 22px auto; }
+.my-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.my-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--card-border); }
+.my-name { flex: 1; font-weight: 700; }
+.my-meta { color: var(--text-dim); font-size: 0.88rem; }
+#save-ideology { margin: 10px auto; display: block; }
+@media (max-width: 480px) { .explore-grid { grid-template-columns: 1fr; } }
+
+/* doctrine builder */
+.doctrine-page { max-width: 1040px; }
+.doctrine-form { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 14px auto 18px; }
+.doctrine-form .search-box { width: 100%; margin: 0; }
+.doc-summary { resize: vertical; font-family: inherit; }
+.doctrine-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+.doctrine-preview { position: sticky; top: 16px; border: 1px solid var(--card-border); border-radius: 16px; background-color: var(--card-bg); padding: 20px; }
+.doc-preview-name { margin: 0 0 6px; font-size: 1.5rem; }
+.doc-preview-summary { color: var(--text-dim); margin: 0 0 14px; line-height: 1.5; font-size: 0.95rem; }
+.doc-block { padding: 10px 0; border-bottom: 1px solid var(--card-border); }
+.doc-cat { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+.doc-vals { font-size: 0.95rem; margin-top: 4px; line-height: 1.45; }
+.doc-subhead { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 18px 0 6px; }
+.doc-near { list-style: none; padding: 0; margin: 0; font-size: 0.92rem; }
+.doc-near li { padding: 6px 0; }
+.doc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+@media (max-width: 760px) { .doctrine-layout { grid-template-columns: 1fr; } .doctrine-preview { position: static; } }
+
+/* doctrine: mode switch and path */
+.mode-switch { display: inline-flex; border: 1px solid var(--card-border); border-radius: 12px; padding: 4px; margin: 6px auto 4px; gap: 4px; }
+.mode-switch button { border: none; background: transparent; padding: 8px 18px; border-radius: 9px; font-weight: 700; color: var(--text-dim); }
+.mode-switch button[aria-selected="true"] { background: var(--text-primary); color: var(--bg-color); }
+.doctrine-page .multi-hint { min-height: 2.6em; }
+.path-steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+.path-step { padding: 12px 0; border-bottom: 1px solid var(--card-border); }
+.path-label { font-weight: 700; margin-bottom: 6px; }
+.path-note { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-primary); font-size: 0.9rem; }
+.path-tools { display: flex; gap: 6px; margin-top: 8px; }
+.path-tools button { padding: 6px 10px; font-size: 0.82rem; }
+.path-tools button:disabled { opacity: 0.35; }
+
+/* custom mode: paths (lanes) */
+.paths-panel { max-width: 760px; margin: 14px auto; border: 1px solid var(--card-border); border-radius: 14px; background-color: var(--card-bg); padding: 4px 16px; }
+.paths-panel summary { cursor: pointer; padding: 12px 0; }
+.lane { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; margin-bottom: 12px; background: var(--bg-color); }
+.lane-active { border-color: var(--accent-primary); }
+.lane-head { display: flex; gap: 8px; align-items: center; }
+.lane-name { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary); font-weight: 700; }
+.lane-steps { padding-left: 20px; margin: 10px 0 0; }
+.lane-step { margin-bottom: 10px; }
+.lane-label { display: block; font-weight: 700; margin-bottom: 4px; }
+.lane-add { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.lane-add select { flex: 1 1 240px; }
+.doc-summary { width: 100%; max-width: 720px; box-sizing: border-box; margin: 8px auto; resize: vertical; font-family: inherit; display: block; }

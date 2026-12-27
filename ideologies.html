@@ -17,7 +17,21 @@
         <p class="intro-text" data-i18n="allIdeologiesIntro">Below is a collection of all ideologies included in NeoBetterValues, divided by their political category.</p>
         
         <input id="search-box" class="search-box" type="search" autocomplete="off" aria-label="Search">
-        <div class="button-container"><button onclick="location.href='compare.html'" data-i18n="compareLink">Compare ideologies</button> <button onclick="location.href='compatibility.html'">Compatibility</button> <button onclick="location.href='thinkers.html'">Thinkers</button> <button onclick="location.href='lineage.html'">Lineage</button> <button onclick="location.href='opposites.html'">Opposites</button> <button type="button" onclick="surpriseMe()" data-i18n="surpriseMe">Surprise me</button></div>
+        <details class="explore-panel">
+            <summary>Explore</summary>
+            <div class="explore-grid">
+                <a href="compare.html">Compare ideologies</a>
+                <a href="compatibility.html">Compatibility</a>
+                <a href="thinkers.html">Thinkers</a>
+                <a href="lineage.html">Lineage</a>
+                <a href="opposites.html">Opposites</a>
+            </div>
+        </details>
+        <div class="button-container"><button onclick="surpriseMe()">Surprise me</button></div>
+        <section id="my-ideologies" class="my-ideologies" hidden>
+            <h2 class="category-title">My ideologies</h2>
+            <ul id="my-ideologies-list" class="my-list"></ul>
+        </section>
         <div id="ideologies-container"></div>
         
         <div id="buttons" style="margin-top: 40px; padding-bottom: 60px;">
@@ -110,5 +124,33 @@
         }
     </script>
     <script src="xmas.js"></script>
+<script>
+// My ideologies: custom results you saved on this device
+(function () {
+    function load() { return JSON.parse(localStorage.getItem('myIdeologies') || '[]'); }
+    function save(list) { localStorage.setItem('myIdeologies', JSON.stringify(list)); }
+    function render() {
+        const list = load();
+        const box = document.getElementById('my-ideologies');
+        const ul = document.getElementById('my-ideologies-list');
+        box.hidden = list.length === 0;
+        ul.innerHTML = '';
+        list.forEach((item, i) => {
+            const li = document.createElement('li');
+            li.className = 'my-item';
+            const name = document.createElement('span'); name.className = 'my-name'; name.innerText = item.name;
+            const meta = document.createElement('span'); meta.className = 'my-meta';
+            meta.innerText = Object.values(item.results).flat().length + ' values';
+            const open = document.createElement('button'); open.type = 'button'; open.innerText = 'Open';
+            open.onclick = () => { localStorage.setItem('customQuizResults', JSON.stringify(item.results)); localStorage.setItem('customIdeologyName', item.name); location.href = 'custom.html'; };
+            const del = document.createElement('button'); del.type = 'button'; del.innerText = 'Delete';
+            del.onclick = () => { const l = load(); l.splice(i, 1); save(l); render(); };
+            li.appendChild(name); li.appendChild(meta); li.appendChild(open); li.appendChild(del);
+            ul.appendChild(li);
+        });
+    }
+    document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
 </body>
 </html>
