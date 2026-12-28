@@ -5243,6 +5243,55 @@ const ideologies = {
         nation: "organic_nationalism",
         philosophical_values: "organicism",
         authority: "organic_state"
+    },
+
+    "PewDiePie Futurism": {
+        group: "Accelerationist",
+        color: "#76552cff",
+        economics: "corporatism",
+        resource_management: "tripartite_taxation",
+        culture: "futurism",
+        authority: "organic_state",
+        nation: "romantic_nationalism",
+        foreign: "autarky",
+        technology: "prometheanism",
+        social_control: "regimentalism",
+        territorial_organization: "centralism",
+        philosophical_values: "actual_idealism",
+        ethical_values: "honor_ethics",
+        praxis_ideologies: "spontaneous_insurrection"
+    },
+    "Erinism": {
+        group: "Socialist",
+        color: "#2c762eff",
+        economics: "proprietary_corporatism",
+        resource_management: "collective_distribution",
+        culture: "folk_traditionalism",
+        authority: "organic_state",
+        nation: "heritage_nationalism",
+        foreign: "autarky",
+        technology: "industrialism",
+        social_control: "regimentalism",
+        territorial_organization: "centralism",
+        philosophical_values: "actual_idealism",
+        ethical_values: ["ethical_statism", "honor_ethics"],
+        praxis_ideologies: "spontaneous_insurrection"
+    },
+    "Esoteric National-Socialism": {
+        group: "Third Position",
+        color: "#37762cff",
+        economics: "corporatism",
+        resource_management: ["state_enterprise_revenue", "Confiscatory_Taxation"],
+        culture: ["alternative_modernism", "perennial_traditionalism"],
+        authority: ["theocracy", "autocracy"],
+        nation: ["ethnic_nationalism", "pan_nationalism"],
+        foreign: ["irredentism", "Imperialism"],
+        technology: "agrarianism",
+        social_control: ["totalism", "natural_hierarchy"],
+        territorial_organization: "hypercentralism",
+        philosophical_values: ["nietzscheanism", "perennialism"],
+        ethical_values: "social_darwinism",
+        praxis_ideologies: ["metapolitics", "acceleration_strategy"]
     }
 };
 /*
@@ -6210,7 +6259,7 @@ const iconSources = {
 // NeoBetterValues icon handling. Raster artwork is used where supplied.
 // New-category icons remain N/A until an actual icon has been supplied and confirmed.
 const valueIconExtensions = {
-    "council_planning": "jpg",
+    "council_planning": "png",
     proprietary_corporatism: "png",
     dual_power: "png",
     spontaneous_insurrection: "png",

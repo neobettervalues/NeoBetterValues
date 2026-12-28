@@ -371,3 +371,9 @@ Added since then:
 - New values: Organicism (philosophical) and Organic nationalism (nation), each with an icon. New ideology: Organic Nationalism, which holds both and Organic state.
 - Custom results groups each category's values under sub-headings (for example Classical, Existential, Worldview), so values sit clearly together.
 - The Doctrine builder opens on an Overview: add the values that define a movement, with a short note on how each works in it, and export a clean overview image. Lanes remain available behind the Lanes switch.
+
+## Council planning icon fix (v2.1)
+- The Council planning icon is cropped to its circle with a transparent surround, so it no longer shows as an offset square.
+
+## Community ideologies (v2.1)
+- Added three community-submitted ideologies from shared results: PewDiePie Futurism, Erinism and Esoteric National-Socialism. Each is marked in its description as a community entry that describes no real movement; the last is included without endorsement.

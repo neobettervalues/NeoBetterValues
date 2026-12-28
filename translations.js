@@ -408,6 +408,9 @@ const TRANSLATIONS = {
             "ochlocracy": "Ochlocracy"
         },
         descriptions: {
+            "PewDiePie Futurism": "A community-submitted futurist ideology named after a public figure, combining futurism with corporatism, organic state and prometheanism. It is a user entry and describes no real movement or party.",
+            "Erinism": "A community-submitted ideology combining proprietary corporatism, collective distribution and folk traditionalism with ethical statism. It is a user entry and describes no real movement or party.",
+            "Esoteric National-Socialism": "A community-submitted ideology combining National-Socialist, nationalist and imperialist positions with occult and esoteric themes. It is a user entry and describes no real movement; its inclusion does not endorse it.",
             organicism: "The view that society is a living whole whose parts, like the organs of a body, each have a function, so that the health of the whole depends on those parts working properly.",
             organic_nationalism: "A national identity understood as an organic community grown from shared roots, land and tradition, rather than a contract between individuals.",
             "Organic Nationalism": "A nationalism that treats the nation as an organic community grown from shared roots, land and tradition, with each part of society serving the whole.",
