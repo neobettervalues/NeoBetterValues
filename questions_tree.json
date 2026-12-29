@@ -111,6 +111,22 @@
           "ru": "Command economy",
           "de": "Command economy",
           "es": "Command economy"
+        },
+        {
+          "next": "state_ownership_of_wealth",
+          "en": "State ownership of material wealth",
+          "uk": "State ownership of material wealth",
+          "ru": "State ownership of material wealth",
+          "de": "State ownership of material wealth",
+          "es": "State ownership of material wealth"
+        },
+        {
+          "next": "enterprise_management_committees",
+          "en": "Enterprise management committees",
+          "uk": "Enterprise management committees",
+          "ru": "Enterprise management committees",
+          "de": "Enterprise management committees",
+          "es": "Enterprise management committees"
         }
       ]
     },
@@ -925,6 +941,14 @@
           "de": "Vermögen und öffentliches Eigentum direkter besteuern oder teilen",
           "es": "Gravar o repartir la riqueza y los activos públicos de forma más directa",
           "next": "r_more"
+        },
+        {
+          "next": "single_state_bank",
+          "en": "Single state bank",
+          "uk": "Single state bank",
+          "ru": "Single state bank",
+          "de": "Single state bank",
+          "es": "Single state bank"
         }
       ]
     },
@@ -1608,6 +1632,22 @@
           "ru": "Organic state",
           "de": "Organic state",
           "es": "Organic state"
+        },
+        {
+          "next": "hierocracy",
+          "en": "Hierocracy",
+          "uk": "Hierocracy",
+          "ru": "Hierocracy",
+          "de": "Hierocracy",
+          "es": "Hierocracy"
+        },
+        {
+          "next": "appointed_councils",
+          "en": "Appointed council government",
+          "uk": "Appointed council government",
+          "ru": "Appointed council government",
+          "de": "Appointed council government",
+          "es": "Appointed council government"
         }
       ]
     },
@@ -2175,6 +2215,14 @@
           "ru": "Organic nationalism: a community grown from shared roots, land and tradition",
           "de": "Organic nationalism: a community grown from shared roots, land and tradition",
           "es": "Organic nationalism: a community grown from shared roots, land and tradition"
+        },
+        {
+          "next": "class_nationalism",
+          "en": "Class nationalism: the nation defined by class interests, with the working population at its centre",
+          "uk": "Class nationalism: the nation defined by class interests, with the working population at its centre",
+          "ru": "Class nationalism: the nation defined by class interests, with the working population at its centre",
+          "de": "Class nationalism: the nation defined by class interests, with the working population at its centre",
+          "es": "Class nationalism: the nation defined by class interests, with the working population at its centre"
         }
       ]
     },
@@ -3255,6 +3303,30 @@
           "ru": "Society is organised as firms or corporate bodies that govern their members",
           "de": "Society is organised as firms or corporate bodies that govern their members",
           "es": "Society is organised as firms or corporate bodies that govern their members"
+        },
+        {
+          "next": "education_for_production",
+          "en": "Education for productive work",
+          "uk": "Education for productive work",
+          "ru": "Education for productive work",
+          "de": "Education for productive work",
+          "es": "Education for productive work"
+        },
+        {
+          "next": "youth_labour_houses",
+          "en": "Youth labour houses",
+          "uk": "Youth labour houses",
+          "ru": "Youth labour houses",
+          "de": "Youth labour houses",
+          "es": "Youth labour houses"
+        },
+        {
+          "next": "popular_militia",
+          "en": "Popular militia",
+          "uk": "Popular militia",
+          "ru": "Popular militia",
+          "de": "Popular militia",
+          "es": "Popular militia"
         }
       ]
     },
@@ -3737,6 +3809,14 @@
           "ru": "Organicism: society as a living whole whose parts each have a function",
           "de": "Organicism: society as a living whole whose parts each have a function",
           "es": "Organicism: society as a living whole whose parts each have a function"
+        },
+        {
+          "next": "metaphysical_statism",
+          "en": "Metaphysical statism",
+          "uk": "Metaphysical statism",
+          "ru": "Metaphysical statism",
+          "de": "Metaphysical statism",
+          "es": "Metaphysical statism"
         }
       ]
     },
@@ -4537,6 +4617,14 @@
           "ru": "Society is a struggle for survival in which the strong should prevail",
           "de": "Society is a struggle for survival in which the strong should prevail",
           "es": "Society is a struggle for survival in which the strong should prevail"
+        },
+        {
+          "next": "differentiated_freedom",
+          "en": "Differentiated freedom",
+          "uk": "Differentiated freedom",
+          "ru": "Differentiated freedom",
+          "de": "Differentiated freedom",
+          "es": "Differentiated freedom"
         }
       ]
     },
@@ -4839,6 +4927,14 @@
           "de": "Indem eine frühere Ordnung wiederhergestellt wird",
           "es": "Restaurando un orden anterior",
           "next": "restorationism"
+        },
+        {
+          "next": "accelerated_collapse",
+          "en": "Accelerated collapse of the existing order",
+          "uk": "Accelerated collapse of the existing order",
+          "ru": "Accelerated collapse of the existing order",
+          "de": "Accelerated collapse of the existing order",
+          "es": "Accelerated collapse of the existing order"
         }
       ]
     },

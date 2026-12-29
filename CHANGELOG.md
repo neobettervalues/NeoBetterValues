@@ -377,3 +377,19 @@ Added since then:
 
 ## Community ideologies (v2.1)
 - Added three community-submitted ideologies from shared results: PewDiePie Futurism, Erinism and Esoteric National-Socialism. Each is marked in its description as a community entry that describes no real movement; the last is included without endorsement.
+
+## New nationalisms on ideologies (v2.1)
+- The new nationalism types are attached by group: Third Position ideologies hold Ultra Nationalism and Economic Nationalism; Conservative ideologies hold Patriotic, Heritage and State Nationalism; Liberal ideologies hold Liberal Nationalism; Centrist ideologies hold Economic Nationalism; Centre-Left ideologies hold Regional and Green Nationalism; Reactionary ideologies hold Heritage Nationalism. 211 ideologies are affected.
+
+## Values from Franco Freda's proposals (v2.1)
+- Added eleven values, each described as Franco Freda's proposal: state ownership of material wealth, enterprise management committees, single state bank, hierocracy, appointed council government, education for productive work, youth labour houses, popular militia, differentiated freedom, metaphysical statism, and accelerated collapse of the existing order.
+- Added the ideology Freda's Popular State (Third Position) to hold them. Its description states that it describes the author's proposal, not an existing state.
+
+## Council planning group (v2.1)
+- Council planning is grouped under Socialists in the economic values, not Welfare.
+
+## Class nationalism (v2.1)
+- Added the nation value Class nationalism, with its own icon and a quiz answer. It is attached to Social Nationalism and Revolutionary Nationalism.
+
+## PewDiePie Futurism values (v2.1)
+- PewDiePie Futurism's values now match the latest result: proprietary corporatism, collective distribution, futurism, organic state, romantic nationalism, autarky, prometheanism, regimentalism, centralism, actual idealism, ethical statism, honor ethics and spontaneous insurrection. The name is unchanged.
