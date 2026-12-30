@@ -101,26 +101,29 @@ const TRANSLATIONS = {
             praxis_ideologies: "Praxis Ideologies"
         },
         values: {
-            class_nationalism: "Class nationalism",
-            state_ownership_of_wealth: "State ownership of material wealth",
-            enterprise_management_committees: "Enterprise management committees",
-            single_state_bank: "Single state bank",
+            integral_humanism: "Integral Humanism",
+            national_distributism: "National Distributism",
+            social_credit: "Social Credit",
+            class_nationalism: "Class Nationalism",
+            state_ownership_of_wealth: "State Ownership of Wealth",
+            enterprise_management_committees: "Management Committees",
+            single_state_bank: "Single State Bank",
             hierocracy: "Hierocracy",
-            appointed_councils: "Appointed council government",
-            education_for_production: "Education for productive work",
-            youth_labour_houses: "Youth labour houses",
-            popular_militia: "Popular militia",
-            differentiated_freedom: "Differentiated freedom",
-            metaphysical_statism: "Metaphysical statism",
-            accelerated_collapse: "Accelerated collapse of the existing order",
+            appointed_councils: "Appointed Council Government",
+            education_for_production: "Education for Production",
+            youth_labour_houses: "Youth Labour Houses",
+            popular_militia: "Popular Militia",
+            differentiated_freedom: "Differentiated Freedom",
+            metaphysical_statism: "Metaphysical Statism",
+            accelerated_collapse: "Accelerated Collapse",
             organicism: "Organicism",
-            organic_nationalism: "Organic nationalism",
-            austrian_economics: "Austrian economics",
+            organic_nationalism: "Organic Nationalism",
+            austrian_economics: "Austrian Economics",
             modern_monetary_theory: "Modern Monetary Theory",
-            council_planning: "Council planning",
-            cyber_council_planning: "Cyber-council planning",
-            command_economy: "Command economy",
-            organic_state: "Organic state",
+            council_planning: "Council Planning",
+            cyber_council_planning: "Cyber-Council Planning",
+            command_economy: "Command Economy",
+            organic_state: "Organic State",
             state_nationalism: "State Nationalism",
             heritage_nationalism: "Heritage Nationalism",
             green_nationalism: "Green Nationalism",
@@ -151,7 +154,6 @@ const TRANSLATIONS = {
             presidential_democracy: "Presidential Democracy",
             semi_presidential_democracy: "Semi-Presidential Democracy",
             "meliorism": "Technological Meliorism",
-            "slavery_system": "Slavery System",
             "futurism": "Futurism",
             "islamic_economics": "Islamic Economics",
             "gift_economy": "Gift Economy",
@@ -233,7 +235,7 @@ const TRANSLATIONS = {
             "machiavellianism": "Machiavellianism",
             "hegelianism": "Hegelianism",
             "rousseauianism": "Rousseauianism",
-            "platonism": "Platonism / Neo-Platonism",
+            platonism: "Platonism and Neo-Platonism",
             "aristotelianism": "Aristotelianism",
             "fichteanism": "Fichteanism",
             "cynicism": "Cynicism",
@@ -267,7 +269,7 @@ const TRANSLATIONS = {
             "third_way": "Third Way",
             "neo_corporatism": "Neocorporatism",
             "corporatism": "Corporatism",
-            "social_corporatism": "Social-Corporatism",
+            social_corporatism: "Social Corporatism",
             "yellow_socialism": "Yellow Socialism",
             "mutualism": "Mutualism",
             "guild_socialism": "Guild Socialism",
@@ -276,8 +278,8 @@ const TRANSLATIONS = {
             "free_socialism": "Free Socialism",
             "communization": "Communization",
             "utopian_socialism": "Utopian Socialism",
-            "mutual_distributism": "Mutual-Distributism",
-            "social_distributism": "Social-Distributism",
+            mutual_distributism: "Mutual Distributism",
+            social_distributism: "Social Distributism",
             "agrarian_socialism": "Agrarian Socialism",
             "distributism": "Distributism",
             "feudalism": "Feudalism",
@@ -296,7 +298,7 @@ const TRANSLATIONS = {
             "civil_liberalism": "Civil Liberalism",
             "progressivism": "Progressivism",
             "traditional_progressivism": "Traditional Progressivism",
-            "social_progressivism": "Social-Progressivism",
+            social_progressivism: "Social Progressivism",
             "conservative_liberalism": "Conservative Liberalism",
             "liberal_conservatism": "Liberal Conservatism",
             "progressive_conservatism": "Progressive Conservatism",
@@ -420,6 +422,10 @@ const TRANSLATIONS = {
             "ochlocracy": "Ochlocracy"
         },
         descriptions: {
+            integral_humanism: "Jacques Maritain's Catholic humanism (1936), holding that the human person is fulfilled within community and that the social order should serve the common good, opposing both liberal individualism and totalitarian collectivism.",
+            national_distributism: "Distributist economics organised within the nation: property widely held, small enterprise and cooperatives favoured, and large concentrations of capital limited.",
+            social_credit: "C. H. Douglas's economic theory that money should be issued to match purchasing power, with a national dividend paid to citizens to close the gap between production and consumption.",
+            "Jungism": "Based on the theory of Rudolf Jung (1882–1945), an early theorist of National Socialism whose 1919 book Der nationale Sozialismus framed the movement's economics and its principle that the common good comes before self-interest. Jung was antisemitic, and his work is included for historical classification, not endorsed.",
             class_nationalism: "Nationalism in which the nation is defined by class interests, with workers and the working population placed at the centre of national identity.",
             state_ownership_of_wealth: "All material wealth belongs to the state, with private ownership limited to personal consumer goods (proposed by Franco Freda, The Disintegration of the System, 1969).",
             enterprise_management_committees: "Each industrial enterprise is run by a committee of its workers, which appoints a commissar answerable to a regional body (proposed by Franco Freda, The Disintegration of the System, 1969).",
@@ -536,7 +542,6 @@ const TRANSLATIONS = {
             "Third Worldism": "The Marxist current (Maoism-Third Worldism and related dependency and world-systems approaches) that holds the main exploitation in the world economy runs from the imperial core to the Global South, so the revolutionary classes are mainly peasants and workers of the periphery and workers in the rich countries share in imperialist superprofits.",
             "Gaddafism": "The 'Third International Theory' of Muammar Gaddafi's Green Book: direct rule by popular committees (the Jamahiriya, 'state of the masses'), Islamic and nationalist socialism with workers as partners rather than wage earners, and Pan-Arab and Pan-African solidarity, in practice under a personalist government.",
             "Existentialist Accelerationism": "Existentialist Accelerationism is a philosophical framework advocating the acceleration of human, technological, and societal development as a means of existential self-overcoming, individual liberation, and the continuous creation of new possibilities for human existence.",
-            "slavery_system": "An economic system built on chattel slavery, in which people are owned as property and compelled to work without pay, as in ancient Rome, the Atlantic plantation economies, and the antebellum American South. It was historically widespread and is now prohibited by international law.",
             "futurism": "A cultural and artistic outlook, launched by Filippo Tommaso Marinetti's 1909 manifesto, that glorifies speed, machines, youth, energy and the modern city, and rejects tradition, the past and reverence for inherited culture in favor of constant renewal.",
             "Islamic Socialism": "An attempt to ground socialist economics and social justice in Islamic principles such as zakat, the prohibition of interest, and communal solidarity, advanced by several 20th-century Arab and South Asian thinkers and governments.",
             "Muslim Democracy": "Parties and thinkers who combine democratic politics and constitutional rule with Islamic values and law, in a role comparable to Christian democracy in Europe.",
@@ -779,7 +784,6 @@ const TRANSLATIONS = {
             "Nazi-Maoism": "A syncretic extremist ideology emerging in 1960s Italy (associated with Lotta di Popolo and Franco Freda). It fuses Hitlerite biological racism and anti-bourgeois fanaticism with Maoist guerrilla tactics, agrarian socialism, and solidarity with Third World anti-imperialist insurgencies.",
             "Savinkovism": "The Russian National-Populist doctrine from 'Kaiserreich', centered on Boris Savinkov (the 'Vozhd'). It combines a revanchist, imperialist foreign policy and romantic national rebirth with a state-directed corporatist economy and the total militarization of society into patriotic combat detachments.",
             "Mosleyism": "The British fascist philosophy established by Sir Oswald Mosley and the British Union of Fascists (BUF). It advocates replacing party-driven parliamentary politics with an occupational corporatist directorate, pairing state-led industrialization with imperial autarky and the post-war vision of a unified, self-sufficient 'Europe a Nation'.",
-            "Revolutionary Nationalism": "A radical, anti-imperialist Third Position current that fuses national liberation and pan-national solidarity with anti-capitalist, worker-controlled socialism. Rejecting both corporate globalization and rigid bureaucratic centralism, it favors decentralized syndicates, worker guilds, participatory self-rule, and social transformation toward an alternative, non-bourgeois modernity.",
 
             /* 2. Reactionary */
             "Volkism": "Volkism is a German ethnic-nationalist movement emphasizing \"blood and soil.\" It idealizes a mystical, organic union of a racially pure people (the Volk) rooted in their ancestral land and traditional folklore.",
@@ -1340,7 +1344,6 @@ const TRANSLATIONS = {
             presidential_democracy: "Президентська демократія",
             semi_presidential_democracy: "Напівпрезидентська демократія",
             "meliorism": "Технологічний меліоризм",
-            "slavery_system": "Рабовласницька система",
             "futurism": "Футуризм",
             "islamic_economics": "Ісламська економіка",
             "gift_economy": "Економіка дарування",
@@ -1645,7 +1648,6 @@ const TRANSLATIONS = {
             "Nazi-Maoism": "Синкретична екстремістська ідеологія, що виникла в Італії 1960-х років (пов'язана з групами Lotta di Popolo та Франко Фредою). Вона поєднує гітлерівський біологічний расизм і антибуржуазний фанатизм із маоїстською партизанською тактикою, аграрним соціалізмом та солідарністю з антиімперіалістичними повстанськими рухами країн Третього світу.",
             "Savinkovism": "Російська націонал-популістська доктрина з «Kaiserreich», зосереджена навколо Бориса Савінкова («Вождя»). Вона поєднує реваншистську, імперіалістичну зовнішню політику і романтичне національне відродження з державно-спрямованою корпоративною економікою та повною мілітаризацією суспільства в патріотичні бойові загони.",
             "Mosleyism": "Британська фашистська філософія, заснована сером Освальдом Мослі та Британським союзом фашистів (BUF). Вона виступає за заміну партійної парламентської політики професійною корпоративною директорією, поєднуючи державну індустріалізацію з імперською автаркією та післявоєнним баченням єдиної, самодостатньої «Європи — нації».",
-            "Revolutionary Nationalism": "Радикальна антиімперіалістична течія Третього шляху, що поєднує національне визволення та паннаціональну солідарність з антикапіталістичним соціалізмом під управлінням працівників. Відкидаючи як корпоративну глобалізацію, так і жорсткий бюрократичний централізм, вона спирається на децентралізовані синдикати, робітничі гільдії, низове самоврядування та розбудову альтернативної сучасності.",
 
             /* 2. Reactionary */
             "Volkism": "Німецький етнонаціоналістичний рух, що робить акцент на «крові та ґрунті». Він ідеалізує містичний, органічний союз расово чистого народу (фольку), вкоріненого в рідну землю та традиційний фольклор.",
@@ -2322,7 +2324,6 @@ const TRANSLATIONS = {
             "Russian Imperial Cult": "Російський імперський культ",
             "Serenissimism": "Серенісимізм",
             "Agorism": "Агоризм",
-            "Revolutionary Nationalism": "Революційний націоналізм",
         }
     },
     ru: {
@@ -2447,7 +2448,6 @@ const TRANSLATIONS = {
             presidential_democracy: "Президентская демократия",
             semi_presidential_democracy: "Полупрезидентская демократия",
             "meliorism": "Технологический мелиоризм",
-            "slavery_system": "Рабовладельческая система",
             "futurism": "Футуризм",
             "islamic_economics": "Исламская экономика",
             "gift_economy": "Экономика дара",
@@ -2752,7 +2752,6 @@ const TRANSLATIONS = {
             "Nazi-Maoism": "Синкретическая экстремистская идеология, возникшая в Италии 1960-х годов (связанная с группами Lotta di Popolo и Франко Фреда). Она объединяет гитлеровский биологический расизм и антибуржуазный фанатизм с маоистской партизанской тактикой, аграрным социализмом и солидарностью с антиимпериалистическими повстанческими движениями стран Третьего мира.",
             "Savinkovism": "Русская национал-популистская доктрина из «Kaiserreich», сосредоточенная вокруг Бориса Савинкова («Вождя»). Она сочетает реваншистскую, империалистическую внешнюю политику и романтическое национальное возрождение с государственно-направленной корпоративной экономикой и полной милитаризацией общества в патриотические боевые отряды.",
             "Mosleyism": "Британская фашистская философия, основанная сэром Освальдом Мосли и Британским союзом фашистов (BUF). Она выступает за замену партийной парламентской политики профессиональной корпоративной директорией, сочетая государственную индустриализацию с имперской автаркией и послевоенным видением единой, самодостаточной «Европы — нации».",
-            "Revolutionary Nationalism": "Радикальное антиимпериалистическое течение Третьего пути, соединяющее национальное освобождение и пан-национальную солидарность с антикапиталистическим социализмом под управлением трудящихся. Отвергая как корпоративную глобализацию, так и жёсткий бюрократический централизм, оно опирается на децентрализованные синдикаты, рабочие гильдии, низовое самоуправление и построение альтернативной современности.",
 
             /* 2. Reactionary */
             "Volkism": "Немецкое этнонационалистическое движение, делающее упор на «кровь и почву». Оно идеализирует мистический, органический союз расово чистого народа (фолька), уходящего корнями в родную землю и традиционный фольклор.",
@@ -3429,7 +3428,6 @@ const TRANSLATIONS = {
             "Russian Imperial Cult": "Русский имперский культ",
             "Serenissimism": "Серениссимизм",
             "Agorism": "Агоризм",
-            "Revolutionary Nationalism": "Революционный национализм"
         }
     },
     de: {
@@ -3554,7 +3552,6 @@ const TRANSLATIONS = {
             presidential_democracy: "Präsidialdemokratie",
             semi_presidential_democracy: "Halbpräsidentielle Demokratie",
             "meliorism": "Technologischer Meliorismus",
-            "slavery_system": "Sklavenhaltersystem",
             "futurism": "Futurismus",
             "islamic_economics": "Islamische Ökonomie",
             "gift_economy": "Schenkökonomie",
@@ -4091,7 +4088,6 @@ const TRANSLATIONS = {
             "Russian Imperial Cult": "Russischer Kaiserkult",
             "Serenissimism": "Serenissimismus",
             "Agorism": "Agorismus",
-            "Revolutionary Nationalism": "Revolutionärer Nationalismus"
         },
         descriptions: {
             "Existentialist Accelerationism": "Der existenzialistische Akzelerationismus ist ein philosophischer Rahmen, der die Beschleunigung der menschlichen, technologischen und gesellschaftlichen Entwicklung als Mittel zur existenziellen Selbstüberwindung, individuellen Befreiung und fortwährenden Schaffung neuer Möglichkeiten menschlicher Existenz befürwortet.",
@@ -4130,7 +4126,6 @@ const TRANSLATIONS = {
             "Nazi-Maoism": "Eine synkretistische extremistische Ideologie im Italien der 1960er-Jahre, die biologischen Rassismus und Antibürgerlichkeit mit maoistischer Guerillataktik, Agrarsozialismus und Dritte-Welt-Solidarität verschmolz.",
             "Savinkovism": "Die russische nationalpopulistische Doktrin aus „Kaiserreich“ um Boris Sawinkow, die revanchistische Außenpolitik und romantische Wiedergeburt mit staatlich gelenktem Korporatismus und Militarisierung der Gesellschaft verbindet.",
             "Mosleyism": "Die britische faschistische Philosophie von Sir Oswald Mosley und der BUF, die das Parteiensystem durch ein berufsständisches Korporativdirektorium ersetzen und ein autarkes „Europa als Nation“ schaffen wollte.",
-            "Revolutionary Nationalism": "Eine radikale, antiimperialistische Strömung der Dritten Position, die nationale Befreiung und pannationale Solidarität mit antikapitalistischem, arbeiterselbstverwaltetem Sozialismus verbindet. Sie lehnt sowohl Konzernglobalisierung als auch starren bürokratischen Zentralismus ab und setzt auf dezentrale Syndikate, Arbeitergilden, Selbstverwaltung und eine alternative Moderne.",
 
             /* 2. Reaktionär */
             "Volkism": "Die völkische Bewegung betont „Blut und Boden“ und idealisiert eine mystische, organische Einheit eines rassisch reinen Volkes, das in seiner angestammten Heimat und Folklore verwurzelt ist.",
@@ -4661,7 +4656,6 @@ const TRANSLATIONS = {
             presidential_democracy: "Democracia presidencial",
             semi_presidential_democracy: "Democracia semipresidencial",
             "meliorism": "Meliorismo tecnológico",
-            "slavery_system": "Sistema esclavista",
             "futurism": "Futurismo",
             "islamic_economics": "Economía islámica",
             "gift_economy": "Economía del don",
@@ -4966,7 +4960,6 @@ const TRANSLATIONS = {
             "Nazi-Maoism": "Una ideología extremista sincrética surgida en la Italia de los años sesenta (asociada a Lotta di Popolo y Franco Freda). Fusiona el racismo biológico hitleriano y el fanatismo antiburgués con tácticas guerrilleras maoístas, socialismo agrario y solidaridad con las insurgencias antiimperialistas del Tercer Mundo.",
             "Savinkovism": "La doctrina nacional-populista rusa de \"Kaiserreich\", centrada en Boris Savinkov (el \"Vozhd\"). Combina una política exterior revanchista e imperialista y un renacimiento nacional romántico con una economía corporativista dirigida por el Estado y la militarización total de la sociedad en destacamentos patrióticos de combate.",
             "Mosleyism": "La filosofía fascista británica establecida por Sir Oswald Mosley y la Unión Británica de Fascistas (BUF). Aboga por reemplazar la política parlamentaria de partidos por un directorio corporativo ocupacional, combinando la industrialización dirigida por el Estado con la autarquía imperial y la visión de posguerra de una \"Europa una Nación\" unificada y autosuficiente.",
-            "Revolutionary Nationalism": "Una corriente radical y antiimperialista de Tercera Posición que fusiona la liberación nacional y la solidaridad pannacional con un socialismo anticapitalista controlado por los trabajadores. Rechazando tanto la globalización corporativa como el centralismo burocrático rígido, favorece los sindicatos descentralizados, los gremios obreros, el autogobierno participativo y la transformación social hacia una modernidad alternativa no burguesa.",
 
             /* 2. Reactionary */
             "Volkism": "Un movimiento etnonacionalista alemán que enfatiza la \"sangre y tierra\". Idealiza una unión mística y orgánica de un pueblo racialmente puro (el Volk) arraigado en su tierra ancestral y su folclore tradicional.",
@@ -5643,7 +5636,6 @@ const TRANSLATIONS = {
             "Russian Imperial Cult": "Culto Imperial Ruso",
             "Serenissimism": "Serenisimismo",
             "Agorism": "Agorismo",
-            "Revolutionary Nationalism": "Nacionalismo revolucionario"
         }
     }
 };

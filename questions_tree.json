@@ -74,7 +74,7 @@
         },
         {
           "next": "austrian_economics",
-          "en": "Austrian economics",
+          "en": "Austrian Economics",
           "uk": "Austrian economics",
           "ru": "Austrian economics",
           "de": "Austrian economics",
@@ -90,7 +90,7 @@
         },
         {
           "next": "council_planning",
-          "en": "Council planning",
+          "en": "Council Planning",
           "uk": "Council planning",
           "ru": "Council planning",
           "de": "Council planning",
@@ -98,7 +98,7 @@
         },
         {
           "next": "cyber_council_planning",
-          "en": "Cyber-council planning",
+          "en": "Cyber-Council Planning",
           "uk": "Cyber-council planning",
           "ru": "Cyber-council planning",
           "de": "Cyber-council planning",
@@ -106,7 +106,7 @@
         },
         {
           "next": "command_economy",
-          "en": "Command economy",
+          "en": "Command Economy",
           "uk": "Command economy",
           "ru": "Command economy",
           "de": "Command economy",
@@ -114,7 +114,7 @@
         },
         {
           "next": "state_ownership_of_wealth",
-          "en": "State ownership of material wealth",
+          "en": "State Ownership of Wealth",
           "uk": "State ownership of material wealth",
           "ru": "State ownership of material wealth",
           "de": "State ownership of material wealth",
@@ -122,11 +122,27 @@
         },
         {
           "next": "enterprise_management_committees",
-          "en": "Enterprise management committees",
+          "en": "Management Committees",
           "uk": "Enterprise management committees",
           "ru": "Enterprise management committees",
           "de": "Enterprise management committees",
           "es": "Enterprise management committees"
+        },
+        {
+          "next": "national_distributism",
+          "en": "National Distributism",
+          "uk": "National Distributism",
+          "ru": "National Distributism",
+          "de": "National Distributism",
+          "es": "National Distributism"
+        },
+        {
+          "next": "social_credit",
+          "en": "Social Credit",
+          "uk": "Social Credit",
+          "ru": "Social Credit",
+          "de": "Social Credit",
+          "es": "Social Credit"
         }
       ]
     },
@@ -873,14 +889,6 @@
           "de": "Marktunternehmen dienen allen Interessengruppen, nicht nur den Aktionären",
           "es": "Empresas de mercado gestionadas para todas las partes interesadas, no solo para los accionistas",
           "next": "stakeholder_capitalism"
-        },
-        {
-          "en": "An economy where some people are owned as property and forced to work",
-          "uk": "Економіка, де одних людей тримають як власність і примушують працювати",
-          "ru": "Экономика, где одних людей держат как собственность и принуждают работать",
-          "de": "Eine Wirtschaft, in der Menschen als Eigentum gehalten und zur Arbeit gezwungen werden",
-          "es": "Una economía en la que algunas personas son propiedad de otras y se las obliga a trabajar",
-          "next": "slavery_system"
         }
       ]
     }
@@ -944,7 +952,7 @@
         },
         {
           "next": "single_state_bank",
-          "en": "Single state bank",
+          "en": "Single State Bank",
           "uk": "Single state bank",
           "ru": "Single state bank",
           "de": "Single state bank",
@@ -1627,7 +1635,7 @@
         },
         {
           "next": "organic_state",
-          "en": "Organic state",
+          "en": "Organic State",
           "uk": "Organic state",
           "ru": "Organic state",
           "de": "Organic state",
@@ -1643,7 +1651,7 @@
         },
         {
           "next": "appointed_councils",
-          "en": "Appointed council government",
+          "en": "Appointed Council Government",
           "uk": "Appointed council government",
           "ru": "Appointed council government",
           "de": "Appointed council government",
@@ -3306,7 +3314,7 @@
         },
         {
           "next": "education_for_production",
-          "en": "Education for productive work",
+          "en": "Education for Production",
           "uk": "Education for productive work",
           "ru": "Education for productive work",
           "de": "Education for productive work",
@@ -3314,7 +3322,7 @@
         },
         {
           "next": "youth_labour_houses",
-          "en": "Youth labour houses",
+          "en": "Youth Labour Houses",
           "uk": "Youth labour houses",
           "ru": "Youth labour houses",
           "de": "Youth labour houses",
@@ -3322,7 +3330,7 @@
         },
         {
           "next": "popular_militia",
-          "en": "Popular militia",
+          "en": "Popular Militia",
           "uk": "Popular militia",
           "ru": "Popular militia",
           "de": "Popular militia",
@@ -3812,11 +3820,19 @@
         },
         {
           "next": "metaphysical_statism",
-          "en": "Metaphysical statism",
+          "en": "Metaphysical Statism",
           "uk": "Metaphysical statism",
           "ru": "Metaphysical statism",
           "de": "Metaphysical statism",
           "es": "Metaphysical statism"
+        },
+        {
+          "next": "integral_humanism",
+          "en": "Integral Humanism",
+          "uk": "Integral Humanism",
+          "ru": "Integral Humanism",
+          "de": "Integral Humanism",
+          "es": "Integral Humanism"
         }
       ]
     },
@@ -4620,7 +4636,7 @@
         },
         {
           "next": "differentiated_freedom",
-          "en": "Differentiated freedom",
+          "en": "Differentiated Freedom",
           "uk": "Differentiated freedom",
           "ru": "Differentiated freedom",
           "de": "Differentiated freedom",
@@ -4930,7 +4946,7 @@
         },
         {
           "next": "accelerated_collapse",
-          "en": "Accelerated collapse of the existing order",
+          "en": "Accelerated Collapse",
           "uk": "Accelerated collapse of the existing order",
           "ru": "Accelerated collapse of the existing order",
           "de": "Accelerated collapse of the existing order",

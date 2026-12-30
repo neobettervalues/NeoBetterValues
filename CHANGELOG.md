@@ -393,3 +393,22 @@ Added since then:
 
 ## PewDiePie Futurism values (v2.1)
 - PewDiePie Futurism's values now match the latest result: proprietary corporatism, collective distribution, futurism, organic state, romantic nationalism, autarky, prometheanism, regimentalism, centralism, actual idealism, ethical statism, honor ethics and spontaneous insurrection. The name is unchanged.
+
+## Jungism and value names (v2.1)
+- Added the ideology Jungism, based on the early National Socialist theory of Rudolf Jung (1882–1945), and described with his antisemitism stated.
+- Value names are cleaned up for consistency: title case throughout, no hyphen after Social (Social Corporatism, Social Distributism, Social Progressivism, Mutual Distributism), and shorter names for long values. The matching quiz answers use the new names.
+- Platonism is now shown as Platonism and Neo-Platonism.
+- Note: the value ID representative_democracy is not in any category and is kept for now; it can be removed if you agree.
+- Jungism is based on Rudolf Jung, not Carl Jung. It holds corporatism, state enterprise revenue, folk traditionalism, partocracy and ethnic nationalism. The description states that Jung was antisemitic and that the entry is included for historical classification, not endorsed.
+
+## Swap slavery system for integral humanism, national distributism and social credit (v2.1)
+- The slavery system value is removed everywhere, including the icon and the quiz answer. It had been added to every capitalist ideology.
+- Added Integral Humanism (philosophical), National Distributism and Social Credit (economic), each with an icon, a description and a quiz answer. Integral Humanism is held by Integralism and Brazilian Integralism; National Distributism by the distributist ideologies; Social Credit by the Social Credit ideology.
+- Removed the ideology Revolutionary Nationalism, and its associated values.
+
+## Integral Humanism attachments (v2.1)
+- Integral Humanism (Jacques Maritain, 1936) is no longer attached to Integralism or Brazilian Integralism, which are different movements. It is now held by Christian Democracy and Catholic Social Teaching.
+- Its description now states what the 1936 book argued.
+
+## Cyber-Council Planning group (v2.1)
+- Cyber-Council Planning is grouped under Socialists in the economic values, not Welfare, to match Council Planning.
