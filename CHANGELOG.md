@@ -438,3 +438,6 @@ Added since then:
 
 ## Developmental Autonomy (v2.1)
 - Added the social control value Developmental Autonomy, with the description supplied: social control that maximises people's capacity for authentic self-direction while limiting interference in the ends they choose. It is held by Classical Liberalism, Social Liberalism and Libertarian Socialism, and has its own icon and quiz answer.
+
+## Neo-Developmentalism (v2.1)
+- Added the ideology Neo-Developmentalism (Accelerationist), with the values from a result named through the name your ideology feature. Its description identifies it as the ideology of the site's creator, @accelibate.

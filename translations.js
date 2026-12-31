@@ -423,6 +423,7 @@ const TRANSLATIONS = {
             "ochlocracy": "Ochlocracy"
         },
         descriptions: {
+            "Neo-Developmentalism": "The ideology of the site's creator, @accelibate. A personal ideology built from the values chosen by its creator, named through the name your ideology feature.",
             developmental_autonomy: "Social control oriented toward maximizing the number of people capable of authentic self-direction, while strictly limiting interference in the actual ends those people choose once they possess that capacity. Formation is legitimate; prescription of meaning is not.",
             integral_humanism: "Jacques Maritain's Catholic humanism (1936), holding that the human person is fulfilled within community and that the social order should serve the common good, opposing both liberal individualism and totalitarian collectivism.",
             national_distributism: "Distributist economics organised within the nation: property widely held, small enterprise and cooperatives favoured, and large concentrations of capital limited.",

@@ -5301,6 +5301,22 @@ const ideologies = {
         culture: "folk_traditionalism",
         authority: "partocracy",
         nation: "ethnic_nationalism"
+    },
+
+    "Neo-Developmentalism": {
+        group: "Accelerationist",
+        color: "#2c763bff",
+        economics: "cybernetic_socialism",
+        resource_management: ["state_enterprise_revenue", "tripartite_taxation"],
+        authority: "technocracy",
+        nation: ["racial_nationalism", "economic_nationalism"],
+        foreign: "Realpolitik",
+        technology: ["developmentalism", "extropianism", "prometheanism"],
+        social_control: ["retributivism", "developmental_autonomy"],
+        territorial_organization: "federalism",
+        philosophical_values: "existentialism",
+        ethical_values: "authenticity",
+        praxis_ideologies: "acceleration_strategy"
     }
 };
 /*
