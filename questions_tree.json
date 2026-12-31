@@ -3335,6 +3335,14 @@
           "ru": "Popular militia",
           "de": "Popular militia",
           "es": "Popular militia"
+        },
+        {
+          "next": "developmental_autonomy",
+          "en": "Social control that widens people's capacity for self-direction but does not prescribe the ends they choose",
+          "uk": "Social control that widens people's capacity for self-direction but does not prescribe the ends they choose",
+          "ru": "Social control that widens people's capacity for self-direction but does not prescribe the ends they choose",
+          "de": "Social control that widens people's capacity for self-direction but does not prescribe the ends they choose",
+          "es": "Social control that widens people's capacity for self-direction but does not prescribe the ends they choose"
         }
       ]
     },

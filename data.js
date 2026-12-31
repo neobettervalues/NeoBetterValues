@@ -6444,7 +6444,8 @@ const addedValues = {
         "corporate_order",
         "education_for_production",
         "youth_labour_houses",
-        "popular_militia"
+        "popular_militia",
+        "developmental_autonomy"
     ],
     "territorial_organization": [
         "city_state",
@@ -6596,7 +6597,8 @@ const addedValueGroups = {
             "corporate_order",
             "education_for_production",
             "youth_labour_houses",
-            "popular_militia"
+            "popular_militia",
+            "developmental_autonomy"
         ],
         "regime_sc": [
             "zero_tolerance"
@@ -6718,7 +6720,8 @@ const addedValueSources = {
     "class_nationalism": "https://en.wikipedia.org/wiki/Class_consciousness",
     "integral_humanism": "https://en.wikipedia.org/wiki/Integral_humanism",
     "national_distributism": "https://en.wikipedia.org/wiki/Distributism",
-    "social_credit": "https://en.wikipedia.org/wiki/Social_credit"
+    "social_credit": "https://en.wikipedia.org/wiki/Social_credit",
+    "developmental_autonomy": "https://en.wikipedia.org/wiki/Autonomy"
 };
 
 const addedValueAssociations = {
@@ -7262,6 +7265,9 @@ const addedValueAssociations = {
         ],
         "authority": [
             "participatory_democracy"
+        ],
+        "social_control": [
+            "developmental_autonomy"
         ]
     },
     "Minarcho-Avaritionism": {
@@ -7636,6 +7642,9 @@ const addedValueAssociations = {
         ],
         "technology": [
             "meliorism"
+        ],
+        "social_control": [
+            "developmental_autonomy"
         ]
     },
     "Social Libertarianism": {
@@ -8198,6 +8207,9 @@ const addedValueAssociations = {
     "Classical Liberalism": {
         "nation": [
             "liberal_nationalism"
+        ],
+        "social_control": [
+            "developmental_autonomy"
         ]
     },
     "Neoliberalism": {

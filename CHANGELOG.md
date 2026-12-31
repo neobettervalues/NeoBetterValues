@@ -435,3 +435,6 @@ Added since then:
 
 ## Neo-Industrialism icon ring (v2.1)
 - The ring on the Neo-Industrialism icon is black, to match the outline and the logo in the middle.
+
+## Developmental Autonomy (v2.1)
+- Added the social control value Developmental Autonomy, with the description supplied: social control that maximises people's capacity for authentic self-direction while limiting interference in the ends they choose. It is held by Classical Liberalism, Social Liberalism and Libertarian Socialism, and has its own icon and quiz answer.
