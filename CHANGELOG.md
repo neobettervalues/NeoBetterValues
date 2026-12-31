@@ -429,3 +429,9 @@ Added since then:
 
 ## Developmentalism renamed (v2.1)
 - The value Developmentalism is now shown as Neo-Industrialism in English, including its quiz answer. Its ID is unchanged.
+
+## Neo-Industrialism moved to Technology (v2.1)
+- Neo-Industrialism (formerly Developmentalism) is moved from the economic values to the technology values, with its icon and quiz answer. Its eight holders keep it under Technology. Its ID is unchanged.
+
+## Neo-Industrialism icon ring (v2.1)
+- The ring on the Neo-Industrialism icon is black, to match the outline and the logo in the middle.

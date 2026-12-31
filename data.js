@@ -6367,7 +6367,6 @@ const addedValues = {
         "gift_economy",
         "energy_accounting",
         "stakeholder_capitalism",
-        "developmentalism",
         "kleptocracy",
         "plutocracy",
         "technofeudalism",
@@ -6433,7 +6432,8 @@ const addedValues = {
         "appropriate_technology",
         "open_source_commons",
         "degrowth",
-        "meliorism"
+        "meliorism",
+        "developmentalism"
     ],
     "social_control": [
         "rehabilitationism",
@@ -6476,9 +6476,6 @@ const addedValueGroups = {
             "energy_accounting",
             "stakeholder_capitalism",
             "social_credit"
-        ],
-        "regulated": [
-            "developmentalism"
         ],
         "welfare": [
             "kleptocracy",
@@ -6584,7 +6581,8 @@ const addedValueGroups = {
             "open_source_commons"
         ],
         "industrial_core": [
-            "meliorism"
+            "meliorism",
+            "developmentalism"
         ]
     },
     "social_control": {
@@ -7028,7 +7026,7 @@ const addedValueAssociations = {
         "resource_management": [
             "sovereign_wealth_fund"
         ],
-        "economics": [
+        "technology": [
             "developmentalism"
         ]
     },
@@ -7171,12 +7169,12 @@ const addedValueAssociations = {
         "foreign": [
             "autarky"
         ],
-        "economics": [
-            "developmentalism"
-        ],
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
+        ],
+        "technology": [
+            "developmentalism"
         ]
     },
     "Kekkonism": {
@@ -7275,7 +7273,7 @@ const addedValueAssociations = {
         "foreign": [
             "non_alignment"
         ],
-        "economics": [
+        "technology": [
             "developmentalism"
         ]
     },
@@ -7344,7 +7342,7 @@ const addedValueAssociations = {
         "foreign": [
             "non_alignment"
         ],
-        "economics": [
+        "technology": [
             "developmentalism"
         ]
     },
@@ -7558,7 +7556,7 @@ const addedValueAssociations = {
             "non_alignment",
             "autarky"
         ],
-        "economics": [
+        "technology": [
             "developmentalism"
         ]
     },
@@ -7792,29 +7790,29 @@ const addedValueAssociations = {
         ]
     },
     "Nationalist Kemalism": {
-        "economics": [
-            "developmentalism"
-        ],
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
+        ],
+        "technology": [
+            "developmentalism"
         ]
     },
     "Classical Kemalism": {
-        "economics": [
-            "developmentalism"
-        ],
         "nation": [
             "economic_nationalism"
+        ],
+        "technology": [
+            "developmentalism"
         ]
     },
     "Left Kemalism": {
-        "economics": [
-            "developmentalism"
-        ],
         "nation": [
             "regional_nationalism",
             "green_nationalism"
+        ],
+        "technology": [
+            "developmentalism"
         ]
     },
     "Integralism": {
