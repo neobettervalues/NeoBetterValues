@@ -149,7 +149,7 @@ const TRANSLATIONS = {
             dilettantism: "Dilettantism",
             dynastic_loyalty: "Dynastic Loyalty",
             tripartite_taxation: "Tripartite Taxation",
-            developmentalism: "Developmentalism",
+            developmentalism: "Neo-Industrialism",
             parliamentary_democracy: "Parliamentary Democracy",
             presidential_democracy: "Presidential Democracy",
             semi_presidential_democracy: "Semi-Presidential Democracy",

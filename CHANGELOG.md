@@ -423,3 +423,9 @@ Added since then:
 ## Developmentalism description and icon (v2.1)
 - Developmentalism uses a shorter summary: industrial modernisation as the basis of national prosperity, with domestic manufacturing, infrastructure and state-supported technology pursued in a way that is compatible with ecological sustainability.
 - Its icon matches the Industrialism icon, in a teal disc with an amber outline. The value is kept as one entry rather than duplicated.
+
+## Quiz answers no longer show ideology names (v2.1)
+- The Austrian economics and Social Credit answers showed the ideology names. They now describe the position, in all five languages.
+
+## Developmentalism renamed (v2.1)
+- The value Developmentalism is now shown as Neo-Industrialism in English, including its quiz answer. Its ID is unchanged.

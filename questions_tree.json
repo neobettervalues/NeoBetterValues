@@ -74,11 +74,11 @@
         },
         {
           "next": "austrian_economics",
-          "en": "Austrian Economics",
-          "uk": "Austrian economics",
-          "ru": "Austrian economics",
-          "de": "Austrian economics",
-          "es": "Austrian economics"
+          "en": "Markets coordinated by subjective value and entrepreneurship, with central planning seen as unable to calculate prices",
+          "uk": "Markets coordinated by subjective value and entrepreneurship, with central planning seen as unable to calculate prices",
+          "ru": "Markets coordinated by subjective value and entrepreneurship, with central planning seen as unable to calculate prices",
+          "de": "Markets coordinated by subjective value and entrepreneurship, with central planning seen as unable to calculate prices",
+          "es": "Markets coordinated by subjective value and entrepreneurship, with central planning seen as unable to calculate prices"
         },
         {
           "next": "modern_monetary_theory",
@@ -138,11 +138,11 @@
         },
         {
           "next": "social_credit",
-          "en": "Social Credit",
-          "uk": "Social Credit",
-          "ru": "Social Credit",
-          "de": "Social Credit",
-          "es": "Social Credit"
+          "en": "Money issued to match purchasing power, with a national dividend paid to citizens",
+          "uk": "Money issued to match purchasing power, with a national dividend paid to citizens",
+          "ru": "Money issued to match purchasing power, with a national dividend paid to citizens",
+          "de": "Money issued to match purchasing power, with a national dividend paid to citizens",
+          "es": "Money issued to match purchasing power, with a national dividend paid to citizens"
         }
       ]
     },
