@@ -412,3 +412,14 @@ Added since then:
 
 ## Cyber-Council Planning group (v2.1)
 - Cyber-Council Planning is grouped under Socialists in the economic values, not Welfare, to match Council Planning.
+
+## Monarquia Syndicalista group and personalism (v2.1)
+- Monarquia Syndicalista (the Portuguese National Syndicalist movement) is moved from Reactionary to Third Position.
+- Its philosophical value is now Personalism in place of Stoicism.
+
+## Values held by at least two ideologies (v2.1)
+- Every value that was held by fewer than two ideologies is now attached to at least two, except values made for one specific ideology: the Freda values, and the values named after their ideology (Austrian Economics, Social Credit, Mohism, Obscurantism, Dilettantism, Organic Nationalism). Those stay with their single ideology and their descriptions are unchanged.
+
+## Developmentalism description and icon (v2.1)
+- Developmentalism uses a shorter summary: industrial modernisation as the basis of national prosperity, with domestic manufacturing, infrastructure and state-supported technology pursued in a way that is compatible with ecological sustainability.
+- Its icon matches the Industrialism icon, in a teal disc with an amber outline. The value is kept as one entry rather than duplicated.

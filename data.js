@@ -895,7 +895,7 @@ const ideologies = {
         territorial_organization: ["hypercentralism", "centralism"]
     },
     "Monarquia Syndicalista": {
-        group: "Reactionary",
+        group: "Third Position",
         color: "#1b4370",
         economics: "syndicalism",
         resource_management: "Progressive_Taxation",
@@ -904,7 +904,8 @@ const ideologies = {
         nation: "cultural_nationalism",
         foreign: "Non_Interventionism",
         social_control: "disciplinarianism",
-        territorial_organization: ["regionalism", "subsidiarity"]
+        territorial_organization: ["regionalism", "subsidiarity"],
+        philosophical_values: "personalism"
     },
     "Serenissimism": {
         group: "Reactionary",
@@ -6752,6 +6753,9 @@ const addedValueAssociations = {
     "Anarcho-Communism": {
         "economics": [
             "gift_economy"
+        ],
+        "authority": [
+            "ochlocracy"
         ]
     },
     "Anarcho-Primitivism": {
@@ -6807,7 +6811,11 @@ const addedValueAssociations = {
             "elective_monarchy"
         ],
         "nation": [
-            "heritage_nationalism"
+            "heritage_nationalism",
+            "dynastic_loyalty"
+        ],
+        "social_control": [
+            "retributivism"
         ]
     },
     "Catholic Social Teaching": {
@@ -6816,7 +6824,8 @@ const addedValueAssociations = {
         ],
         "philosophical_values": [
             "augustinianism",
-            "integral_humanism"
+            "integral_humanism",
+            "organicism"
         ],
         "nation": [
             "economic_nationalism"
@@ -6837,7 +6846,8 @@ const addedValueAssociations = {
         ],
         "philosophical_values": [
             "augustinianism",
-            "integral_humanism"
+            "integral_humanism",
+            "organicism"
         ],
         "nation": [
             "economic_nationalism"
@@ -6941,6 +6951,9 @@ const addedValueAssociations = {
     "Council Communism": {
         "authority": [
             "participatory_democracy"
+        ],
+        "economics": [
+            "cyber_council_planning"
         ]
     },
     "Crypto-Anarchism": {
@@ -7004,7 +7017,11 @@ const addedValueAssociations = {
             "wealth_tax"
         ],
         "social_control": [
-            "rehabilitationism"
+            "rehabilitationism",
+            "managerialism"
+        ],
+        "economics": [
+            "modern_monetary_theory"
         ]
     },
     "Dengism": {
@@ -7044,7 +7061,8 @@ const addedValueAssociations = {
             "elective_monarchy"
         ],
         "nation": [
-            "heritage_nationalism"
+            "heritage_nationalism",
+            "dynastic_loyalty"
         ]
     },
     "Fourierism": {
@@ -7264,6 +7282,9 @@ const addedValueAssociations = {
     "National Bolshevism": {
         "foreign": [
             "autarky"
+        ],
+        "nation": [
+            "class_nationalism"
         ]
     },
     "National Conservatism": {
@@ -7430,7 +7451,8 @@ const addedValueAssociations = {
     },
     "Police Labourism": {
         "social_control": [
-            "zero_tolerance"
+            "zero_tolerance",
+            "retributivism"
         ],
         "nation": [
             "regional_nationalism",
@@ -7741,7 +7763,8 @@ const addedValueAssociations = {
             "folk_traditionalism"
         ],
         "nation": [
-            "heritage_nationalism"
+            "heritage_nationalism",
+            "linguistic_nationalism"
         ]
     },
     "Whiggism": {
@@ -7836,6 +7859,9 @@ const addedValueAssociations = {
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
+        ],
+        "resource_management": [
+            "tripartite_taxation"
         ]
     },
     "Evolianism": {
@@ -7914,6 +7940,9 @@ const addedValueAssociations = {
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
+        ],
+        "social_control": [
+            "corporate_order"
         ]
     },
     "Clerical Fascism": {
@@ -8115,6 +8144,9 @@ const addedValueAssociations = {
     "Austro-Corporatism": {
         "nation": [
             "economic_nationalism"
+        ],
+        "social_control": [
+            "corporate_order"
         ]
     },
     "Liberal Socialism": {
@@ -8357,6 +8389,9 @@ const addedValueAssociations = {
     "Keynesianism": {
         "nation": [
             "economic_nationalism"
+        ],
+        "economics": [
+            "modern_monetary_theory"
         ]
     },
     "Monetarism": {
@@ -8561,6 +8596,9 @@ const addedValueAssociations = {
             "patriotic_nationalism",
             "heritage_nationalism",
             "state_nationalism"
+        ],
+        "authority": [
+            "gerontocracy"
         ]
     },
     "Dynastic Legitimism": {
@@ -8568,11 +8606,15 @@ const addedValueAssociations = {
             "patriotic_nationalism",
             "heritage_nationalism",
             "state_nationalism"
+        ],
+        "authority": [
+            "gerontocracy"
         ]
     },
     "Liberal Nationalism": {
         "nation": [
-            "liberal_nationalism"
+            "liberal_nationalism",
+            "linguistic_nationalism"
         ]
     },
     "Regional Nationalism": {
@@ -8660,6 +8702,46 @@ const addedValueAssociations = {
     "Free-Market Anarcho-Distributism": {
         "economics": [
             "national_distributism"
+        ]
+    },
+    "Kakistocratic Rule": {
+        "economics": [
+            "kleptocracy"
+        ]
+    },
+    "Platform Feudalism": {
+        "economics": [
+            "plutocracy"
+        ]
+    },
+    "Consumerist Accelerationism": {
+        "economics": [
+            "technofeudalism"
+        ]
+    },
+    "Plutocratic Liberalism": {
+        "economics": [
+            "hyperconsumerism"
+        ]
+    },
+    "Autonomism": {
+        "economics": [
+            "cyber_council_planning"
+        ]
+    },
+    "Stalinism": {
+        "economics": [
+            "command_economy"
+        ]
+    },
+    "Leninism": {
+        "economics": [
+            "command_economy"
+        ]
+    },
+    "Kleptocratic Patronage": {
+        "authority": [
+            "kakistocracy"
         ]
     }
 };
