@@ -378,7 +378,7 @@ const ideologies = {
         territorial_organization: "centralism"
     },
     "Evolianism": {
-        group: "Third Position",
+        group: "Reactionary",
         color: "#3c2e4bff",
         economics: "feudalism",
         culture: "perennial_traditionalism",
@@ -465,7 +465,7 @@ const ideologies = {
         social_control: "totalism"
     },
     "Sorelianism": {
-        group: "Third Position",
+        group: "Socialist",
         color: "#4a2424ff",
         economics: ["syndicalism", "proprietary_corporatism"],
         culture: "alternative_modernism",
@@ -551,7 +551,7 @@ const ideologies = {
         nation: "pan_nationalism",
         technology: "extropianism"
     },
-    "Duginism": {
+    "Fourth Political Theory": {
         group: "Third Position",
         color: "#3d1833",
         economics: "corporatism",
@@ -703,7 +703,7 @@ const ideologies = {
         social_control: "regimentalism",
         territorial_organization: "centralism"
     },
-    "Mosleyism": {
+    "British Fascism": {
         group: "Third Position",
         color: "#1a1a36",
         economics: "corporatism",
@@ -892,7 +892,7 @@ const ideologies = {
         social_control: ["disciplinarianism", "regimentalism"],
         territorial_organization: ["hypercentralism", "centralism"]
     },
-    "Monarquia Syndicalista": {
+    "Monarcho-Syndicalism": {
         group: "Third Position",
         color: "#1b4370",
         economics: "syndicalism",
@@ -3551,7 +3551,7 @@ const ideologies = {
         ethical_values: ["collectivism", "reciprocal_ethics"],
         praxis_ideologies: "reformism"
     },
-    "Siegeism": {
+    "Siegism": {
         group: "Third Position",
         color: "#2c2c76ff",
         economics: ["dirigisme", "state_capitalism", "corporatism"],
@@ -4743,7 +4743,7 @@ const ideologies = {
         ethical_values: "collectivism",
         praxis_ideologies: ["guerrilla_warfare", "revolutionary_vanguardism"]
     },
-    "Gaddafism": {
+    "Third International Theory": {
         group: "Third Position",
         color: "#2c5b76ff",
         economics: ["state_socialism", "islamic_economics"],
@@ -5350,7 +5350,7 @@ const ideologies = {
         praxis_ideologies: ["guerrilla_warfare","bombing_campaign"],
         ethical_values: "collectivism"
     },
-    "Sovereign Labour Nationalism": {
+    "Hearthworkism": {
         group: "Third Position",
         economics: "corporatism",
         resource_management: "collective_distribution",
@@ -5359,15 +5359,15 @@ const ideologies = {
         technology: "industrialism",
         ethical_values: "collectivism"
     },
-    "Anti-Imperial Revolutionary Nationalism": {
-        group: "Socialist",
+    "Anvilism": {
+        group: "Third Position",
         economics: "state_socialism",
         resource_management: "collective_distribution",
         nation: "romantic_nationalism",
         foreign: "Isolationism",
         praxis_ideologies: "guerrilla_warfare"
     },
-    "Agrarian Revolutionary Nationalism": {
+    "Furrowism": {
         group: "Third Position",
         economics: "agrarian_socialism",
         technology: "agrarianism",
@@ -5375,14 +5375,14 @@ const ideologies = {
         nation: "ethnic_nationalism",
         authority: "partocracy"
     },
-    "Technocratic Revolutionary Nationalism": {
-        group: "Accelerationist",
+    "Forgism": {
+        group: "Third Position",
         authority: "technocracy",
         technology: ["industrialism","meliorism"],
         nation: "economic_nationalism",
         praxis_ideologies: "acceleration_strategy"
     },
-    "Cultural Revolutionary Nationalism": {
+    "Lanternism": {
         group: "Third Position",
         culture: "perennial_traditionalism",
         nation: "cultural_nationalism",
@@ -5408,6 +5408,88 @@ const ideologies = {
         culture: ["secularism"],
         philosophical_values: ["pluralism"],
         resource_management: ["universal_basic_services"]
+    },
+    "LaRouchism": {
+        group: "Socialist",
+        economics: "dirigisme",
+        technology: "industrialism",
+        authority: "technocracy"
+    },
+    "Syrian Social Nationalism": {
+        group: "Third Position",
+        nation: "pan_arabism",
+        economics: "state_socialism",
+        foreign: "irredentism",
+        culture: "secularism"
+    },
+    "Austrofascism": {
+        group: "Third Position",
+        economics: "corporatism",
+        culture: "folk_traditionalism",
+        authority: "autocracy",
+        nation: "cultural_nationalism"
+    },
+    "Crusade of Romanianism": {
+        group: "Third Position",
+        nation: "ethnic_nationalism",
+        culture: "folk_traditionalism",
+        ethical_values: "honor_ethics",
+        praxis_ideologies: "guerrilla_warfare"
+    },
+    "Archeofuturism": {
+        group: "Accelerationist",
+        technology: "prometheanism",
+        culture: "perennial_traditionalism",
+        philosophical_values: "perennialism"
+    },
+    "Chilean National Socialism": {
+        group: "Third Position",
+        economics: "corporatism",
+        nation: "cultural_nationalism",
+        authority: "partocracy",
+        praxis_ideologies: "revolutionary_vanguardism"
+    },
+    "Conservative Revolution": {
+        group: "Reactionary",
+        culture: "perennial_traditionalism",
+        authority: "stratocracy",
+        nation: "romantic_nationalism",
+        philosophical_values: "perennialism"
+    },
+    "Identitarianism": {
+        group: "Third Position",
+        nation: "ethnic_nationalism",
+        authority: "communalism",
+        social_control: "securitism"
+    },
+    "Neosocialism": {
+        group: "Socialist",
+        economics: "state_socialism",
+        authority: "technocracy",
+        technology: "industrialism",
+        praxis_ideologies: "acceleration_strategy"
+    },
+    "Nouvelle Droite": {
+        group: "Reactionary",
+        philosophical_values: "perennialism",
+        culture: "perennial_traditionalism",
+        nation: "ethnic_nationalism",
+        praxis_ideologies: "metapolitics"
+    },
+    "Russian/Limonovite National Bolshevism": {
+        group: "Third Position",
+        nation: "ethnic_nationalism",
+        economics: "state_socialism",
+        culture: "folk_traditionalism",
+        praxis_ideologies: "guerrilla_warfare"
+    },
+    "O9A": {
+        group: "Accelerationist",
+        nation: "ethnic_nationalism",
+        philosophical_values: "nietzscheanism",
+        social_control: "totalism",
+        praxis_ideologies: "acceleration_strategy",
+        ethical_values: "social_darwinism"
     }
 };
 /*
@@ -5513,7 +5595,7 @@ const ideologyFamilyProfiles = {
 // Deliberate rare exceptions: entries whose fictional/experimental framing does not
 // support a responsible default assignment across these dimensions.
 const blackSheepProfileExclusions = new Set([
-    "Siegeism",
+    "Siegism",
     "Neo-Libertarian Falangism",
     "Fireman Statism",
     "Soylentism",
@@ -5575,7 +5657,7 @@ const philosophicalSchoolAssociations = {
     "Democratic Confederalism": ["spinozism"],
     "Democratic Transhumanism": ["naturalism"],
     "Dengism": ["dialectical_materialism", "legalism", "confucianism"],
-    "Duginism": ["platonism", "perennialism", "gnosticism"],
+    "Fourth Political Theory": ["platonism", "perennialism", "gnosticism"],
     "Eco-Socialism": ["spinozism", "pantheism", "naturalism"],
     "Effective Accelerationism": ["positivism"],
     "Ego-Communism": ["nietzscheanism", "solipsism", "stirnerism", "existentialism"],
@@ -5870,7 +5952,7 @@ const praxisAssignments = {
     "Democratic Transhumanism": ["reformism"],
     "Dengism": ["reformism"],
     "Developmental Theocracy": ["reformism"],
-    "Duginism": ["metapolitics"],
+    "Fourth Political Theory": ["metapolitics"],
     "Eco-Socialism": ["community_organizing", "dual_power", "boycott"],
     "Ecofascism": ["populist_mobilization", "strategic_withdrawal"],
     "Effective Accelerationism": ["acceleration_strategy"],
@@ -5955,9 +6037,9 @@ const praxisAssignments = {
     "Minarcho-Socialism": ["dual_power"],
     "Mladorossism": ["restorationism"],
     "Mohism": ["popular_education"],
-    "Monarquia Syndicalista": ["restorationism"],
+    "Monarcho-Syndicalism": ["restorationism"],
     "Monetarism": ["reformism"],
-    "Mosleyism": ["populist_mobilization", "agitation_propaganda"],
+    "British Fascism": ["populist_mobilization", "agitation_propaganda"],
     "Mugabeism": ["populist_mobilization"],
     "Muscular Liberalism": ["reformism"],
     "Mutualism": ["mutual_aid"],
@@ -8333,7 +8415,7 @@ const addedValueAssociations = {
             "economic_nationalism"
         ]
     },
-    "Duginism": {
+    "Fourth Political Theory": {
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
@@ -8394,7 +8476,7 @@ const addedValueAssociations = {
             "economic_nationalism"
         ]
     },
-    "Mosleyism": {
+    "British Fascism": {
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
@@ -8445,7 +8527,7 @@ const addedValueAssociations = {
             "cultural_nationalism"
         ]
     },
-    "Monarquia Syndicalista": {
+    "Monarcho-Syndicalism": {
         "nation": [
             "cultural_nationalism"
         ]
@@ -8696,7 +8778,7 @@ const addedValueAssociations = {
             "pan_africanism"
         ]
     },
-    "Siegeism": {
+    "Siegism": {
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"
@@ -8945,7 +9027,7 @@ const addedValueAssociations = {
             "green_nationalism"
         ]
     },
-    "Gaddafism": {
+    "Third International Theory": {
         "nation": [
             "ultra_nationalism",
             "economic_nationalism"

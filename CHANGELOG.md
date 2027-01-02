@@ -33,6 +33,10 @@
 - Paths in the mobile layout: lanes as tabs, short category and value menus, and larger buttons.
 - The Christmas decorations switch off from 26 December, and the Merry Christmas line shows only during the season.
 
+- Eleven ideologies added: LaRouchism, Syrian Social Nationalism, Austrofascism, Crusade of Romanianism, Archeofuturism, Chilean National Socialism, Conservative Revolution, Identitarianism, Neosocialism, Nouvelle Droite, and Russian/Limonovite National Bolshevism.
+
+- Ideology added: O9A (Accelerationist), described as the Order of Nine Angles, with a black-disc icon of its symbol. The description states that it is a neo-Nazi occult network linked to violence, and that it is included for classification, not endorsed.
+
 ### Changed
 - Version label is 2.2 everywhere the site shows a version.
 - Neo-Industrialism (formerly Developmentalism) moved from Economics to Technology. Its icon has a black ring and its description is shorter.
@@ -47,6 +51,10 @@
 - Quiz answers describe positions, not ideology names.
 
 - Value pages: the ideology panel is hidden for values held by fewer than three ideologies. Values held by one ideology show a sentence in their bio naming the theory they belong to, instead of listing the ideology.
+
+- Renamed: Siegeism to Siegism, Mosleyism to British Fascism, Gaddafism to Third International Theory, Monarquia Syndicalista to Monarcho-Syndicalism, and Duginism to Fourth Political Theory.
+- The five Revolutionary Nationalism sects are renamed: Hearthworkism, Anvilism, Furrowism, Forgism, and Lanternism. They are grouped under Third Position.
+- Evolianism moved to Reactionary, and Sorelianism moved to Socialism.
 
 ### Removed
 - **Doctrine builder**: the page and its menu card are removed. Custom results is the place for building a result.
