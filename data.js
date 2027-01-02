@@ -9347,3 +9347,18 @@ subCategories.religion = {
     ]
 };
 categoryTitles.religion = "Religion";
+
+/* origin sentences for values held by a single ideology; shown in the bio instead of the ideology (v2.2) */
+const valueOrigins = {
+    "austrian_economics": "Part of the Austrian economics tradition of Carl Menger, Ludwig von Mises and Friedrich Hayek.",
+    "social_credit": "Part of the social credit theory of C. H. Douglas.",
+    "mohism": "Part of the doctrines of the Mohist school of ancient China.",
+    "obscurantism": "Part of the obscurantist theory of knowledge and its limits.",
+    "dilettantism": "Part of the dilettantist theory of amateur engagement with public life.",
+    "state_ownership_of_wealth": "Part of the Popular State theory proposed by Franco Freda.",
+    "enterprise_management_committees": "Part of the Popular State theory proposed by Franco Freda.",
+    "single_state_bank": "Part of the Popular State theory proposed by Franco Freda.",
+    "hierocracy": "Part of the Popular State theory proposed by Franco Freda.",
+    "appointed_councils": "Part of the Popular State theory proposed by Franco Freda.",
+    "metaphysical_statism": "Part of the Popular State theory proposed by Franco Freda."
+};

@@ -75,6 +75,8 @@
                 const v = (ideologies[name] || {})[cat];
                 return v != null && (Array.isArray(v) ? v : [v]).includes(id);
             });
+            // fewer than three ideologies: no panel (a single-ideology value gets an origin sentence in its bio instead)
+            if (holders.length < 3) return;
             const box = document.createElement('div');
             box.className = 'description-box';
             box.style.marginTop = '20px';
@@ -299,7 +301,9 @@
                 const descBox = document.createElement('div');
                 descBox.className = 'description-box';
                 const p = document.createElement('p');
-                p.innerText = I18n.getDescription(id);
+                const holderCount = cat ? Object.keys(ideologies).filter(name => { const v = (ideologies[name] || {})[cat]; return v != null && (Array.isArray(v) ? v : [v]).includes(id); }).length : 0;
+                const origin = (holderCount === 1 && typeof valueOrigins !== 'undefined' && valueOrigins[id]) ? ' ' + valueOrigins[id] : '';
+                p.innerText = I18n.getDescription(id) + origin;
                 descBox.appendChild(p);
                 container.appendChild(descBox);
 

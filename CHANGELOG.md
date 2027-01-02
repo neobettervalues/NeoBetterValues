@@ -46,6 +46,8 @@
 - Every value is held by at least two ideologies, except values made for a single ideology.
 - Quiz answers describe positions, not ideology names.
 
+- Value pages: the ideology panel is hidden for values held by fewer than three ideologies. Values held by one ideology show a sentence in their bio naming the theory they belong to, instead of listing the ideology.
+
 ### Removed
 - **Doctrine builder**: the page and its menu card are removed. Custom results is the place for building a result.
 - **Revolutionary Nationalism** as a single ideology: replaced by the five sects above.
