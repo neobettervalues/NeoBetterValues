@@ -18,7 +18,6 @@ const categoryTitles = {
 const categoryValues = {
     economics: [
         "social_market",
-        "rhine_capitalism",
         "paternalistic_capitalism",
         "social_solidarity_economy",
         "ordnungspolitik",
@@ -90,7 +89,6 @@ const categoryValues = {
     ],
     authority: [
         "theocracy",
-        "absolute",
         "religious_authoritarianism",
         "autocracy",
         "anarchism",
@@ -218,7 +216,7 @@ const categoryValues = {
 
 const subCategories = {
     "economics": {
-        "welfare": ["social_market", "rhine_capitalism", "paternalistic_capitalism", "social_solidarity_economy", "ordnungspolitik", "residualism", "basic_income_capitalism", "ghent_system"],
+        "welfare": ["social_market", "paternalistic_capitalism", "social_solidarity_economy", "ordnungspolitik", "residualism", "basic_income_capitalism", "ghent_system"],
         "regulated": ["state_capitalism", "dirigisme", "keynesianism", "third_way", "neo_corporatism", "cameralism", "corporatocracy"],
         "free_cap": ["laissez_faire"],
         "socialists": ["state_socialism", "free_socialism", "communization", "utopian_socialism", "syndicalism", "guild_socialism", "parecon", "cybernetic_socialism"],
@@ -243,7 +241,7 @@ const subCategories = {
         "anti_moral": ["amoralism"]
     },
     "authority": {
-        "divine": ["theocracy", "absolute", "religious_authoritarianism"],
+        "divine": ["theocracy", "religious_authoritarianism"],
         "auth": ["autocracy", "partocracy", "stratocracy", "technocracy", "meritocracy", "aristocracy", "neocameralism", "oligarchy", "semi_constitutional"],
         "mainstreampower": ["parliamentary_democracy", "presidential_democracy", "semi_presidential_democracy", "referendum_democracy", "councilism", "communalism", "digital_democracy", "minarchism", "constitutional", "demarchy", "ochlocracy"],
         "functional_rep": ["syndicracy"],
@@ -590,7 +588,7 @@ const ideologies = {
     "Social Nationalism": {
         group: "Third Position",
         color: "#592834",
-        economics: ["rhine_capitalism", "social_market"],
+        economics: ["social_market", "social_market"],
         resource_management: ["Progressive_Taxation", "mixed_lvt"],
         culture: ["traditionalist_conservatism", "religious_traditionalism"],
         authority: ["parliamentary_democracy", "partocracy"],
@@ -765,7 +763,7 @@ const ideologies = {
         color: "#822424ff",
         economics: ["distributism", "corporatism"],
         culture: "religious_traditionalism",
-        authority: "absolute",
+        authority: "autocracy",
         nation: "religious_nationalism",
         social_control: "legal_moralism",
         territorial_organization: ["regionalism", "federalism"]
@@ -775,7 +773,7 @@ const ideologies = {
         color: "#1d233dff",
         economics: ["cameralism", "feudalism", "dirigisme", "state_capitalism"],
         culture: "traditionalist_conservatism",
-        authority: "absolute",
+        authority: "autocracy",
         nation: "cultural_nationalism",
         foreign: "Realpolitik",
         technology: ["industrialism", "instrumentalism"]
@@ -805,7 +803,7 @@ const ideologies = {
         color: "#1a1e36ff",
         economics: ["state_capitalism"],
         culture: "neoreactionaryism",
-        authority: "absolute",
+        authority: "autocracy",
         nation: "cultural_nationalism",
         foreign: "Realpolitik"
     },
@@ -824,7 +822,7 @@ const ideologies = {
         color: "#2a2d47ff",
         economics: "feudalism",
         culture: ["religious_traditionalism", "traditionalist_conservatism"],
-        authority: "absolute",
+        authority: "autocracy",
         nation: "cultural_nationalism",
         foreign: ["Non_Interventionism", "Isolationism", "armed_neutrality"],
         technology: "neoluddism",
@@ -864,14 +862,14 @@ const ideologies = {
         color: "#1c2e47",
         economics: "state_socialism",
         culture: ["traditionalist_conservatism", "religious_traditionalism"],
-        authority: "absolute",
+        authority: "autocracy",
         nation: "civilizationism",
         social_control: "regimentalism"
     },
     "National Social Capitalism": {
         group: "Reactionary",
         color: "#635324",
-        economics: ["social_market", "rhine_capitalism"],
+        economics: ["social_market", "social_market"],
         resource_management: ["Progressive_Taxation", "mixed_lvt"],
         culture: ["reactionaryism", "traditionalist_conservatism"],
         authority: ["autocracy", "parliamentary_democracy"],
@@ -1053,7 +1051,7 @@ const ideologies = {
     "Neo-Gaullism": {
         group: "Conservative",
         color: "#1f569c",
-        economics: ["rhine_capitalism"],
+        economics: ["social_market"],
         culture: "liberal_conservatism",
         authority: "semi_presidential_democracy",
         nation: "civic_nationalism",
@@ -1117,7 +1115,7 @@ const ideologies = {
     "Kjærsgaardism": {
         group: "Conservative",
         color: "#8c2e2e",
-        economics: ["rhine_capitalism"],
+        economics: ["social_market"],
         resource_management: "Progressive_Taxation",
         culture: "traditionalist_conservatism",
         authority: "parliamentary_democracy",
@@ -1299,7 +1297,7 @@ const ideologies = {
     "Davos System": {
         group: "Centrist",
         color: "#00487c",
-        economics: ["rhine_capitalism", "third_way"],
+        economics: ["social_market", "third_way"],
         resource_management: ["mixed_lvt", "Progressive_Taxation"],
         culture: ["progressivism", "civil_liberalism"],
         authority: "technocracy",
@@ -1328,7 +1326,7 @@ const ideologies = {
     "Social Democracy": {
         group: "Centre-Left",
         color: "#FF3333",
-        economics: ["social_market", "rhine_capitalism", "keynesianism", "ghent_system"],
+        economics: ["social_market", "social_market", "keynesianism", "ghent_system"],
         resource_management: ["Progressive_Taxation", "mixed_lvt"],
         culture: "social_progressivism",
         authority: "parliamentary_democracy",
@@ -1341,7 +1339,7 @@ const ideologies = {
     "Conservative Social Democracy": {
         group: "Centre-Left",
         color: "#c92b2bff",
-        economics: ["social_market", "rhine_capitalism", "keynesianism", "ghent_system"],
+        economics: ["social_market", "social_market", "keynesianism", "ghent_system"],
         resource_management: ["Progressive_Taxation", "mixed_lvt"],
         culture: "conservatism",
         authority: "parliamentary_democracy",
@@ -1392,7 +1390,7 @@ const ideologies = {
     "Progressive Corporatism": {
         group: "Centre-Left",
         color: "#c74242ff",
-        economics: ["neo_corporatism", "rhine_capitalism", "ghent_system"],
+        economics: ["neo_corporatism", "social_market", "ghent_system"],
         resource_management: ["Progressive_Taxation", "mixed_lvt"],
         culture: "social_progressivism",
         authority: "parliamentary_democracy",
@@ -1528,7 +1526,7 @@ const ideologies = {
     "Social-Helveticism": {
         group: "Centre-Left",
         color: "#cf3838",
-        economics: ["social_market", "rhine_capitalism", "keynesianism"],
+        economics: ["social_market", "social_market", "keynesianism"],
         resource_management: ["Progressive_Taxation", "mixed_lvt"],
         culture: "social_progressivism",
         authority: "referendum_democracy",
@@ -3237,7 +3235,7 @@ const ideologies = {
         economics: ["state_capitalism"],
         resource_management: "Confiscatory_Taxation",
         culture: "religious_traditionalism",
-        authority: "absolute",
+        authority: "autocracy",
         nation: "ethnic_nationalism",
         foreign: "Isolationism",
         technology: "industrialism",
@@ -5051,7 +5049,7 @@ const ideologies = {
         praxis_ideologies: "mass_party_building"
     },
 
-    /* ideologies that tie the nationalism and other newer values to a position (v2.1) */
+    /* ideologies that tie the nationalism and other newer values to a position (v2.2) */
     "Kleptocratic Patronage": {
         group: "Dystopian",
         color: "#76392cff",
@@ -5100,13 +5098,13 @@ const ideologies = {
         group: "Conservative",
         color: "#76522cff",
         nation: "dynastic_loyalty",
-        authority: "absolute",
+        authority: "autocracy",
         culture: "folk_traditionalism"
     },
     "Liberal Nationalism": {
         group: "Liberal",
         color: "#76302cff",
-        nation: "liberal_nationalism",
+        nation: "civic_nationalism",
         culture: "civil_liberalism",
         authority: "constitutional",
         social_control: "civil_libertarianism"
@@ -5159,7 +5157,7 @@ const ideologies = {
     "Heritage Nationalism": {
         group: "Conservative",
         color: "#72762cff",
-        nation: "heritage_nationalism",
+        nation: "cultural_nationalism",
         culture: "folk_traditionalism",
         authority: "constitutional"
     },
@@ -5213,7 +5211,7 @@ const ideologies = {
         color: "#765f2cff",
         nation: "egoism",
         technology: "transhumanism",
-        authority: ["anarcho_monarchism", "absolute"],
+        authority: ["anarcho_monarchism", "autocracy"],
     },
 
     "Dixieland Separatism": {
@@ -5255,7 +5253,7 @@ const ideologies = {
         resource_management: "collective_distribution",
         culture: "folk_traditionalism",
         authority: "organic_state",
-        nation: "heritage_nationalism",
+        nation: "cultural_nationalism",
         foreign: "autarky",
         technology: "industrialism",
         social_control: "regimentalism",
@@ -5289,7 +5287,7 @@ const ideologies = {
         economics: ["state_ownership_of_wealth", "enterprise_management_committees"],
         philosophical_values: "metaphysical_statism",
         authority: ["hierocracy", "appointed_councils"],
-        praxis_ideologies: "accelerated_collapse",
+        praxis_ideologies: "acceleration_strategy",
         resource_management: "single_state_bank"
     },
 
@@ -5317,6 +5315,99 @@ const ideologies = {
         philosophical_values: "existentialism",
         ethical_values: "authenticity",
         praxis_ideologies: "acceleration_strategy"
+    },
+
+    "Metaxism": {
+        group: "Conservative",
+        economics: "corporatism",
+        resource_management: "Progressive_Taxation",
+        culture: "religious_traditionalism",
+        authority: ["organic_state","autocracy"],
+        nation: ["cultural_nationalism","religious_nationalism","organic_nationalism"],
+        foreign: ["armed_neutrality","Realpolitik"],
+        technology: ["meliorism","industrialism","agrarianism"],
+        social_control: ["disciplinarianism","securitism"],
+        territorial_organization: "centralism",
+        philosophical_values: "organicism",
+        ethical_values: "collectivism",
+        praxis_ideologies: "agitation_propaganda"
+    },
+    "Pol-Potism": {
+        group: "Dystopian",
+        economics: ["agrarian_socialism","state_socialism"],
+        resource_management: "collective_distribution",
+        culture: "folk_traditionalism",
+        authority: ["autocracy","partocracy","kakistocracy"],
+        nation: ["class_nationalism","ethnic_nationalism"],
+        foreign: ["autarky","Isolationism"],
+        technology: ["agrarianism","neoluddism","degrowth"],
+        social_control: ["education_for_production","popular_militia","youth_labour_houses","disciplinarianism","totalism"],
+        ethical_values: ["differentiated_freedom","collectivism"],
+        praxis_ideologies: ["revolutionary_vanguardism","guerrilla_warfare"]
+    },
+    "Symbionese Liberation Army": {
+        group: "Left-Anarchist",
+        praxis_ideologies: ["guerrilla_warfare","bombing_campaign"],
+        ethical_values: "collectivism"
+    },
+    "Sovereign Labour Nationalism": {
+        group: "Third Position",
+        economics: "corporatism",
+        resource_management: "collective_distribution",
+        authority: "organic_state",
+        nation: "cultural_nationalism",
+        technology: "industrialism",
+        ethical_values: "collectivism"
+    },
+    "Anti-Imperial Revolutionary Nationalism": {
+        group: "Socialist",
+        economics: "state_socialism",
+        resource_management: "collective_distribution",
+        nation: "romantic_nationalism",
+        foreign: "Isolationism",
+        praxis_ideologies: "guerrilla_warfare"
+    },
+    "Agrarian Revolutionary Nationalism": {
+        group: "Third Position",
+        economics: "agrarian_socialism",
+        technology: "agrarianism",
+        culture: "folk_traditionalism",
+        nation: "ethnic_nationalism",
+        authority: "partocracy"
+    },
+    "Technocratic Revolutionary Nationalism": {
+        group: "Accelerationist",
+        authority: "technocracy",
+        technology: ["industrialism","meliorism"],
+        nation: "economic_nationalism",
+        praxis_ideologies: "acceleration_strategy"
+    },
+    "Cultural Revolutionary Nationalism": {
+        group: "Third Position",
+        culture: "perennial_traditionalism",
+        nation: "cultural_nationalism",
+        philosophical_values: "perennialism",
+        ethical_values: "honor_ethics",
+        praxis_ideologies: "agitation_propaganda"
+    },
+    "Deliberative Republicanism": {
+        group: "Centrist",
+        authority: ["deliberative_democracy","sortition","participatory_budgeting"]
+    },
+    "Consociational Federalism": {
+        group: "Centrist",
+        authority: ["consociationalism"],
+        philosophical_values: ["pluralism"]
+    },
+    "Solidarist Republic": {
+        group: "Conservative",
+        philosophical_values: ["solidarism","eudaimonia"]
+    },
+    "Secular Pluralism": {
+        group: "Liberal",
+        culture: ["secularism"],
+        philosophical_values: ["pluralism"],
+        resource_management: ["universal_basic_services"]
     }
 };
 /*
@@ -6029,7 +6120,6 @@ for (const [name, data] of Object.entries(ideologies)) {
 const iconSources = {
     // economics
     "social_market": "https://www.reddit.com/r/vexillology/comments/lawj47/social_democracy_flag/",
-    "rhine_capitalism": "",
     "paternalistic_capitalism": "https://wiki.polcompball.co.uk/Paternalistic_Conservatism",
     "social_solidarity_economy": "https://www.itcilo.org/courses/mooc-social-and-solidarity-economy",
     "ordnungspolitik": "https://wiki.polcompball.co.uk/Ordo-Liberalism",
@@ -6098,7 +6188,6 @@ const iconSources = {
 
     // authority
     "theocracy": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Holy_See_(vatican.va).svg",
-    "absolute": "",
     "ethical_statism": "https://commons.wikimedia.org/wiki/File:Flag_of_the_National_Fascist_Party_(PNF)_variant_2.svg",
     "religious_authoritarianism": "https://commons.wikimedia.org/wiki/File:Cross_Santiago.svg",
     "autocracy": "",
@@ -6282,6 +6371,7 @@ const iconSources = {
 // NeoBetterValues icon handling. Raster artwork is used where supplied.
 // New-category icons remain N/A until an actual icon has been supplied and confirmed.
 const valueIconExtensions = {
+    "minarchism": "png",
     "council_planning": "png",
     proprietary_corporatism: "png",
     dual_power: "png",
@@ -6395,20 +6485,36 @@ const addedValues = {
         "state_ownership_of_wealth",
         "enterprise_management_committees",
         "national_distributism",
-        "social_credit"
+        "social_credit",
+        "ethnic_distributism",
+        "cooperative_ownership"
     ],
     "resource_management": [
         "wealth_tax",
         "ubi_dividend",
         "sovereign_wealth_fund",
         "tripartite_taxation",
-        "single_state_bank"
+        "single_state_bank",
+        "ability_to_pay_taxation",
+        "benefit_principle",
+        "neutral_taxation",
+        "optimal_taxation",
+        "single_tax",
+        "seigniorage",
+        "resource_dividend",
+        "negative_income_taxation",
+        "sovereign_wealth_financing",
+        "user_fee_financing",
+        "selective_taxation",
+        "universal_basic_services",
+        "carbon_dividend"
     ],
     "culture": [
         "libertinism",
         "puritanism",
         "folk_traditionalism",
-        "futurism"
+        "futurism",
+        "secularism"
     ],
     "authority": [
         "epistocracy",
@@ -6420,24 +6526,33 @@ const addedValues = {
         "elective_dictatorship",
         "organic_state",
         "hierocracy",
-        "appointed_councils"
+        "appointed_councils",
+        "ethnocracy",
+        "participatory_budgeting",
+        "sortition",
+        "deliberative_democracy",
+        "consociationalism",
+        "sociocracy"
     ],
     "nation": [
         "constitutional_patriotism",
         "localism",
         "assimilationism",
         "dynastic_loyalty",
-        "liberal_nationalism",
         "regional_nationalism",
         "linguistic_nationalism",
         "ultra_nationalism",
         "patriotic_nationalism",
         "economic_nationalism",
         "state_nationalism",
-        "heritage_nationalism",
         "green_nationalism",
         "organic_nationalism",
-        "class_nationalism"
+        "class_nationalism",
+        "black_nationalism",
+        "white_nationalism",
+        "white_separatism",
+        "pan_arabism",
+        "pan_africanism"
     ],
     "foreign": [
         "non_alignment",
@@ -6469,7 +6584,10 @@ const addedValues = {
         "supranational_union"
     ],
     "praxis_ideologies": [
-        "accelerated_collapse"
+        "bombing_campaign",
+        "indiscriminate_bombing",
+        "rampage_attacks",
+        "targeted_killings"
     ],
     "ethical_values": [
         "social_darwinism",
@@ -6481,7 +6599,15 @@ const addedValues = {
         "augustinianism",
         "organicism",
         "metaphysical_statism",
-        "integral_humanism"
+        "integral_humanism",
+        "theism",
+        "atheism",
+        "agnosticism",
+        "deism",
+        "carlylism",
+        "solidarism",
+        "eudaimonia",
+        "pluralism"
     ]
 };
 
@@ -6492,7 +6618,8 @@ const addedValueGroups = {
             "gift_economy",
             "energy_accounting",
             "stakeholder_capitalism",
-            "social_credit"
+            "social_credit",
+            "cooperative_ownership"
         ],
         "welfare": [
             "kleptocracy",
@@ -6510,7 +6637,8 @@ const addedValueGroups = {
             "cyber_council_planning"
         ],
         "distributist": [
-            "national_distributism"
+            "national_distributism",
+            "ethnic_distributism"
         ]
     },
     "resource_management": {
@@ -6521,7 +6649,28 @@ const addedValueGroups = {
         ],
         "standard_tax": [
             "tripartite_taxation",
-            "single_state_bank"
+            "single_state_bank",
+            "ability_to_pay_taxation",
+            "benefit_principle",
+            "neutral_taxation",
+            "optimal_taxation"
+        ],
+        "georgist_tax": [
+            "single_tax"
+        ],
+        "state_revenue": [
+            "seigniorage",
+            "resource_dividend",
+            "sovereign_wealth_financing",
+            "carbon_dividend"
+        ],
+        "redistributive_tax": [
+            "negative_income_taxation",
+            "selective_taxation",
+            "universal_basic_services"
+        ],
+        "indirect_tax": [
+            "user_fee_financing"
         ]
     },
     "culture": {
@@ -6535,16 +6684,20 @@ const addedValueGroups = {
         "neoold": [
             "futurism"
         ],
-        "progressive": []
+        "progressive": [
+            "secularism"
+        ]
     },
     "authority": {
         "mainstreampower": [
             "epistocracy",
             "kritarchy",
-            "participatory_democracy"
+            "participatory_democracy",
+            "consociationalism"
         ],
         "auth": [
-            "elective_monarchy"
+            "elective_monarchy",
+            "ethnocracy"
         ],
         "divine": [
             "kakistocracy",
@@ -6553,6 +6706,14 @@ const addedValueGroups = {
             "organic_state",
             "hierocracy",
             "appointed_councils"
+        ],
+        "functional_rep": [
+            "participatory_budgeting",
+            "sortition",
+            "deliberative_democracy"
+        ],
+        "anarch": [
+            "sociocracy"
         ]
     },
     "nation": {
@@ -6571,11 +6732,14 @@ const addedValueGroups = {
             "patriotic_nationalism",
             "economic_nationalism",
             "state_nationalism",
-            "heritage_nationalism",
-            "green_nationalism"
+            "green_nationalism",
+            "black_nationalism",
+            "white_nationalism",
+            "white_separatism",
+            "pan_arabism",
+            "pan_africanism"
         ],
         "sub": [
-            "liberal_nationalism",
             "regional_nationalism",
             "linguistic_nationalism"
         ]
@@ -6630,8 +6794,12 @@ const addedValueGroups = {
         ]
     },
     "praxis_ideologies": {
-        "institutional": [
-            "accelerated_collapse"
+        "institutional": [],
+        "insurrectionary": [
+            "bombing_campaign",
+            "indiscriminate_bombing",
+            "rampage_attacks",
+            "targeted_killings"
         ]
     },
     "ethical_values": {
@@ -6645,13 +6813,23 @@ const addedValueGroups = {
             "obscurantism",
             "dilettantism",
             "augustinianism",
-            "metaphysical_statism"
+            "metaphysical_statism",
+            "eudaimonia"
         ],
         "worldview": [
-            "organicism"
+            "organicism",
+            "theism",
+            "atheism",
+            "agnosticism",
+            "deism"
         ],
         "humanist": [
             "integral_humanism"
+        ],
+        "political_thought": [
+            "carlylism",
+            "solidarism",
+            "pluralism"
         ]
     }
 };
@@ -6705,14 +6883,12 @@ const addedValueSources = {
     "managerialism": "https://en.wikipedia.org/wiki/Managerialism",
     "natural_hierarchy": "https://en.wikipedia.org/wiki/Social_hierarchy",
     "corporate_order": "https://en.wikipedia.org/wiki/Corporate_state",
-    "liberal_nationalism": "https://en.wikipedia.org/wiki/Liberal_nationalism",
     "regional_nationalism": "https://en.wikipedia.org/wiki/Regionalism_(politics)",
     "linguistic_nationalism": "https://en.wikipedia.org/wiki/Nationalism",
     "ultra_nationalism": "https://en.wikipedia.org/wiki/Ultranationalism",
     "patriotic_nationalism": "https://en.wikipedia.org/wiki/Patriotism",
     "economic_nationalism": "https://en.wikipedia.org/wiki/Economic_nationalism",
     "state_nationalism": "https://en.wikipedia.org/wiki/Nationalism",
-    "heritage_nationalism": "https://en.wikipedia.org/wiki/Cultural_heritage",
     "green_nationalism": "https://en.wikipedia.org/wiki/Green_politics",
     "austrian_economics": "https://en.wikipedia.org/wiki/Austrian_school",
     "modern_monetary_theory": "https://en.wikipedia.org/wiki/Modern_monetary_theory",
@@ -6732,12 +6908,46 @@ const addedValueSources = {
     "popular_militia": "https://en.wikipedia.org/wiki/Franco_Freda",
     "differentiated_freedom": "https://en.wikipedia.org/wiki/Franco_Freda",
     "metaphysical_statism": "https://en.wikipedia.org/wiki/Franco_Freda",
-    "accelerated_collapse": "https://en.wikipedia.org/wiki/Franco_Freda",
     "class_nationalism": "https://en.wikipedia.org/wiki/Class_consciousness",
     "integral_humanism": "https://en.wikipedia.org/wiki/Integral_humanism",
     "national_distributism": "https://en.wikipedia.org/wiki/Distributism",
     "social_credit": "https://en.wikipedia.org/wiki/Social_credit",
-    "developmental_autonomy": "https://en.wikipedia.org/wiki/Autonomy"
+    "developmental_autonomy": "https://en.wikipedia.org/wiki/Autonomy",
+    "black_nationalism": "https://en.wikipedia.org/wiki/Black_Nationalism",
+    "white_nationalism": "https://en.wikipedia.org/wiki/White_Nationalism",
+    "white_separatism": "https://en.wikipedia.org/wiki/White_Separatism",
+    "pan_arabism": "https://en.wikipedia.org/wiki/Pan-Arabism",
+    "pan_africanism": "https://en.wikipedia.org/wiki/Pan-Africanism",
+    "ethnic_distributism": "https://en.wikipedia.org/wiki/Ethnic_Distributism",
+    "ethnocracy": "https://en.wikipedia.org/wiki/Ethnocracy",
+    "carlylism": "https://en.wikipedia.org/wiki/Carlylism",
+    "ability_to_pay_taxation": "https://en.wikipedia.org/wiki/Ability-to-Pay_Taxation",
+    "benefit_principle": "https://en.wikipedia.org/wiki/Benefit_Principle",
+    "neutral_taxation": "https://en.wikipedia.org/wiki/Neutral_Taxation",
+    "optimal_taxation": "https://en.wikipedia.org/wiki/Optimal_Taxation",
+    "single_tax": "https://en.wikipedia.org/wiki/Single_Tax",
+    "seigniorage": "https://en.wikipedia.org/wiki/Seigniorage",
+    "resource_dividend": "https://en.wikipedia.org/wiki/Resource_Dividend",
+    "negative_income_taxation": "https://en.wikipedia.org/wiki/Negative_Income_Taxation",
+    "sovereign_wealth_financing": "https://en.wikipedia.org/wiki/Sovereign_Wealth_Financing",
+    "user_fee_financing": "https://en.wikipedia.org/wiki/User-Fee_Financing",
+    "selective_taxation": "https://en.wikipedia.org/wiki/Selective_Taxation",
+    "bombing_campaign": "https://en.wikipedia.org/wiki/Bombing_Campaign",
+    "indiscriminate_bombing": "https://en.wikipedia.org/wiki/Indiscriminate_Bombing",
+    "rampage_attacks": "https://en.wikipedia.org/wiki/Rampage_Attacks",
+    "targeted_killings": "https://en.wikipedia.org/wiki/Targeted_Killings",
+    "participatory_budgeting": "https://en.wikipedia.org/wiki/Participatory_Budgeting",
+    "sortition": "https://en.wikipedia.org/wiki/Sortition",
+    "deliberative_democracy": "https://en.wikipedia.org/wiki/Deliberative_Democracy",
+    "consociationalism": "https://en.wikipedia.org/wiki/Consociationalism",
+    "sociocracy": "https://en.wikipedia.org/wiki/Sociocracy",
+    "cooperative_ownership": "https://en.wikipedia.org/wiki/Cooperative_Ownership",
+    "universal_basic_services": "https://en.wikipedia.org/wiki/Universal_Basic_Services",
+    "carbon_dividend": "https://en.wikipedia.org/wiki/Carbon_Dividend",
+    "solidarism": "https://en.wikipedia.org/wiki/Solidarism",
+    "eudaimonia": "https://en.wikipedia.org/wiki/Eudaimonia",
+    "pluralism": "https://en.wikipedia.org/wiki/Pluralism",
+    "secularism": "https://en.wikipedia.org/wiki/Secularism"
 };
 
 const addedValueAssociations = {
@@ -6747,7 +6957,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -6773,6 +6983,9 @@ const addedValueAssociations = {
         ],
         "authority": [
             "ochlocracy"
+        ],
+        "philosophical_values": [
+            "atheism"
         ]
     },
     "Anarcho-Primitivism": {
@@ -6790,7 +7003,7 @@ const addedValueAssociations = {
             "city_state"
         ],
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Austrian Economics": {
@@ -6803,13 +7016,13 @@ const addedValueAssociations = {
             "elective_monarchy"
         ],
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Bleeding-Heart Liberalism": {
         "nation": [
             "constitutional_patriotism",
-            "liberal_nationalism"
+            "civic_nationalism"
         ],
         "social_control": [
             "rehabilitationism"
@@ -6828,7 +7041,7 @@ const addedValueAssociations = {
             "elective_monarchy"
         ],
         "nation": [
-            "heritage_nationalism",
+            "cultural_nationalism",
             "dynastic_loyalty"
         ],
         "social_control": [
@@ -6842,10 +7055,20 @@ const addedValueAssociations = {
         "philosophical_values": [
             "augustinianism",
             "integral_humanism",
-            "organicism"
+            "organicism",
+            "solidarism"
         ],
         "nation": [
             "economic_nationalism"
+        ],
+        "religion": [
+            "christianity",
+            "catholicism",
+            "byzantine_catholicism",
+            "systematic_theology",
+            "augustinian_theology",
+            "thomistic_theology",
+            "scholasticism"
         ]
     },
     "Christian Democracy": {
@@ -6864,10 +7087,27 @@ const addedValueAssociations = {
         "philosophical_values": [
             "augustinianism",
             "integral_humanism",
-            "organicism"
+            "organicism",
+            "theism",
+            "carlylism",
+            "solidarism",
+            "eudaimonia"
         ],
         "nation": [
             "economic_nationalism"
+        ],
+        "religion": [
+            "christianity",
+            "protestantism",
+            "byzantine_catholicism",
+            "lutheranism",
+            "anglicanism",
+            "methodism",
+            "systematic_theology",
+            "augustinian_theology"
+        ],
+        "authority": [
+            "consociationalism"
         ]
     },
     "Christian Social Democracy": {
@@ -6891,6 +7131,10 @@ const addedValueAssociations = {
         ],
         "nation": [
             "economic_nationalism"
+        ],
+        "authority": [
+            "sortition",
+            "deliberative_democracy"
         ]
     },
     "Clerical Conservatism": {
@@ -6902,7 +7146,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -6916,7 +7160,9 @@ const addedValueAssociations = {
     },
     "Communalism": {
         "authority": [
-            "participatory_democracy"
+            "participatory_democracy",
+            "sortition",
+            "sociocracy"
         ],
         "nation": [
             "localism"
@@ -6953,7 +7199,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7031,14 +7277,25 @@ const addedValueAssociations = {
     },
     "Democratic Socialism": {
         "resource_management": [
-            "wealth_tax"
+            "wealth_tax",
+            "seigniorage",
+            "resource_dividend",
+            "sovereign_wealth_financing",
+            "selective_taxation"
         ],
         "social_control": [
             "rehabilitationism",
             "managerialism"
         ],
         "economics": [
-            "modern_monetary_theory"
+            "modern_monetary_theory",
+            "cooperative_ownership"
+        ],
+        "religion": [
+            "liberation_theology"
+        ],
+        "authority": [
+            "participatory_budgeting"
         ]
     },
     "Dengism": {
@@ -7078,7 +7335,7 @@ const addedValueAssociations = {
             "elective_monarchy"
         ],
         "nation": [
-            "heritage_nationalism",
+            "cultural_nationalism",
             "dynastic_loyalty"
         ]
     },
@@ -7093,7 +7350,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7114,13 +7371,22 @@ const addedValueAssociations = {
         ],
         "culture": [
             "traditional_progressivism"
+        ],
+        "religion": [
+            "buddhism",
+            "hinduism",
+            "theravada",
+            "mahayana",
+            "vajrayana",
+            "vaishnavism",
+            "shaivism"
         ]
     },
     "Gaullism": {
         "nation": [
             "assimilationism",
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ],
         "foreign": [
@@ -7202,7 +7468,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7212,7 +7478,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7245,7 +7511,7 @@ const addedValueAssociations = {
     "Liberal Internationalism": {
         "nation": [
             "constitutional_patriotism",
-            "liberal_nationalism"
+            "civic_nationalism"
         ],
         "foreign": [
             "collective_security"
@@ -7259,7 +7525,7 @@ const addedValueAssociations = {
             "epistocracy"
         ],
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Libertarian Conservatism": {
@@ -7280,10 +7546,18 @@ const addedValueAssociations = {
             "gift_economy"
         ],
         "authority": [
-            "participatory_democracy"
+            "participatory_democracy",
+            "participatory_budgeting",
+            "sociocracy"
         ],
         "social_control": [
             "developmental_autonomy"
+        ],
+        "religion": [
+            "liberation_theology"
+        ],
+        "resource_management": [
+            "selective_taxation"
         ]
     },
     "Minarcho-Avaritionism": {
@@ -7297,6 +7571,15 @@ const addedValueAssociations = {
         ],
         "technology": [
             "developmentalism"
+        ],
+        "religion": [
+            "islam",
+            "sunni_islam",
+            "shia_islam",
+            "sufism"
+        ],
+        "nation": [
+            "pan_arabism"
         ]
     },
     "National Bolshevism": {
@@ -7311,7 +7594,7 @@ const addedValueAssociations = {
         "nation": [
             "assimilationism",
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7330,7 +7613,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7338,7 +7621,7 @@ const addedValueAssociations = {
         "nation": [
             "assimilationism",
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7357,7 +7640,7 @@ const addedValueAssociations = {
             "meliorism"
         ],
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Nkrumaism": {
@@ -7366,6 +7649,10 @@ const addedValueAssociations = {
         ],
         "technology": [
             "developmentalism"
+        ],
+        "nation": [
+            "black_nationalism",
+            "pan_africanism"
         ]
     },
     "Nordic Model": {
@@ -7395,7 +7682,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7407,7 +7694,7 @@ const addedValueAssociations = {
             "meliorism"
         ],
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Paleoconservatism": {
@@ -7416,7 +7703,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7444,7 +7731,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7465,7 +7752,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7485,7 +7772,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7494,7 +7781,17 @@ const addedValueAssociations = {
             "meliorism"
         ],
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
+        ],
+        "resource_management": [
+            "universal_basic_services",
+            "carbon_dividend"
+        ],
+        "philosophical_values": [
+            "pluralism"
+        ],
+        "culture": [
+            "secularism"
         ]
     },
     "Proutism": {
@@ -7514,8 +7811,11 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
+        ],
+        "religion": [
+            "orthodoxy"
         ]
     },
     "Radicalism": {
@@ -7527,7 +7827,7 @@ const addedValueAssociations = {
     "Rawlsianism": {
         "nation": [
             "constitutional_patriotism",
-            "liberal_nationalism"
+            "civic_nationalism"
         ],
         "technology": [
             "meliorism"
@@ -7539,7 +7839,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7551,7 +7851,7 @@ const addedValueAssociations = {
         "nation": [
             "localism",
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7561,7 +7861,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -7590,7 +7890,7 @@ const addedValueAssociations = {
             "city_state"
         ],
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Singularitarianism": {
@@ -7600,7 +7900,16 @@ const addedValueAssociations = {
     },
     "Social Democracy": {
         "resource_management": [
-            "wealth_tax"
+            "wealth_tax",
+            "ability_to_pay_taxation",
+            "benefit_principle",
+            "neutral_taxation",
+            "optimal_taxation",
+            "single_tax",
+            "resource_dividend",
+            "negative_income_taxation",
+            "sovereign_wealth_financing",
+            "universal_basic_services"
         ],
         "social_control": [
             "rehabilitationism"
@@ -7611,6 +7920,13 @@ const addedValueAssociations = {
         "nation": [
             "regional_nationalism",
             "green_nationalism"
+        ],
+        "philosophical_values": [
+            "agnosticism"
+        ],
+        "authority": [
+            "deliberative_democracy",
+            "consociationalism"
         ]
     },
     "Social Distributism": {
@@ -7622,14 +7938,15 @@ const addedValueAssociations = {
             "green_nationalism"
         ],
         "economics": [
-            "national_distributism"
+            "national_distributism",
+            "ethnic_distributism"
         ]
     },
     "Social Gaullism": {
         "nation": [
             "assimilationism",
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ],
         "culture": [
@@ -7651,7 +7968,7 @@ const addedValueAssociations = {
         ],
         "nation": [
             "constitutional_patriotism",
-            "liberal_nationalism"
+            "civic_nationalism"
         ],
         "foreign": [
             "collective_security"
@@ -7661,6 +7978,16 @@ const addedValueAssociations = {
         ],
         "social_control": [
             "developmental_autonomy"
+        ],
+        "religion": [
+            "natural_theology"
+        ],
+        "philosophical_values": [
+            "deism"
+        ],
+        "resource_management": [
+            "negative_income_taxation",
+            "user_fee_financing"
         ]
     },
     "Social Libertarianism": {
@@ -7716,7 +8043,7 @@ const addedValueAssociations = {
             "meliorism"
         ],
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Theocratic Distributism": {
@@ -7724,13 +8051,15 @@ const addedValueAssociations = {
             "puritanism"
         ],
         "philosophical_values": [
-            "augustinianism"
+            "augustinianism",
+            "theism"
         ],
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ],
         "economics": [
-            "national_distributism"
+            "national_distributism",
+            "ethnic_distributism"
         ]
     },
     "Third Way": {
@@ -7766,7 +8095,7 @@ const addedValueAssociations = {
     "Transatlantic Federalism": {
         "nation": [
             "constitutional_patriotism",
-            "liberal_nationalism"
+            "civic_nationalism"
         ],
         "foreign": [
             "collective_security"
@@ -7786,7 +8115,7 @@ const addedValueAssociations = {
             "folk_traditionalism"
         ],
         "nation": [
-            "heritage_nationalism",
+            "cultural_nationalism",
             "linguistic_nationalism"
         ]
     },
@@ -7795,7 +8124,7 @@ const addedValueAssociations = {
             "meliorism"
         ],
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Yarvinism": {
@@ -7845,7 +8174,12 @@ const addedValueAssociations = {
             "augustinianism"
         ],
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
+        ],
+        "religion": [
+            "catholicism",
+            "thomistic_theology",
+            "scholasticism"
         ]
     },
     "Clerical Monarchism": {
@@ -7853,7 +8187,7 @@ const addedValueAssociations = {
             "augustinianism"
         ],
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Christian Anarchism": {
@@ -7881,10 +8215,15 @@ const addedValueAssociations = {
     "Italian Fascism": {
         "nation": [
             "ultra_nationalism",
-            "economic_nationalism"
+            "economic_nationalism",
+            "white_nationalism",
+            "white_separatism"
         ],
         "resource_management": [
             "tripartite_taxation"
+        ],
+        "authority": [
+            "ethnocracy"
         ]
     },
     "Evolianism": {
@@ -7902,7 +8241,9 @@ const addedValueAssociations = {
     "National-Socialism": {
         "nation": [
             "ultra_nationalism",
-            "economic_nationalism"
+            "economic_nationalism",
+            "white_nationalism",
+            "white_separatism"
         ]
     },
     "Agrarian Fascism": {
@@ -8061,86 +8402,86 @@ const addedValueAssociations = {
     },
     "Optimateism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "National Capitalism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Reactionary Feudalism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Neo-Absolutism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Developmental Theocracy": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Classical Eurasianism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Mladorossism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "National Social Capitalism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Right-State Liberalism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Monarquia Syndicalista": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Neoconservatism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Mesoconservatism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Green Conservatism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Liberal Toryism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Bonapartist Gaullism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -8222,65 +8563,89 @@ const addedValueAssociations = {
     },
     "Classical Liberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ],
         "social_control": [
             "developmental_autonomy"
+        ],
+        "religion": [
+            "protestantism",
+            "calvinism",
+            "methodism",
+            "reformed_theology",
+            "natural_theology"
+        ],
+        "philosophical_values": [
+            "agnosticism",
+            "deism",
+            "pluralism"
+        ],
+        "resource_management": [
+            "ability_to_pay_taxation",
+            "benefit_principle",
+            "neutral_taxation",
+            "optimal_taxation",
+            "single_tax",
+            "user_fee_financing",
+            "carbon_dividend"
+        ],
+        "culture": [
+            "secularism"
         ]
     },
     "Neoliberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "National Liberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Geo-Liberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Green Liberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Muscular Liberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Venizelism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Liberal Social Authoritarianism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "American Model": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Techno-Neoliberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Tsaingwenism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Liberal Imperialism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Chartism": {
@@ -8317,12 +8682,18 @@ const addedValueAssociations = {
         "nation": [
             "regional_nationalism",
             "green_nationalism"
+        ],
+        "religion": [
+            "judaism"
         ]
     },
     "Pan-Africanism": {
         "nation": [
             "regional_nationalism",
-            "green_nationalism"
+            "green_nationalism",
+            "black_nationalism",
+            "pan_arabism",
+            "pan_africanism"
         ]
     },
     "Siegeism": {
@@ -8333,78 +8704,101 @@ const addedValueAssociations = {
     },
     "Salazarism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Francoism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Pilsudskiism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Hindutva": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
+        ],
+        "religion": [
+            "hinduism",
+            "vaishnavism",
+            "shaivism"
         ]
     },
     "Khomeinism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
+        ],
+        "religion": [
+            "islam",
+            "sunni_islam",
+            "shia_islam"
         ]
     },
     "Revisionist Zionism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
+        ],
+        "religion": [
+            "judaism"
         ]
     },
     "Orbanism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Erdoganism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Thatcherism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Burkean Conservatism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
+        ],
+        "religion": [
+            "calvinism",
+            "lutheranism",
+            "anglicanism",
+            "reformed_theology"
+        ],
+        "philosophical_values": [
+            "carlylism",
+            "eudaimonia"
         ]
     },
     "Right Hegelianism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Aristocratic Radicalism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Mohism": {
@@ -8418,6 +8812,9 @@ const addedValueAssociations = {
         ],
         "economics": [
             "modern_monetary_theory"
+        ],
+        "resource_management": [
+            "seigniorage"
         ]
     },
     "Monetarism": {
@@ -8463,14 +8860,14 @@ const addedValueAssociations = {
     "Puritanism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Agrarianism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -8482,18 +8879,18 @@ const addedValueAssociations = {
     "Golden Liberty": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Constitutional Patriotism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Republican Universalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Non-Alignment": {
@@ -8504,7 +8901,7 @@ const addedValueAssociations = {
     },
     "Wilsonianism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Schumacherism": {
@@ -8522,18 +8919,18 @@ const addedValueAssociations = {
     "Law-and-Order Conservatism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "European Federalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "World Federalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Cooperativism": {
@@ -8562,7 +8959,7 @@ const addedValueAssociations = {
     },
     "Chronoethical Liberalism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Quiet Meritocracy": {
@@ -8589,7 +8986,7 @@ const addedValueAssociations = {
     },
     "Trudeauism": {
         "nation": [
-            "liberal_nationalism"
+            "civic_nationalism"
         ]
     },
     "Obamaism": {
@@ -8606,21 +9003,21 @@ const addedValueAssociations = {
     "Bolsonarism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Berlusconism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Gerontocratic Conservatism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ],
         "authority": [
@@ -8630,16 +9027,17 @@ const addedValueAssociations = {
     "Dynastic Legitimism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ],
         "authority": [
-            "gerontocracy"
+            "gerontocracy",
+            "ethnocracy"
         ]
     },
     "Liberal Nationalism": {
         "nation": [
-            "liberal_nationalism",
+            "civic_nationalism",
             "linguistic_nationalism"
         ]
     },
@@ -8663,7 +9061,7 @@ const addedValueAssociations = {
     "Patriotic Nationalism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -8675,14 +9073,14 @@ const addedValueAssociations = {
     "State Nationalism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
     "Heritage Nationalism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -8694,7 +9092,7 @@ const addedValueAssociations = {
     },
     "Obscurantism": {
         "nation": [
-            "heritage_nationalism"
+            "cultural_nationalism"
         ]
     },
     "Dixieland Separatism": {
@@ -8705,7 +9103,7 @@ const addedValueAssociations = {
     "Organic Nationalism": {
         "nation": [
             "patriotic_nationalism",
-            "heritage_nationalism",
+            "cultural_nationalism",
             "state_nationalism"
         ]
     },
@@ -8758,16 +9156,56 @@ const addedValueAssociations = {
     "Stalinism": {
         "economics": [
             "command_economy"
+        ],
+        "praxis_ideologies": [
+            "bombing_campaign",
+            "indiscriminate_bombing",
+            "rampage_attacks",
+            "targeted_killings"
         ]
     },
     "Leninism": {
         "economics": [
             "command_economy"
+        ],
+        "praxis_ideologies": [
+            "bombing_campaign",
+            "indiscriminate_bombing",
+            "rampage_attacks",
+            "targeted_killings"
         ]
     },
     "Kleptocratic Patronage": {
         "authority": [
             "kakistocracy"
+        ]
+    },
+    "Marxism": {
+        "philosophical_values": [
+            "atheism"
+        ]
+    },
+    "Buddhist Socialism": {
+        "religion": [
+            "buddhism",
+            "theravada",
+            "mahayana",
+            "vajrayana"
+        ]
+    },
+    "Russian Imperial Cult": {
+        "religion": [
+            "orthodoxy"
+        ]
+    },
+    "Islamic Socialism": {
+        "religion": [
+            "sufism"
+        ]
+    },
+    "Mutualism": {
+        "economics": [
+            "cooperative_ownership"
         ]
     }
 };
@@ -8832,3 +9270,80 @@ const iconCredits = {
     traditional_progressivism: "@k.6746 (Discord)"
 };
 
+/* religion: custom mode only. Not a quiz dimension and not used in matching (v2.2) */
+const customCategories = ["religion"];
+categoryValues.religion = [
+    "christianity",
+    "islam",
+    "judaism",
+    "buddhism",
+    "hinduism",
+    "catholicism",
+    "protestantism",
+    "orthodoxy",
+    "byzantine_catholicism",
+    "calvinism",
+    "lutheranism",
+    "anglicanism",
+    "methodism",
+    "sunni_islam",
+    "shia_islam",
+    "sufism",
+    "theravada",
+    "mahayana",
+    "vajrayana",
+    "vaishnavism",
+    "shaivism",
+    "systematic_theology",
+    "reformed_theology",
+    "augustinian_theology",
+    "thomistic_theology",
+    "scholasticism",
+    "liberation_theology",
+    "natural_theology"
+];
+subCategories.religion = {
+    "traditions": [
+        "christianity",
+        "islam",
+        "judaism",
+        "buddhism",
+        "hinduism"
+    ],
+    "christian_churches": [
+        "catholicism",
+        "protestantism",
+        "orthodoxy",
+        "byzantine_catholicism"
+    ],
+    "protestant_traditions": [
+        "calvinism",
+        "lutheranism",
+        "anglicanism",
+        "methodism"
+    ],
+    "islamic_traditions": [
+        "sunni_islam",
+        "shia_islam",
+        "sufism"
+    ],
+    "buddhist_traditions": [
+        "theravada",
+        "mahayana",
+        "vajrayana"
+    ],
+    "hindu_traditions": [
+        "vaishnavism",
+        "shaivism"
+    ],
+    "theology": [
+        "systematic_theology",
+        "reformed_theology",
+        "augustinian_theology",
+        "thomistic_theology",
+        "scholasticism",
+        "liberation_theology",
+        "natural_theology"
+    ]
+};
+categoryTitles.religion = "Religion";

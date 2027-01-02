@@ -143,6 +143,22 @@
           "ru": "Money issued to match purchasing power, with a national dividend paid to citizens",
           "de": "Money issued to match purchasing power, with a national dividend paid to citizens",
           "es": "Money issued to match purchasing power, with a national dividend paid to citizens"
+        },
+        {
+          "next": "ethnic_distributism",
+          "en": "Widely held property, with ownership entitlements limited to one ethnic or racial group",
+          "uk": "Widely held property, with ownership entitlements limited to one ethnic or racial group",
+          "ru": "Widely held property, with ownership entitlements limited to one ethnic or racial group",
+          "de": "Widely held property, with ownership entitlements limited to one ethnic or racial group",
+          "es": "Widely held property, with ownership entitlements limited to one ethnic or racial group"
+        },
+        {
+          "next": "cooperative_ownership",
+          "en": "Enterprises owned and governed by the people who work in or use them.",
+          "uk": "Enterprises owned and governed by the people who work in or use them.",
+          "ru": "Enterprises owned and governed by the people who work in or use them.",
+          "de": "Enterprises owned and governed by the people who work in or use them.",
+          "es": "Enterprises owned and governed by the people who work in or use them."
         }
       ]
     },
@@ -247,14 +263,6 @@
           "de": "Wettbewerbsmärkte mit öffentlicher Gesundheitsversorgung, Renten und strengen Kartellgesetzen verbinden",
           "es": "Combinar mercados competitivos con sanidad pública, pensiones y estrictas leyes antimonopolio",
           "next": "social_market"
-        },
-        {
-          "en": "Give workers seats on company boards and focus banks on long-term stability over quick profit",
-          "uk": "Надати працівникам місця в радах директорів і орієнтувати банки на довгострокову стабільність замість швидкого прибутку",
-          "ru": "Дать рабочим места в советах директоров и ориентировать банки на долгосрочную стабильность",
-          "de": "Arbeitnehmern Sitze in Unternehmensgremien geben und Banken auf langfristige Stabilität statt schnellen Profit ausrichten",
-          "es": "Dar representación a los trabajadores en los consejos de administración y enfocar los bancos en la estabilidad a largo plazo frente al beneficio rápido",
-          "next": "rhine_capitalism"
         },
         {
           "en": "Require employers and the state to care for workers' families and maintain class harmony",
@@ -738,9 +746,6 @@
       "id": "social_market"
     },
     {
-      "id": "rhine_capitalism"
-    },
-    {
       "id": "paternalistic_capitalism"
     },
     {
@@ -949,6 +954,110 @@
           "ru": "Single state bank",
           "de": "Single state bank",
           "es": "Single state bank"
+        },
+        {
+          "next": "ability_to_pay_taxation",
+          "en": "Taxes set by each person's capacity to pay",
+          "uk": "Taxes set by each person's capacity to pay",
+          "ru": "Taxes set by each person's capacity to pay",
+          "de": "Taxes set by each person's capacity to pay",
+          "es": "Taxes set by each person's capacity to pay"
+        },
+        {
+          "next": "benefit_principle",
+          "en": "Taxes levied in proportion to the benefit received from public services",
+          "uk": "Taxes levied in proportion to the benefit received from public services",
+          "ru": "Taxes levied in proportion to the benefit received from public services",
+          "de": "Taxes levied in proportion to the benefit received from public services",
+          "es": "Taxes levied in proportion to the benefit received from public services"
+        },
+        {
+          "next": "neutral_taxation",
+          "en": "A tax system designed not to distort economic decisions",
+          "uk": "A tax system designed not to distort economic decisions",
+          "ru": "A tax system designed not to distort economic decisions",
+          "de": "A tax system designed not to distort economic decisions",
+          "es": "A tax system designed not to distort economic decisions"
+        },
+        {
+          "next": "optimal_taxation",
+          "en": "Tax design that raises required revenue with the least economic distortion",
+          "uk": "Tax design that raises required revenue with the least economic distortion",
+          "ru": "Tax design that raises required revenue with the least economic distortion",
+          "de": "Tax design that raises required revenue with the least economic distortion",
+          "es": "Tax design that raises required revenue with the least economic distortion"
+        },
+        {
+          "next": "single_tax",
+          "en": "A single levy on land value in place of other taxes",
+          "uk": "A single levy on land value in place of other taxes",
+          "ru": "A single levy on land value in place of other taxes",
+          "de": "A single levy on land value in place of other taxes",
+          "es": "A single levy on land value in place of other taxes"
+        },
+        {
+          "next": "seigniorage",
+          "en": "Revenue gained from issuing the currency",
+          "uk": "Revenue gained from issuing the currency",
+          "ru": "Revenue gained from issuing the currency",
+          "de": "Revenue gained from issuing the currency",
+          "es": "Revenue gained from issuing the currency"
+        },
+        {
+          "next": "resource_dividend",
+          "en": "Revenue from public natural resources paid out to citizens",
+          "uk": "Revenue from public natural resources paid out to citizens",
+          "ru": "Revenue from public natural resources paid out to citizens",
+          "de": "Revenue from public natural resources paid out to citizens",
+          "es": "Revenue from public natural resources paid out to citizens"
+        },
+        {
+          "next": "negative_income_taxation",
+          "en": "Income support for low earners paid through the tax system",
+          "uk": "Income support for low earners paid through the tax system",
+          "ru": "Income support for low earners paid through the tax system",
+          "de": "Income support for low earners paid through the tax system",
+          "es": "Income support for low earners paid through the tax system"
+        },
+        {
+          "next": "sovereign_wealth_financing",
+          "en": "Public spending funded by returns on a state wealth fund",
+          "uk": "Public spending funded by returns on a state wealth fund",
+          "ru": "Public spending funded by returns on a state wealth fund",
+          "de": "Public spending funded by returns on a state wealth fund",
+          "es": "Public spending funded by returns on a state wealth fund"
+        },
+        {
+          "next": "user_fee_financing",
+          "en": "Public services financed by charges on their users",
+          "uk": "Public services financed by charges on their users",
+          "ru": "Public services financed by charges on their users",
+          "de": "Public services financed by charges on their users",
+          "es": "Public services financed by charges on their users"
+        },
+        {
+          "next": "selective_taxation",
+          "en": "A small group chosen at random is taxed heavily, and others must help them recover",
+          "uk": "A small group chosen at random is taxed heavily, and others must help them recover",
+          "ru": "A small group chosen at random is taxed heavily, and others must help them recover",
+          "de": "A small group chosen at random is taxed heavily, and others must help them recover",
+          "es": "A small group chosen at random is taxed heavily, and others must help them recover"
+        },
+        {
+          "next": "universal_basic_services",
+          "en": "Essential services such as health, housing, transport and education provided to all residents free at the point of use.",
+          "uk": "Essential services such as health, housing, transport and education provided to all residents free at the point of use.",
+          "ru": "Essential services such as health, housing, transport and education provided to all residents free at the point of use.",
+          "de": "Essential services such as health, housing, transport and education provided to all residents free at the point of use.",
+          "es": "Essential services such as health, housing, transport and education provided to all residents free at the point of use."
+        },
+        {
+          "next": "carbon_dividend",
+          "en": "Revenue from a charge on carbon emissions returned in equal amounts to citizens.",
+          "uk": "Revenue from a charge on carbon emissions returned in equal amounts to citizens.",
+          "ru": "Revenue from a charge on carbon emissions returned in equal amounts to citizens.",
+          "de": "Revenue from a charge on carbon emissions returned in equal amounts to citizens.",
+          "es": "Revenue from a charge on carbon emissions returned in equal amounts to citizens."
         }
       ]
     },
@@ -1196,6 +1305,14 @@
           "de": "Eine bestimmte Lebensweise oder moralische Haltung",
           "es": "Un estilo de vida o visión moral particular",
           "next": "c_more"
+        },
+        {
+          "next": "secularism",
+          "en": "The separation of religious authority from public institutions, with government neutral among religions and between religion and non-religion.",
+          "uk": "The separation of religious authority from public institutions, with government neutral among religions and between religion and non-religion.",
+          "ru": "The separation of religious authority from public institutions, with government neutral among religions and between religion and non-religion.",
+          "de": "The separation of religious authority from public institutions, with government neutral among religions and between religion and non-religion.",
+          "es": "The separation of religious authority from public institutions, with government neutral among religions and between religion and non-religion."
         }
       ]
     },
@@ -1648,6 +1765,54 @@
           "ru": "Appointed council government",
           "de": "Appointed council government",
           "es": "Appointed council government"
+        },
+        {
+          "next": "ethnocracy",
+          "en": "Political power and citizenship rights allocated by ethnic group membership",
+          "uk": "Political power and citizenship rights allocated by ethnic group membership",
+          "ru": "Political power and citizenship rights allocated by ethnic group membership",
+          "de": "Political power and citizenship rights allocated by ethnic group membership",
+          "es": "Political power and citizenship rights allocated by ethnic group membership"
+        },
+        {
+          "next": "participatory_budgeting",
+          "en": "Public budget decisions made directly by residents, who propose and vote on how part of a public budget is spent.",
+          "uk": "Public budget decisions made directly by residents, who propose and vote on how part of a public budget is spent.",
+          "ru": "Public budget decisions made directly by residents, who propose and vote on how part of a public budget is spent.",
+          "de": "Public budget decisions made directly by residents, who propose and vote on how part of a public budget is spent.",
+          "es": "Public budget decisions made directly by residents, who propose and vote on how part of a public budget is spent."
+        },
+        {
+          "next": "sortition",
+          "en": "Public officials or citizen assemblies selected by lot rather than by election.",
+          "uk": "Public officials or citizen assemblies selected by lot rather than by election.",
+          "ru": "Public officials or citizen assemblies selected by lot rather than by election.",
+          "de": "Public officials or citizen assemblies selected by lot rather than by election.",
+          "es": "Public officials or citizen assemblies selected by lot rather than by election."
+        },
+        {
+          "next": "deliberative_democracy",
+          "en": "Decisions reached through reasoned public discussion among citizens, with outcomes justified to those affected.",
+          "uk": "Decisions reached through reasoned public discussion among citizens, with outcomes justified to those affected.",
+          "ru": "Decisions reached through reasoned public discussion among citizens, with outcomes justified to those affected.",
+          "de": "Decisions reached through reasoned public discussion among citizens, with outcomes justified to those affected.",
+          "es": "Decisions reached through reasoned public discussion among citizens, with outcomes justified to those affected."
+        },
+        {
+          "next": "consociationalism",
+          "en": "Power-sharing among the leaders of the main communities in a divided society, with grand coalitions and minority vetoes.",
+          "uk": "Power-sharing among the leaders of the main communities in a divided society, with grand coalitions and minority vetoes.",
+          "ru": "Power-sharing among the leaders of the main communities in a divided society, with grand coalitions and minority vetoes.",
+          "de": "Power-sharing among the leaders of the main communities in a divided society, with grand coalitions and minority vetoes.",
+          "es": "Power-sharing among the leaders of the main communities in a divided society, with grand coalitions and minority vetoes."
+        },
+        {
+          "next": "sociocracy",
+          "en": "Governance by circles that reach decisions by consent and pass authority down through linked circles.",
+          "uk": "Governance by circles that reach decisions by consent and pass authority down through linked circles.",
+          "ru": "Governance by circles that reach decisions by consent and pass authority down through linked circles.",
+          "de": "Governance by circles that reach decisions by consent and pass authority down through linked circles.",
+          "es": "Governance by circles that reach decisions by consent and pass authority down through linked circles."
         }
       ]
     },
@@ -1956,14 +2121,6 @@
       "es": "¿Cómo debería gobernar esta autoridad tradicional o religiosa?",
       "options": [
         {
-          "en": "A hereditary monarch holds absolute, undivided power by dynastic right",
-          "uk": "Спадковий монарх володіє абсолютною, неподільною владою за династичним правом",
-          "ru": "Наследственный монарх обладает абсолютной и неделимой властью по праву династии",
-          "de": "Ein Erbmonarch besitzt absolute, ungeteilte Macht aus dynastischem Recht",
-          "es": "Un monarca hereditario ostenta el poder absoluto e indiviso por derecho dinástico",
-          "next": "absolute"
-        },
-        {
           "en": "Clergy or religious leaders govern directly according to sacred law",
           "uk": "Духовенство або релігійні лідери правлять безпосередньо згідно зі священним законом",
           "ru": "Духовенство или религиозные лидеры правят напрямую по священному закону",
@@ -2009,9 +2166,6 @@
     },
     {
       "id": "theocracy"
-    },
-    {
-      "id": "absolute"
     },
     {
       "id": "constitutional"
@@ -2223,6 +2377,46 @@
           "ru": "Class nationalism: the nation defined by class interests, with the working population at its centre",
           "de": "Class nationalism: the nation defined by class interests, with the working population at its centre",
           "es": "Class nationalism: the nation defined by class interests, with the working population at its centre"
+        },
+        {
+          "next": "black_nationalism",
+          "en": "National identity centred on Black identity, self-determination and community institutions",
+          "uk": "National identity centred on Black identity, self-determination and community institutions",
+          "ru": "National identity centred on Black identity, self-determination and community institutions",
+          "de": "National identity centred on Black identity, self-determination and community institutions",
+          "es": "National identity centred on Black identity, self-determination and community institutions"
+        },
+        {
+          "next": "white_nationalism",
+          "en": "National identity defined by white racial identity, with the aim of preserving white demographic and cultural dominance",
+          "uk": "National identity defined by white racial identity, with the aim of preserving white demographic and cultural dominance",
+          "ru": "National identity defined by white racial identity, with the aim of preserving white demographic and cultural dominance",
+          "de": "National identity defined by white racial identity, with the aim of preserving white demographic and cultural dominance",
+          "es": "National identity defined by white racial identity, with the aim of preserving white demographic and cultural dominance"
+        },
+        {
+          "next": "white_separatism",
+          "en": "A separate political or territorial community for one racial group",
+          "uk": "A separate political or territorial community for one racial group",
+          "ru": "A separate political or territorial community for one racial group",
+          "de": "A separate political or territorial community for one racial group",
+          "es": "A separate political or territorial community for one racial group"
+        },
+        {
+          "next": "pan_arabism",
+          "en": "Political and cultural unity among Arab-speaking peoples",
+          "uk": "Political and cultural unity among Arab-speaking peoples",
+          "ru": "Political and cultural unity among Arab-speaking peoples",
+          "de": "Political and cultural unity among Arab-speaking peoples",
+          "es": "Political and cultural unity among Arab-speaking peoples"
+        },
+        {
+          "next": "pan_africanism",
+          "en": "Solidarity and political unity among African peoples and the diaspora",
+          "uk": "Solidarity and political unity among African peoples and the diaspora",
+          "ru": "Solidarity and political unity among African peoples and the diaspora",
+          "de": "Solidarity and political unity among African peoples and the diaspora",
+          "es": "Solidarity and political unity among African peoples and the diaspora"
         }
       ]
     },
@@ -2478,14 +2672,6 @@
       "es": "Which form of national identity fits you best?",
       "options": [
         {
-          "next": "liberal_nationalism",
-          "en": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "uk": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "ru": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "de": "National identity built on shared institutions and rights, open to anyone who accepts them",
-          "es": "National identity built on shared institutions and rights, open to anyone who accepts them"
-        },
-        {
           "next": "regional_nationalism",
           "en": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
           "uk": "Loyalty to a region within a larger state, seeking self-government and cultural recognition",
@@ -2524,14 +2710,6 @@
           "ru": "Loyalty centred on the state: its borders, sovereignty and institutions",
           "de": "Loyalty centred on the state: its borders, sovereignty and institutions",
           "es": "Loyalty centred on the state: its borders, sovereignty and institutions"
-        },
-        {
-          "next": "heritage_nationalism",
-          "en": "National identity built on protecting historic sites, traditions and cultural heritage",
-          "uk": "National identity built on protecting historic sites, traditions and cultural heritage",
-          "ru": "National identity built on protecting historic sites, traditions and cultural heritage",
-          "de": "National identity built on protecting historic sites, traditions and cultural heritage",
-          "es": "National identity built on protecting historic sites, traditions and cultural heritage"
         },
         {
           "next": "green_nationalism",
@@ -3841,6 +4019,70 @@
           "ru": "Integral Humanism",
           "de": "Integral Humanism",
           "es": "Integral Humanism"
+        },
+        {
+          "next": "theism",
+          "en": "Belief in one or more personal gods who act in the world and are in relation with humans.",
+          "uk": "Belief in one or more personal gods who act in the world and are in relation with humans.",
+          "ru": "Belief in one or more personal gods who act in the world and are in relation with humans.",
+          "de": "Belief in one or more personal gods who act in the world and are in relation with humans.",
+          "es": "Belief in one or more personal gods who act in the world and are in relation with humans."
+        },
+        {
+          "next": "atheism",
+          "en": "The absence of belief in gods.",
+          "uk": "The absence of belief in gods.",
+          "ru": "The absence of belief in gods.",
+          "de": "The absence of belief in gods.",
+          "es": "The absence of belief in gods."
+        },
+        {
+          "next": "agnosticism",
+          "en": "The view that the existence of God or gods is unknown or cannot be known.",
+          "uk": "The view that the existence of God or gods is unknown or cannot be known.",
+          "ru": "The view that the existence of God or gods is unknown or cannot be known.",
+          "de": "The view that the existence of God or gods is unknown or cannot be known.",
+          "es": "The view that the existence of God or gods is unknown or cannot be known."
+        },
+        {
+          "next": "deism",
+          "en": "The belief in a creator God who does not intervene in the world after creation, known through reason rather than revelation.",
+          "uk": "The belief in a creator God who does not intervene in the world after creation, known through reason rather than revelation.",
+          "ru": "The belief in a creator God who does not intervene in the world after creation, known through reason rather than revelation.",
+          "de": "The belief in a creator God who does not intervene in the world after creation, known through reason rather than revelation.",
+          "es": "The belief in a creator God who does not intervene in the world after creation, known through reason rather than revelation."
+        },
+        {
+          "next": "carlylism",
+          "en": "History driven by exceptional individuals, with hierarchy and moral stewardship preferred to egalitarianism and pure market exchange",
+          "uk": "History driven by exceptional individuals, with hierarchy and moral stewardship preferred to egalitarianism and pure market exchange",
+          "ru": "History driven by exceptional individuals, with hierarchy and moral stewardship preferred to egalitarianism and pure market exchange",
+          "de": "History driven by exceptional individuals, with hierarchy and moral stewardship preferred to egalitarianism and pure market exchange",
+          "es": "History driven by exceptional individuals, with hierarchy and moral stewardship preferred to egalitarianism and pure market exchange"
+        },
+        {
+          "next": "solidarism",
+          "en": "The view that society is bound by mutual duties among its members, and that social order rests on solidarity rather than contract or conflict.",
+          "uk": "The view that society is bound by mutual duties among its members, and that social order rests on solidarity rather than contract or conflict.",
+          "ru": "The view that society is bound by mutual duties among its members, and that social order rests on solidarity rather than contract or conflict.",
+          "de": "The view that society is bound by mutual duties among its members, and that social order rests on solidarity rather than contract or conflict.",
+          "es": "The view that society is bound by mutual duties among its members, and that social order rests on solidarity rather than contract or conflict."
+        },
+        {
+          "next": "eudaimonia",
+          "en": "The view that the good life is flourishing achieved through virtue and rational activity, rather than pleasure or wealth alone.",
+          "uk": "The view that the good life is flourishing achieved through virtue and rational activity, rather than pleasure or wealth alone.",
+          "ru": "The view that the good life is flourishing achieved through virtue and rational activity, rather than pleasure or wealth alone.",
+          "de": "The view that the good life is flourishing achieved through virtue and rational activity, rather than pleasure or wealth alone.",
+          "es": "The view that the good life is flourishing achieved through virtue and rational activity, rather than pleasure or wealth alone."
+        },
+        {
+          "next": "pluralism",
+          "en": "The view that a good society contains many competing groups, values and centres of authority, none of which should be dominant.",
+          "uk": "The view that a good society contains many competing groups, values and centres of authority, none of which should be dominant.",
+          "ru": "The view that a good society contains many competing groups, values and centres of authority, none of which should be dominant.",
+          "de": "The view that a good society contains many competing groups, values and centres of authority, none of which should be dominant.",
+          "es": "The view that a good society contains many competing groups, values and centres of authority, none of which should be dominant."
         }
       ]
     },
@@ -4953,12 +5195,36 @@
           "next": "restorationism"
         },
         {
-          "next": "accelerated_collapse",
-          "en": "Accelerated Collapse",
-          "uk": "Accelerated collapse of the existing order",
-          "ru": "Accelerated collapse of the existing order",
-          "de": "Accelerated collapse of the existing order",
-          "es": "Accelerated collapse of the existing order"
+          "next": "bombing_campaign",
+          "en": "Political violence through a sustained series of explosive attacks on selected targets",
+          "uk": "Political violence through a sustained series of explosive attacks on selected targets",
+          "ru": "Political violence through a sustained series of explosive attacks on selected targets",
+          "de": "Political violence through a sustained series of explosive attacks on selected targets",
+          "es": "Political violence through a sustained series of explosive attacks on selected targets"
+        },
+        {
+          "next": "indiscriminate_bombing",
+          "en": "Explosive attacks that do not distinguish between military targets and civilians",
+          "uk": "Explosive attacks that do not distinguish between military targets and civilians",
+          "ru": "Explosive attacks that do not distinguish between military targets and civilians",
+          "de": "Explosive attacks that do not distinguish between military targets and civilians",
+          "es": "Explosive attacks that do not distinguish between military targets and civilians"
+        },
+        {
+          "next": "rampage_attacks",
+          "en": "Sudden, indiscriminate attacks on people in public places",
+          "uk": "Sudden, indiscriminate attacks on people in public places",
+          "ru": "Sudden, indiscriminate attacks on people in public places",
+          "de": "Sudden, indiscriminate attacks on people in public places",
+          "es": "Sudden, indiscriminate attacks on people in public places"
+        },
+        {
+          "next": "targeted_killings",
+          "en": "Killings of individuals selected for their political role or standing",
+          "uk": "Killings of individuals selected for their political role or standing",
+          "ru": "Killings of individuals selected for their political role or standing",
+          "de": "Killings of individuals selected for their political role or standing",
+          "es": "Killings of individuals selected for their political role or standing"
         }
       ]
     },

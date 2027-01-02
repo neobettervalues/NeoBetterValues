@@ -1,6 +1,6 @@
-/* NeoBetterValues v2.1: shared helpers for exporting results as an image and sharing results by link. */
+/* NeoBetterValues v2.2: shared helpers for exporting results as an image and sharing results by link. */
 const NBV = (function () {
-    const VERSION = 'v2.1';
+    const VERSION = 'v2.2';
 
     function cssVar(name, fallback) {
         const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -124,7 +124,7 @@ const NBV = (function () {
             const dim = cssVar('--text-dim', '#a1a1aa');
             replacement = document.createElement('div');
             replacement.style.cssText = 'display:grid;grid-template-columns:repeat(' + SCREENSHOT_COLUMNS + ', minmax(0, 1fr));gap:20px 16px;width:100%;';
-            categories.forEach(c => {
+            [...categories, ...(typeof customCategories !== 'undefined' ? customCategories : [])].forEach(c => {
                 const v = results && results[c];
                 (Array.isArray(v) ? v : (v ? [v] : [])).forEach(id => {
                     const item = document.createElement('div');
@@ -175,7 +175,7 @@ const NBV = (function () {
         const textDim = cssVar('--text-dim', '#a1a1aa');
 
         const entries = [];
-        categories.forEach(c => {
+        [...categories, ...(typeof customCategories !== 'undefined' ? customCategories : [])].forEach(c => {
             const v = results && results[c];
             (Array.isArray(v) ? v : (v ? [v] : [])).forEach(id => entries.push({ category: c, id }));
         });
